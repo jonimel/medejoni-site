@@ -2,6 +2,8 @@
 // only after the payment is confirmed, so no reservation is ever made for an unpaid order.
 import { bookChosenOffer, cancelHoldOrder, duffelOn, holdHours, normalizePassenger, passengerProblem, searchHoldableOffers, summarizeOffer } from './duffel.mjs';
 import { saveBooking, storeOn } from './store.mjs';
+import { reservationPdf } from './pdf.mjs';
+import { duffelTestMode as isTest } from './duffel.mjs';
 
 export { suggestPlaces, duffelOn, duffelTestMode, holdHours } from './duffel.mjs';
 export { startSweeper } from './sweeper.mjs';
@@ -94,5 +96,13 @@ export async function fulfillPaidBooking({ offerId, origin, destination, date, p
     return { ok: false, reason: 'store_failed' };
   }
   console.log('easyticket: booked', result.bookingReference, result.orderId, 'cancel at', cancelAt);
-  return { ok: true, bookingReference: result.bookingReference, airline: result.airline, orderId: result.orderId, cancelAt, offer: result.offer };
+  const pdf = await reservationPdf({
+    test: isTest(),
+    bookingReference: result.bookingReference,
+    airline: result.airline,
+    cancelAt,
+    passengers,
+    flights: result.offer.flights,
+  });
+  return { ok: true, bookingReference: result.bookingReference, airline: result.airline, orderId: result.orderId, cancelAt, offer: result.offer, pdf };
 }

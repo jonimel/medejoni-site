@@ -1,6 +1,8 @@
 // End-to-end check against Duffel TEST mode: search -> hold -> cancel. Nothing is paid, nothing is real money.
 //   DUFFEL_ACCESS_TOKEN=duffel_test_... node scripts/easyticket-duffel-test.mjs [FROM] [TO] [YYYY-MM-DD]
 // Duffel's test airline "Duffel Airways" answers every test search, so any real airports work.
+import { writeFileSync } from 'node:fs';
+import { reservationPdf } from '../src/lib/easyticket/pdf.mjs';
 import { cancelHoldOrder, createHoldOrder, duffel, duffelTestMode, searchHoldableOffers, summarizeOffer } from '../src/lib/easyticket/duffel.mjs';
 
 if (!duffelTestMode()) {
@@ -24,6 +26,14 @@ console.log(`   Booking reference (PNR): ${hold.bookingReference}, order ${hold.
 
 const order = await duffel(`/air/orders/${hold.orderId}`);
 console.log(`   Duffel says: type=${order.type}, awaiting_payment=${order.payment_status?.awaiting_payment}`);
+
+const pdfFile = `reservation-${hold.bookingReference}.pdf`;
+writeFileSync(pdfFile, await reservationPdf({
+  test: true, bookingReference: hold.bookingReference, airline: hold.airline,
+  cancelAt: new Date(Date.now() + 24 * 3600_000).toISOString(),
+  passengers: [{ givenName: 'Israel', familyName: 'Israeli', gender: 'm' }], flights: hold.offer.flights,
+}));
+console.log(`   Customer PDF saved: ${pdfFile}`);
 
 console.log('3) Cancelling ...');
 await cancelHoldOrder(hold.orderId);

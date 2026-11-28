@@ -82,10 +82,20 @@ export function summarizeOffer(offer) {
     price: `${offer.total_amount} ${offer.total_currency}`,
     flights: segments.map((s) => ({
       flight: `${s.marketing_carrier?.iata_code || ''}${s.marketing_carrier_flight_number || ''}`,
+      airline: s.marketing_carrier?.name || offer.owner?.name || null,
       from: s.origin?.iata_code,
+      fromCity: s.origin?.city_name || s.origin?.name || null,
+      fromCountry: s.origin?.iata_country_code || null,
+      fromTerminal: s.origin_terminal || null,
       to: s.destination?.iata_code,
-      departs: s.departing_at,
+      toCity: s.destination?.city_name || s.destination?.name || null,
+      toCountry: s.destination?.iata_country_code || null,
+      toTerminal: s.destination_terminal || null,
+      departs: s.departing_at, // local time at the airport, no zone
       arrives: s.arriving_at,
+      duration: s.duration || null, // ISO 8601, e.g. PT3H5M
+      aircraft: s.aircraft?.name || null,
+      cabin: s.passengers?.[0]?.cabin_class_marketing_name || 'Economy',
     })),
     paymentRequiredBy: offer.payment_requirements?.payment_required_by || null,
   };

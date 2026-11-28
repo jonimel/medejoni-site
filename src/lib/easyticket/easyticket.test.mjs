@@ -87,6 +87,7 @@ test('paid booking: holds the picked offer and saves it', async () => {
   const saved = calls.find((c) => c.path.startsWith('/rest/v1/')).body;
   assert.equal(saved.duffel_order_id, 'ord_1');
   assert.equal(saved.payment_reference, 'ET-1');
+  assert.equal(Buffer.from(out.pdf.slice(0, 5)).toString(), '%PDF-');
 });
 
 test('picked offer expired: books the same flight from a new search, never a different one', async () => {
@@ -123,4 +124,13 @@ test('sweeper cancels due reservations and counts failures', async () => {
   assert.deepEqual(res, { cancelled: 1, failed: 1 });
   assert.equal(updates[0][1].status, 'cancelled');
   assert.equal(updates[1][1].status, 'cancel_failed'); // 5th failed try
+});
+
+test('reservation PDF is built', async () => {
+  const { reservationPdf } = await import('./pdf.mjs');
+  const { PDFDocument } = await import('pdf-lib');
+  const bytes = await reservationPdf({ bookingReference: 'ABC123', airline: 'Duffel Airways', cancelAt: '2027-01-01T00:00:00Z',
+    passengers: [{ givenName: 'Dana', familyName: 'Levi', gender: 'f' }],
+    flights: [{ flight: 'ZZ1', from: 'BOG', to: 'LIM', departs: '2027-01-10T05:00:00', arrives: '2027-01-10T08:05:00', duration: 'PT3H5M' }] });
+  assert.equal((await PDFDocument.load(bytes)).getPageCount(), 1);
 });
