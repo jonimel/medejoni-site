@@ -24,6 +24,7 @@ import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readFileSync, existsSync } from 'node:fs';
 import { quote } from './src/lib/deposit.mjs';
+import * as easyticket from './src/lib/easyticket/index.mjs';
 
 const root = join(fileURLToPath(new URL('.', import.meta.url)), 'dist');
 const port = Number(process.env.PORT) || 3000;
@@ -288,6 +289,19 @@ async function sendLead(fields) {
   throw lastError;
 }
 
+// Each flight search calls the airlines, so one visitor gets at most 15 searches in 10 minutes.
+const searchLog = new Map();
+function tooManySearches(req) {
+  const ip = clientIp(req);
+  const now = Date.now();
+  const recent = (searchLog.get(ip) || []).filter((t) => now - t < 10 * 60_000);
+  if (recent.length >= 15) return true;
+  recent.push(now);
+  searchLog.set(ip, recent);
+  if (searchLog.size > 5000) searchLog.clear();
+  return false;
+}
+
 async function readBody(req) {
   let body = '';
   for await (const chunk of req) {
@@ -392,6 +406,24 @@ createServer(async (req, res) => {
         .end(JSON.stringify(cop ? { copPerIls: cop } : { error: 'unavailable' }));
       return;
     }
+    // ---- easyticket (Duffel). Booking itself is not an endpoint: it runs only after a confirmed payment. ----
+    if (req.method === 'GET' && url.pathname === '/api/easyticket/places') {
+      if (!easyticket.duffelOn()) { res.writeHead(503, { 'Content-Type': 'application/json' }).end('{"error":"off"}'); return; }
+      const places = await easyticket.suggestPlaces(url.searchParams.get('q')).catch((e) => { console.error('easyticket places:', e.message); return null; });
+      res.writeHead(places ? 200 : 502, { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=86400' })
+        .end(JSON.stringify(places ? { places } : { error: 'unavailable' }));
+      return;
+    }
+    if (req.method === 'POST' && url.pathname === '/api/easyticket/search') {
+      if (!easyticket.duffelOn()) { res.writeHead(503, { 'Content-Type': 'application/json' }).end('{"error":"off"}'); return; }
+      if (tooManySearches(req)) { res.writeHead(429, { 'Content-Type': 'application/json' }).end('{"error":"too many"}'); return; }
+      let q;
+      try { q = JSON.parse(await readBody(req)); } catch { res.writeHead(400).end('bad request'); return; }
+      const out = await easyticket.searchFlights({ origin: q.origin, destination: q.destination, date: q.date, adults: Number(q.adults) || 1 })
+        .catch((e) => { console.error('easyticket search:', e.message); return { ok: false, reason: 'unavailable', message: 'החיפוש לא הצליח, נסו שוב בעוד רגע' }; });
+      res.writeHead(out.ok ? 200 : out.reason === 'invalid' ? 400 : 502, { 'Content-Type': 'application/json' }).end(JSON.stringify(out));
+      return;
+    }
     if (req.method === 'POST' && url.pathname === '/api/wa-click') {
       await trackWhatsAppClick(req);
       res.writeHead(204).end();
@@ -489,4 +521,8 @@ createServer(async (req, res) => {
   console.log(boldOn()
     ? `Bold deposits: ON (${prices.length} tours in price list)`
     : `Bold deposits: OFF (${process.env.BOLD_API_KEY ? '.server/prices.json missing, run the build' : 'BOLD_API_KEY not set'})`);
+  console.log(easyticket.duffelOn()
+    ? `easyticket Duffel: ON (${easyticket.duffelTestMode() ? 'TEST mode' : 'LIVE mode'}, reservations cancelled after ${easyticket.holdHours()}h)`
+    : 'easyticket Duffel: OFF (DUFFEL_ACCESS_TOKEN not set)');
+  easyticket.startSweeper();
 });
