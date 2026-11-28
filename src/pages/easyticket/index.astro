@@ -1,0 +1,499 @@
+---
+// EasyTicket: a standalone one-page site for onward tickets (real Duffel hold bookings that cancel themselves).
+// Its own brand on purpose: no Medejoni header, footer, WhatsApp button or mention.
+import '@fontsource-variable/rubik/wght.css';
+import rubikHebrew from '@fontsource-variable/rubik/files/rubik-hebrew-wght-normal.woff2?url';
+
+const PRICE = 29; // ₪ per passenger
+const FEE_RATE = 0.05; // credit card fee
+const total = (PRICE * (1 + FEE_RATE)).toFixed(2);
+const title = 'כרטיס המשך אמיתי תוך דקות | EasyTicket';
+const description = 'הזמנת טיסה זמנית עם קוד הזמנה אמיתי שאפשר לבדוק באתר חברת התעופה. להצגה בצ׳ק-אין ובגבול. 29 ₪ לנוסע.';
+const supportEmail = '[support email]';
+const countries = ['תאילנד', 'פרו', 'קולומביה', 'ברזיל', 'ארגנטינה', 'צ׳ילה', 'בוליביה', 'אקוודור'];
+const faqs = [
+  ['זה חוקי? זה לא כרטיס מזויף?', 'זו הזמנה אמיתית לגמרי במערכת של חברת התעופה, עם קוד הזמנה שאפשר לבדוק. היא לא משולמת לחברת התעופה, ולכן מתבטלת לבד אחרי זמן קצר.'],
+  ['איך בודקים שההזמנה אמיתית?', 'נכנסים לאתר חברת התעופה, ל-Manage Booking, ומקלידים את קוד ההזמנה ואת שם המשפחה. בעמוד האישור יש הסבר מסודר.'],
+  ['כמה זמן לוקח לקבל את המייל?', 'בדרך כלל כמה דקות אחרי התשלום. אם לא הצלחנו להפיק הזמנה, הכסף חוזר במלואו.'],
+  ['אפשר לטוס עם זה?', 'לא. זו הזמנה זמנית בלבד, להצגה בצ׳ק-אין, בגבול או בבקשת ויזה. ההחלטה הסופית תמיד אצל חברת התעופה וביקורת הגבולות.'],
+];
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'Product', name: 'כרטיס המשך (הזמנת טיסה זמנית)', description, brand: { '@type': 'Brand', name: 'EasyTicket' }, offers: { '@type': 'Offer', price: total, priceCurrency: 'ILS', availability: 'https://schema.org/InStock' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+const plane = 'M40 10c-2-2-5-1-7 1l-6 6-15-5-3 3 12 8-6 6-5-1-2 2 6 4 4 6 2-2-1-5 6-6 8 12 3-3-5-15 6-6c2-2 3-5 1-7z';
+---
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <!-- Not indexed until payment and booking are live. Remove before launch. -->
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://medejoni.com/easyticket/">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:locale" content="he_IL">
+  <meta name="theme-color" content="#fff8e1">
+  <link rel="icon" href={`data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path d="${plane}" fill="#fcd116" stroke="#141b2d" stroke-width="2.4" stroke-linejoin="round"/></svg>`)}`}>
+  <link rel="preload" href={rubikHebrew} as="font" type="font/woff2" crossorigin>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</head>
+<body>
+<a class="skip" href="#order">דילוג לטופס ההזמנה</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="/easyticket/" dir="ltr" aria-label="EasyTicket, דף הבית">
+      <svg aria-hidden="true" width="28" height="28" viewBox="0 0 48 48"><path d={plane} fill="#fcd116" stroke="#141b2d" stroke-width="2.4" stroke-linejoin="round" /></svg>
+      <span>Easy<b>Ticket</b></span>
+    </a>
+    <a class="top-link" href="#faq">שאלות נפוצות</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-text">
+        <span class="badge"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0f7a55" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>הזמנה אמיתית שאפשר לבדוק</span>
+        <h1>כרטיס המשך אמיתי, תוך כמה דקות</h1>
+        <p class="lead">הזמנת טיסה זמנית עם קוד הזמנה שאפשר לבדוק באתר חברת התעופה. מציגים בצ׳ק-אין או בגבול, וההזמנה מתבטלת לבד.</p>
+        <p class="price"><strong>{PRICE} ₪</strong> <span>+ 5% עמלת אשראי · לנוסע · בלי הרשמה</span></p>
+        <a class="btn btn-main hero-cta" href="#order">להזמנת כרטיס המשך</a>
+        <ul class="ticks">
+          <li>הזמנה אמיתית במערכת של חברת התעופה</li>
+          <li>מגיעה למייל כ-PDF תוך דקות</li>
+          <li>לא הצלחנו להפיק? הכסף חוזר במלואו</li>
+        </ul>
+      </div>
+
+      <!-- The order form lives on the same page. -->
+      <div class="card order" id="order">
+        <div class="steps" aria-hidden="true"><span data-bar="1" class="on"></span><span data-bar="2"></span><span data-bar="3"></span></div>
+
+        <form id="f-route" class="step" data-step="1" novalidate>
+          <h2>לאן ממשיכים?</h2>
+          <div class="field ac">
+            <label for="from">מאיפה טסים?</label>
+            <input id="from" name="from" autocomplete="off" placeholder="עיר או שדה תעופה, למשל לימה" required>
+            <ul class="ac-list" role="listbox" hidden></ul>
+            <small>המדינה שבה מבקשים מכם הוכחת יציאה</small>
+          </div>
+          <div class="field ac">
+            <label for="to">לאן?</label>
+            <input id="to" name="to" autocomplete="off" placeholder="למשל בוגוטה" required>
+            <ul class="ac-list" role="listbox" hidden></ul>
+            <small>טיפ: יעד קרוב וזול, למשל מדינה שכנה</small>
+          </div>
+          <div class="field">
+            <label for="date">תאריך הטיסה</label>
+            <input id="date" name="date" type="date" required>
+            <small>בדרך כלל שבועיים אחרי הנחיתה</small>
+          </div>
+          <p class="err" role="alert" hidden></p>
+          <button class="btn btn-main" type="submit">חיפוש טיסות</button>
+        </form>
+
+        <div class="step" data-step="2" hidden>
+          <button class="back" type="button" data-go="1">→ חזרה</button>
+          <h2>בחרו טיסה</h2>
+          <p class="muted" id="route-line"></p>
+          <p class="loading" hidden>מחפשים טיסות שאפשר להזמין…</p>
+          <ul class="flights" id="flights"></ul>
+          <p class="err" role="alert" hidden></p>
+          <p class="muted small">המחיר שלכם קבוע: {PRICE} ₪ + 5%, לא משנה איזו טיסה תבחרו.</p>
+        </div>
+
+        <form id="f-pax" class="step" data-step="3" hidden novalidate>
+          <button class="back" type="button" data-go="2">→ חזרה</button>
+          <h2>פרטי הנוסע</h2>
+          <p class="note">שם באנגלית, <strong>בדיוק כמו בדרכון</strong>. אחרת חברת התעופה לא תזהה את ההזמנה.</p>
+          <div class="row2">
+            <div class="field"><label for="given">שם פרטי</label><input id="given" dir="ltr" autocomplete="given-name" required pattern="[A-Za-z][A-Za-z \-']*"></div>
+            <div class="field"><label for="family">שם משפחה</label><input id="family" dir="ltr" autocomplete="family-name" required pattern="[A-Za-z][A-Za-z \-']*"></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="dob">תאריך לידה</label><input id="dob" type="date" required></div>
+            <div class="field"><label for="gender">מגדר (כמו בדרכון)</label><select id="gender" required><option value="">בחירה</option><option value="f">נקבה</option><option value="m">זכר</option></select></div>
+          </div>
+          <div class="field"><label for="email">מייל</label><input id="email" type="email" dir="ltr" autocomplete="email" required><small>לכאן נשלח את ההזמנה</small></div>
+          <div class="field"><label for="phone">טלפון</label><input id="phone" type="tel" dir="ltr" autocomplete="tel" placeholder="+972 50 000 0000" required></div>
+          <p class="err" role="alert" hidden></p>
+          <button class="btn btn-main" type="submit">להמשך</button>
+        </form>
+
+        <form id="f-pay" class="step" data-step="4" hidden novalidate>
+          <button class="back" type="button" data-go="3">→ חזרה</button>
+          <h2>סיכום ותשלום</h2>
+          <dl class="sum">
+            <div><dt>טיסה</dt><dd id="s-flight" dir="ltr"></dd></div>
+            <div><dt>תאריך</dt><dd id="s-date"></dd></div>
+            <div><dt>נוסע</dt><dd id="s-pax" dir="ltr"></dd></div>
+            <div class="sep"><dt>כרטיס המשך</dt><dd>{PRICE.toFixed(2)} ₪</dd></div>
+            <div><dt>עמלת אשראי 5%</dt><dd>{(PRICE * FEE_RATE).toFixed(2)} ₪</dd></div>
+            <div class="tot"><dt>סה״כ</dt><dd>{total} ₪</dd></div>
+          </dl>
+          <label class="agree"><input type="checkbox" id="agree" required>הבנתי שזו הזמנה זמנית שתבוטל, ולא כרטיס שאפשר לטוס איתו.</label>
+          <p class="muted small">התשלום מאובטח. החיוב יופיע בדף החשבון בשם [שם העסק בחיוב], ובנק ישראלי עשוי לגבות עמלת המרה קטנה.</p>
+          <p class="err" role="alert" hidden></p>
+          <button class="btn btn-main" type="submit">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            לתשלום מאובטח · {total} ₪
+          </button>
+        </form>
+
+        <div class="step done" data-step="5" hidden>
+          <div class="ok-dot"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0f7a55" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
+          <h2>כרטיס ההמשך שלך מוכן</h2>
+          <p class="muted">שלחנו אותו גם למייל <span dir="ltr" id="d-email"></span></p>
+          <div class="ticket">
+            <div class="t-head"><span id="d-airline"></span><span class="chip-ok">מוזמן · ממתין לתשלום</span></div>
+            <div class="t-route" dir="ltr"><div><b id="d-from"></b><small id="d-dep"></small></div><svg aria-hidden="true" width="44" height="20" viewBox="0 0 44 20" fill="none" stroke="#9aa1ad" stroke-width="1.6" stroke-linecap="round"><path d="M2 10h38M34 4l6 6-6 6"/></svg><div><b id="d-to"></b><small id="d-no"></small></div></div>
+            <div class="t-pnr"><small>קוד הזמנה (PNR)</small><b dir="ltr" id="d-pnr"></b></div>
+          </div>
+          <a class="btn btn-main" href="#" id="d-pdf">הורדת PDF</a>
+          <p class="muted small">ההזמנה תבוטל אוטומטית בתום התוקף, בלי שום פעולה מצדכם.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block" id="how">
+    <h2 class="h2">איך זה עובד</h2>
+    <ol class="how">
+      <li><b>ממלאים</b><span>מאיפה, לאן ומתי, ובוחרים טיסה מהרשימה. לוקח פחות מ-3 דקות.</span></li>
+      <li><b>משלמים</b><span>תשלום מאובטח בכרטיס אשראי. {PRICE} ₪ לנוסע, ועוד 5% עמלת אשראי.</span></li>
+      <li><b>מקבלים במייל</b><span>PDF עם קוד הזמנה וקישור לבדיקה באתר חברת התעופה.</span></li>
+    </ol>
+  </section>
+
+  <section class="wrap block">
+    <h2 class="h2">צריך כרטיס המשך ל...?</h2>
+    <ul class="chips">{countries.map((c) => <li>{c}</li>)}</ul>
+  </section>
+
+  <section class="wrap block" id="faq">
+    <h2 class="h2">שאלות נפוצות</h2>
+    <div class="faq">
+      {faqs.map(([q, a], i) => <details open={i === 0}><summary>{q}</summary><p>{a}</p></details>)}
+    </div>
+  </section>
+
+  <section class="wrap block">
+    <div class="notice">
+      <strong>חשוב לדעת:</strong> זו הזמנה זמנית ולא כרטיס שאפשר לטוס איתו. ההחלטה הסופית תמיד אצל חברת התעופה וביקורת הגבולות.
+    </div>
+  </section>
+
+  <section class="wrap block">
+    <div class="contact">
+      <div><b>שאלה? כתבו לנו</b><span>עונים במייל, בעברית</span></div>
+      <a class="btn btn-ghost" dir="ltr" href={`mailto:${supportEmail}`}>{supportEmail}</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <nav aria-label="מידע משפטי"><a href="#">תנאי שימוש</a><a href="#">מדיניות החזרים</a><a href="#">פרטיות</a><a href="#">נגישות</a></nav>
+    <span>© 2026 EasyTicket</span>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky">
+  <div><b>{PRICE} ₪</b><small>+ 5% עמלת אשראי</small></div>
+  <a class="btn btn-main" href="#order">להזמנה</a>
+</div>
+
+<style is:global>
+  :root {
+    --ink: #141b2d; --text: #374151; --muted: #5f6673; --line: #e5e7eb; --soft: #f6f7f9;
+    --yellow: #fcd116; --cream: #fff8e1; --blue: #2852a0; --ok: #0f7a55; --ok-bg: #d9f7ef; --red: #b00d1f;
+    --shadow: 0 2px 8px #1118270f; --shadow-lg: 0 12px 28px #1118271a;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #fff; color: var(--ink); font-family: 'Rubik Variable', 'Rubik', system-ui, sans-serif; font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  a { color: var(--blue); }
+  button, input, select { font: inherit; color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+  .skip { position: absolute; right: -9999px; }
+  .skip:focus { right: 12px; top: 12px; z-index: 50; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 10px; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+  .top { background: #fff; border-bottom: 1px solid #eef0f3; }
+  .top-in { display: flex; align-items: center; justify-content: space-between; min-height: 64px; }
+  .logo { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); font-size: 21px; font-weight: 800; letter-spacing: -0.3px; }
+  .logo b { color: var(--blue); font-weight: 800; }
+  .top-link { color: var(--ink); text-decoration: none; font-weight: 500; min-height: 44px; display: flex; align-items: center; }
+
+  .hero { background: var(--cream); padding: 24px 0 32px; }
+  .hero-in { display: grid; gap: 24px; align-items: start; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; background: #fff; border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 500; }
+  h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.15; font-weight: 800; letter-spacing: -0.5px; margin: 14px 0 10px; }
+  .lead { font-size: 17px; line-height: 1.6; color: var(--text); margin: 0 0 14px; max-width: 520px; }
+  .price { margin: 0 0 16px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .price strong { font-size: 30px; font-weight: 800; }
+  .price span { color: var(--muted); font-size: 15px; }
+  .ticks { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 8px; }
+  .ticks li { padding-right: 28px; position: relative; }
+  .ticks li::before { content: ''; position: absolute; right: 0; top: 4px; width: 18px; height: 18px; background: no-repeat center / 18px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f7a55' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E"); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 22px; border-radius: 12px; border: 0; font-weight: 700; font-size: 17px; text-decoration: none; cursor: pointer; }
+  .btn-main { background: var(--yellow); color: var(--ink); width: 100%; }
+  .btn-main:hover { background: #f2c500; }
+  .btn-main[disabled] { opacity: .6; cursor: wait; }
+  .btn-ghost { background: #fff; color: var(--ink); border: 1.5px solid #d1d5db; font-weight: 500; font-size: 16px; }
+
+  .card { background: #fff; border-radius: 16px; box-shadow: var(--shadow-lg); border: 1px solid #eef0f3; padding: 20px 16px; scroll-margin-top: 16px; }
+  .steps { display: flex; gap: 4px; margin-bottom: 16px; }
+  .steps span { flex: 1; height: 4px; border-radius: 4px; background: var(--line); }
+  .steps span.on { background: var(--ink); }
+  .step h2 { font-size: 22px; margin: 0 0 14px; font-weight: 800; }
+  .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; position: relative; }
+  .field label { font-weight: 500; font-size: 15px; }
+  .field small, .muted { color: var(--muted); font-size: 13px; }
+  .muted { font-size: 15px; margin: 0 0 12px; }
+  .small { font-size: 13px; }
+  input, select { height: 50px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--soft); padding: 0 14px; font-size: 16px; width: 100%; }
+  input:focus, select:focus { border-color: var(--blue); background: #fff; outline: none; }
+  input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--red); }
+  input[dir="ltr"] { text-align: left; }
+  .row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .err { color: var(--red); font-size: 14px; margin: 0 0 12px; }
+  .note { background: var(--cream); border-radius: 12px; padding: 12px 14px; font-size: 14px; color: var(--text); margin: 0 0 14px; }
+  .back { background: none; border: 0; color: var(--blue); font-weight: 500; padding: 0; min-height: 44px; cursor: pointer; }
+  .loading { color: var(--muted); }
+
+  .ac-list { position: absolute; top: 78px; right: 0; left: 0; z-index: 10; list-style: none; margin: 0; padding: 6px; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow-lg); max-height: 280px; overflow: auto; }
+  .ac-list li { padding: 10px 12px; border-radius: 8px; cursor: pointer; display: flex; justify-content: space-between; gap: 8px; }
+  .ac-list li:hover, .ac-list li[aria-selected="true"] { background: var(--soft); }
+  .ac-list code { font-family: inherit; font-weight: 700; color: var(--muted); }
+
+  .flights { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 10px; }
+  .flight { width: 100%; text-align: right; background: #fff; border: 1.5px solid var(--line); border-radius: 14px; padding: 14px; cursor: pointer; display: grid; gap: 6px; }
+  .flight:hover { border-color: var(--ink); }
+  .f-top { display: flex; justify-content: space-between; font-weight: 700; }
+  .f-times { display: flex; justify-content: space-between; align-items: center; font-size: 20px; font-weight: 800; direction: ltr; }
+  .f-times small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
+  .f-meta { font-size: 13px; color: var(--muted); }
+
+  .sum { margin: 0 0 14px; border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; display: grid; gap: 8px; }
+  .sum div { display: flex; justify-content: space-between; gap: 12px; }
+  .sum dt { color: var(--muted); }
+  .sum dd { margin: 0; font-weight: 500; }
+  .sum .sep { border-top: 1px solid #eef0f3; padding-top: 8px; }
+  .sum .tot { font-size: 18px; } .sum .tot dt { color: var(--ink); font-weight: 700; } .sum .tot dd { font-weight: 800; }
+  .agree { display: flex; gap: 12px; align-items: flex-start; background: var(--cream); border-radius: 12px; padding: 14px; margin-bottom: 12px; cursor: pointer; }
+  .agree input { width: 22px; height: 22px; margin: 0; flex-shrink: 0; accent-color: var(--ink); }
+
+  .done { text-align: center; }
+  .ok-dot { width: 60px; height: 60px; border-radius: 50%; background: var(--ok-bg); display: grid; place-items: center; margin: 0 auto 10px; }
+  .ticket { text-align: right; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; margin-bottom: 14px; }
+  .t-head { display: flex; justify-content: space-between; align-items: center; background: var(--soft); padding: 10px 14px; font-weight: 500; font-size: 14px; }
+  .chip-ok { background: var(--ok-bg); color: var(--ok); border-radius: 999px; padding: 3px 10px; font-size: 12px; }
+  .t-route { display: flex; justify-content: space-between; align-items: center; padding: 14px; }
+  .t-route b { font-size: 24px; display: block; } .t-route small { color: var(--muted); font-size: 12px; }
+  .t-pnr { padding: 0 14px 14px; display: grid; } .t-pnr small { color: var(--muted); } .t-pnr b { font-size: 24px; letter-spacing: 3px; text-align: right; }
+
+  .block { padding-top: 36px; }
+  .h2 { font-size: 24px; font-weight: 700; margin: 0 0 16px; }
+  .how { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; counter-reset: s; }
+  .how li { counter-increment: s; display: grid; grid-template-columns: 36px 1fr; column-gap: 14px; padding: 16px; border: 1px solid #eef0f3; border-radius: 16px; box-shadow: var(--shadow); }
+  .how li::before { content: counter(s); grid-row: span 2; width: 36px; height: 36px; border-radius: 50%; background: var(--cream); display: grid; place-items: center; font-weight: 800; }
+  .how b { font-size: 17px; } .how span { color: var(--text); font-size: 15px; }
+  .chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips li { border: 1.5px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: 15px; }
+  .faq { display: grid; gap: 10px; }
+  .faq details { border: 1px solid var(--line); border-radius: 16px; padding: 0 16px; }
+  .faq summary { cursor: pointer; font-weight: 500; padding: 14px 0; min-height: 44px; }
+  .faq details[open] summary { font-weight: 700; }
+  .faq p { margin: 0 0 14px; color: var(--text); line-height: 1.6; }
+  .notice { background: var(--cream); border-radius: 16px; padding: 16px; color: var(--text); line-height: 1.6; }
+  .notice strong { color: var(--ink); }
+  .contact { border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: grid; gap: 12px; }
+  .contact div { display: grid; } .contact span { color: var(--muted); font-size: 14px; }
+
+  .foot { margin-top: 40px; background: var(--soft); padding: 24px 0 96px; color: var(--muted); font-size: 14px; }
+  .foot-in { display: flex; flex-direction: column; gap: 10px; }
+  .foot nav { display: flex; flex-wrap: wrap; gap: 8px 16px; } .foot a { color: var(--text); }
+
+  .sticky { position: fixed; bottom: 0; left: 0; right: 0; z-index: 20; display: flex; align-items: center; gap: 12px; padding: 10px 16px 14px; background: #fff; border-top: 1px solid #eef0f3; box-shadow: 0 -4px 16px #1118270f; transition: transform .2s; }
+  .sticky div { display: grid; } .sticky small { color: var(--muted); font-size: 12px; } .sticky b { font-size: 17px; }
+  .sticky .btn { flex: 1; min-height: 48px; }
+  .sticky.hide { transform: translateY(110%); }
+
+  @media (min-width: 900px) {
+    .hero { padding: 56px 0 64px; }
+    .hero-in { grid-template-columns: 1fr 440px; gap: 56px; }
+    .hero-cta { display: none; }
+    .card { padding: 28px; }
+    .how { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .faq { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+    .contact { grid-template-columns: 1fr auto; align-items: center; }
+    .sticky { display: none; }
+    .foot { padding-bottom: 24px; }
+    .foot-in { flex-direction: row; justify-content: space-between; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+
+<script>
+  // One page, four steps. Search and places come from /api/easyticket/* (Duffel).
+  // Paying is not connected yet: the pay button only shows the confirmation in demo mode (?demo).
+  const $ = (s: string, el: ParentNode = document) => el.querySelector(s) as HTMLElement;
+  const demo = new URLSearchParams(location.search).has('demo');
+  const state: any = { from: null, to: null, date: '', offer: null };
+
+  const DEMO_PLACES = [
+    { code: 'LIM', name: 'Jorge Chávez International Airport', city: 'Lima', country: 'PE' },
+    { code: 'BOG', name: 'El Dorado International Airport', city: 'Bogotá', country: 'CO' },
+    { code: 'BKK', name: 'Suvarnabhumi Airport', city: 'Bangkok', country: 'TH' },
+    { code: 'KUL', name: 'Kuala Lumpur International Airport', city: 'Kuala Lumpur', country: 'MY' },
+  ];
+  const demoOffers = (o: string, d: string, date: string) => [
+    ['LATAM Airlines', 'LA2464', '07:15', '10:05', 'PT2H50M'],
+    ['Avianca', 'AV42', '12:40', '15:35', 'PT2H55M'],
+    ['Sky Airline', 'H2 5310', '18:20', '21:10', 'PT2H50M'],
+  ].map(([airline, flight, dep, arr, duration], i) => ({ offerId: 'demo' + i, airline, flights: [{ flight, airline, from: o, to: d, departs: `${date}T${dep}`, arrives: `${date}T${arr}`, duration }] }));
+
+  function go(n: number) {
+    document.querySelectorAll<HTMLElement>('.step').forEach((s) => (s.hidden = s.dataset.step !== String(n)));
+    document.querySelectorAll<HTMLElement>('[data-bar]').forEach((b) => b.classList.toggle('on', Number(b.dataset.bar) <= Math.min(n, 3)));
+    $('#order').scrollIntoView({ block: 'start' });
+    const first = $(`.step[data-step="${n}"] input, .step[data-step="${n}"] button:not(.back), .step[data-step="${n}"] h2`);
+    first?.focus({ preventScroll: true });
+  }
+  document.querySelectorAll<HTMLElement>('[data-go]').forEach((b) => b.addEventListener('click', () => go(Number(b.dataset.go))));
+
+  function showErr(form: Element, msg: string) { const e = $('.err', form as ParentNode); e.textContent = msg; e.hidden = !msg; }
+
+  // ---- airport autocomplete ----
+  function autocomplete(input: HTMLInputElement, key: 'from' | 'to') {
+    const list = input.parentElement!.querySelector('.ac-list') as HTMLUListElement;
+    let t: any;
+    input.addEventListener('input', () => {
+      state[key] = null;
+      clearTimeout(t);
+      const q = input.value.trim();
+      if (q.length < 2) { list.hidden = true; return; }
+      t = setTimeout(async () => {
+        let places = DEMO_PLACES.filter((p) => `${p.city} ${p.name} ${p.code}`.toLowerCase().includes(q.toLowerCase()));
+        if (!demo) {
+          const r = await fetch('/api/easyticket/places?q=' + encodeURIComponent(q)).then((r) => r.json()).catch(() => null);
+          places = r?.places || [];
+        }
+        list.innerHTML = '';
+        for (const p of places) {
+          const li = document.createElement('li');
+          li.setAttribute('role', 'option');
+          li.innerHTML = `<span></span><code dir="ltr"></code>`;
+          li.querySelector('span')!.textContent = `${p.city || p.name}${p.city && p.name !== p.city ? ' · ' + p.name : ''}`;
+          li.querySelector('code')!.textContent = p.code;
+          li.addEventListener('mousedown', (e) => { e.preventDefault(); state[key] = p; input.value = `${p.city || p.name} (${p.code})`; list.hidden = true; input.removeAttribute('aria-invalid'); });
+          list.append(li);
+        }
+        list.hidden = !places.length;
+      }, 250);
+    });
+    input.addEventListener('blur', () => setTimeout(() => (list.hidden = true), 100));
+  }
+  autocomplete($('#from') as HTMLInputElement, 'from');
+  autocomplete($('#to') as HTMLInputElement, 'to');
+  const dateIn = $('#date') as HTMLInputElement;
+  const today = new Date();
+  dateIn.min = new Date(today.getTime() + 2 * 864e5).toISOString().slice(0, 10);
+  dateIn.value = new Date(today.getTime() + 14 * 864e5).toISOString().slice(0, 10);
+
+  const hm = (iso: string) => iso?.slice(11, 16) || '';
+  const dur = (p: string) => { const m = /PT(?:(\d+)H)?(?:(\d+)M)?/.exec(p || ''); return m ? `${m[1] || 0}:${(m[2] || '0').padStart(2, '0')} שע׳` : ''; };
+  const heDate = (d: string) => new Date(d + 'T12:00').toLocaleDateString('he-IL', { day: 'numeric', month: 'long', year: 'numeric' });
+
+  // ---- step 1: search ----
+  $('#f-route').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.currentTarget as HTMLFormElement;
+    for (const k of ['from', 'to'] as const) ($('#' + k) as HTMLInputElement).toggleAttribute('aria-invalid', !state[k]);
+    if (!state.from || !state.to) return showErr(form, 'בחרו עיר או שדה תעופה מהרשימה שנפתחת');
+    if (state.from.code === state.to.code) return showErr(form, 'המוצא והיעד צריכים להיות שונים');
+    if (!dateIn.value) return showErr(form, 'בחרו תאריך');
+    showErr(form, '');
+    state.date = dateIn.value;
+    go(2);
+    const rl = $('#route-line'), bdi = document.createElement('bdi');
+    bdi.dir = 'ltr';
+    bdi.textContent = `${state.from.city || state.from.code} → ${state.to.city || state.to.code}`;
+    rl.replaceChildren(bdi, ` · ${heDate(state.date)}`);
+    const step = $('.step[data-step="2"]');
+    const list = $('#flights');
+    list.innerHTML = '';
+    showErr(step, '');
+    $('.loading', step).hidden = false;
+    let offers: any[] = [];
+    if (demo) offers = demoOffers(state.from.code, state.to.code, state.date);
+    else {
+      const r = await fetch('/api/easyticket/search', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ origin: state.from.code, destination: state.to.code, date: state.date, adults: 1 }) }).then((r) => r.json()).catch(() => null);
+      if (!r?.ok) showErr(step, r?.message || 'החיפוש לא הצליח, נסו שוב בעוד רגע');
+      offers = r?.offers || [];
+    }
+    $('.loading', step).hidden = true;
+    if (!offers.length && !$('.err', step).textContent) showErr(step, 'לא מצאנו טיסות שאפשר להזמין בתאריך הזה. נסו תאריך או יעד אחר.');
+    for (const o of offers.slice(0, 8)) {
+      const f = o.flights[0], l = o.flights.at(-1);
+      const li = document.createElement('li');
+      li.innerHTML = `<button type="button" class="flight"><span class="f-top"><span class="a"></span><span class="n" dir="ltr"></span></span><span class="f-times"><span><span class="d"></span><small class="df"></small></span><small class="du"></small><span><span class="r"></span><small class="dt"></small></span></span><span class="f-meta"></span></button>`;
+      const q = (s: string) => li.querySelector(s)!;
+      q('.a').textContent = o.airline || f.airline;
+      q('.n').textContent = o.flights.map((x: any) => x.flight).join(' + ');
+      q('.d').textContent = hm(f.departs); q('.df').textContent = f.from;
+      q('.r').textContent = hm(l.arrives); q('.dt').textContent = l.to;
+      q('.du').textContent = o.flights.length > 1 ? `עצירה ב-${f.to}` : dur(f.duration);
+      q('.f-meta').textContent = o.flights.length > 1 ? 'טיסה עם עצירה אחת' : 'טיסה ישירה';
+      q('button').addEventListener('click', () => { state.offer = o; go(3); });
+      list.append(li);
+    }
+  });
+
+  // ---- step 2 → 3: passenger ----
+  $('#f-pax').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const form = e.currentTarget as HTMLFormElement;
+    let bad = '';
+    form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input, select').forEach((el) => {
+      const ok = el.checkValidity();
+      el.toggleAttribute('aria-invalid', !ok);
+      if (!ok && !bad) bad = el.id === 'given' || el.id === 'family' ? 'השם באותיות אנגליות, כמו בדרכון' : el.id === 'email' ? 'כתובת המייל לא תקינה' : 'יש למלא את כל השדות';
+    });
+    if (bad) return showErr(form, bad);
+    showErr(form, '');
+    const f = state.offer.flights[0], l = state.offer.flights.at(-1);
+    $('#s-flight').textContent = `${f.from} → ${l.to} · ${state.offer.flights.map((x: any) => x.flight).join(' + ')}`;
+    $('#s-date').textContent = `${heDate(state.date)}, ${hm(f.departs)}`;
+    $('#s-pax').textContent = `${(($('#given') as HTMLInputElement).value + ' ' + ($('#family') as HTMLInputElement).value).toUpperCase()}`;
+    go(4);
+  });
+
+  // ---- step 4: pay ----
+  $('#f-pay').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const form = e.currentTarget as HTMLFormElement;
+    if (!($('#agree') as HTMLInputElement).checked) return showErr(form, 'צריך לאשר שזו הזמנה זמנית');
+    if (!demo) return showErr(form, 'התשלום עוד לא מחובר. זה השלב הבא.');
+    const f = state.offer.flights[0], l = state.offer.flights.at(-1);
+    $('#d-email').textContent = ($('#email') as HTMLInputElement).value;
+    $('#d-airline').textContent = state.offer.airline;
+    $('#d-from').textContent = f.from; $('#d-dep').textContent = `${state.date} · ${hm(f.departs)}`;
+    $('#d-to').textContent = l.to; $('#d-no').textContent = state.offer.flights.map((x: any) => x.flight).join(' + ');
+    $('#d-pnr').textContent = 'DEMO12';
+    go(5);
+  });
+
+  // Hide the sticky bar while the form is on screen.
+  const sticky = $('#sticky');
+  new IntersectionObserver(([en]) => sticky.classList.toggle('hide', en.isIntersecting), { threshold: 0.1 }).observe($('#order'));
+</script>
+</body>
+</html>
