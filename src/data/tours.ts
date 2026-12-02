@@ -262,7 +262,12 @@ const allTours: Tour[] = [
     duration: '4 עד 6 שעות',
     tags: [pickupHotel, 'טעימות אוכל', '4 עד 6 שעות'],
     images: ['comuna-13-tour-que-chimba-medellin', 'comuna-13-medellin-view', 'comuna-13-street-art', 'comuna-13-medellin', 'comuna-13-crafts-market'],
-    faq: [{ q: 'כמה זמן נמשך הסיור?', a: 'בין 4 ל־6 שעות, כולל איסוף מהמלון וחזרה.' }, ...commonFaq],
+    faq: [
+      { q: 'כמה זמן נמשך הסיור?', a: 'בין 4 ל־6 שעות, כולל איסוף מהמלון וחזרה.' },
+      { q: 'האם קומונה 13 בטוחה?', a: 'כן. היא היום אחד המקומות המתוירים במדג׳ין, ועם מדריך מקומי מבינים גם את הסיפור שלה.' },
+      { q: 'מתאים לילדים ולמבוגרים?', a: 'כן. יש מדרגות נעות, אבל גם קטעים בעלייה, אז כדאי נעליים נוחות.' },
+      ...commonFaq,
+    ],
     featured: true,
   },
   {
@@ -297,7 +302,12 @@ const allTours: Tour[] = [
     duration: 'יום מלא',
     tags: [pickupHotel, 'מדריך צמוד', 'שני סיורים ביום אחד'],
     images: ['comuna-13-medellin-christ-statue', 'pablo-escobar-tour-medellin', 'comuna-13-tour-que-chimba-medellin', 'pablo-escobar-museum-medellin', 'comuna-13-street-art', 'comuna-13-medellin-view'],
-    faq: [...commonFaq],
+    faq: [
+      { q: 'מה ההבדל בין הסיור המשולב לסיורים הנפרדים?', a: 'בסיור המשולב עושים את שניהם ביום אחד, עם אותו נהג ומדריך, וזה יוצא זול יותר משני סיורים נפרדים.' },
+      { q: 'כמה הליכה יש?', a: 'בחלק של פבלו אסקובר מעט מאוד. בקומונה 13 יש מדרגות נעות, אבל גם קטעים בעלייה.' },
+      { q: 'הכניסה למוזיאון כלולה?', a: 'לא. משלמים עליה במקום.' },
+      ...commonFaq,
+    ],
   },
   {
     slug: 'colombian-for-a-day',
@@ -373,7 +383,12 @@ const allTours: Tour[] = [
     tags: ['כולל כרטיס', 'כל הבירות כלולות'],
     images: ['atletico-nacional-stadium-flags', 'atletico-nacional-match-medellin', 'atletico-nacional-fans-medellin'],
     video: { name: 'atletico-nacional-stadium-video', poster: 'atletico-nacional-stadium-flags', title: 'האווירה ביציע במשחק של אתלטיקו נסיונל במדג׳ין – וידאו' },
-    faq: [{ q: 'מתי יש משחקים?', a: 'לפי לוח המשחקים של הליגה. כתבו ליונתן ונבדוק תאריכים פנויים.' }, ...commonFaq],
+    faq: [
+      { q: 'מתי יש משחקים?', a: 'לפי לוח המשחקים של הליגה. כתבו ליונתן ונבדוק תאריכים פנויים.' },
+      { q: 'הכרטיס כלול במחיר?', a: 'כן. המחיר כולל כרטיס ביציע Oriental Baja, הסעה הלוך וחזור, מדריך וכל הבירות לפני המשחק.' },
+      { q: 'מה ללבוש ומה להביא?', a: 'חולצה ירוקה או לבנה, תעודה מזהה או דרכון, ומזומן לאוכל. לא מגיעים עם חולצה של הקבוצה היריבה.' },
+      ...commonFaq,
+    ],
     featured: true,
   },
   {
