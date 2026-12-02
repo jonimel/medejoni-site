@@ -16,6 +16,7 @@ const Content = article?.Content;
 const toc = article
   ? article.getHeadings().filter((h) => h.depth === 2).map((h) => ({ id: h.slug, title: h.text }))
   : guide.sections.map((s) => ({ id: s.id, title: s.title }));
+if (guide.faq?.length) toc.push({ id: 'faq', title: 'שאלות נפוצות' });
 const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
 const abs = (p: string) => new URL(p, Astro.site).toString();
 const ld = [
@@ -41,6 +42,13 @@ const ld = [
     ],
   },
 ];
+if (guide.faq?.length) {
+  ld.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: guide.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  } as any);
+}
 ---
 <Base title={guide.seoTitle ?? guide.title} description={guide.description} image={img(guide.image)} imageAlt={guide.title} nav="guides" jsonLd={ld} ogType="article" noindex={isDraft(guide)}>
   <article>
@@ -65,6 +73,14 @@ const ld = [
       </aside>
       <div class="prose">
         {Content && <div class="md"><Content /></div>}
+        {guide.faq && guide.faq.length > 0 && (
+          <section id="faq" data-sec>
+            <h2>שאלות נפוצות</h2>
+            <div class="faq">
+              {guide.faq.map((f, i) => <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+            </div>
+          </section>
+        )}
         {guide.tours && guide.tours.length > 0 && (
           <section>
             <h2>הטיולים מהמאמר</h2>
