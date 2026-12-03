@@ -122,6 +122,7 @@ export const photoAlt: Record<string, string> = {
   'minca-jungle-waterfall-sun-rays': "מפל בג'ונגל של מינקה עם קרני שמש בין העצים",
   'pozo-azul-minca-jungle-waterfall': "פוסו אסול במינקה – מפל קטן ובריכה ירוקה בין עצי הג'ונגל",
   'cacao-pods-minca-finca-la-candelaria': "פירות קקאו פתוחים עם הזרעים – סיור קקאו בחוות לה קנדלריה במינקה",
+  'minca-hummingbird-sierra-nevada': "יונק דבש בטיסה ליד פרח סגול בהרי מינקה, סיירה נבדה",
 };
 
 /** Hebrew description of a photo, for alt text. */

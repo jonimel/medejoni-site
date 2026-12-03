@@ -901,7 +901,7 @@ const allTours: Tour[] = [
     ages: 'מתאים לכל הגילאים, גם למשפחות עם ילדים',
     bring: ['בגד ים ומגבת', 'נעליים נוחות שמותר להן להירטב', 'דוחה יתושים', 'מזומן לסיור ולכניסה'],
     goodToKnow: ['מלון מחוץ לכפר מינקה: האיסוף בתוספת תשלום, לפי המיקום.', 'הג׳יפ פרטי, כך שמחיר הג׳יפ מתחלק ביניכם.'],
-    images: ['cacao-pods-minca-finca-la-candelaria', 'marinka-waterfall-minca'],
+    images: ['cacao-pods-minca-finca-la-candelaria', 'marinka-waterfall-minca', 'minca-hummingbird-sierra-nevada'],
     faq: [
       { q: 'סיור הקקאו והכניסה למפל כלולים?', a: 'לא. את סיור הקקאו בחווה ואת הכניסה למפלי מרינקה משלמים במקום, במזומן.' },
       { q: 'אפשר לעשות את הטיול באופנוע?', a: 'כן, יש גם אפשרות באופנוע עם נהג. דברו איתי לפרטים.' },
