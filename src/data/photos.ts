@@ -128,6 +128,10 @@ export const photoAlt: Record<string, string> = {
   'colombian-coconut-rice-patacones-cartagena': "אוכל קולומביאני בקרטחנה – אורז קוקוס, פטקונס וסלט ליים",
   'colombian-arepas-cooking-class-cartagena': "ארפות ממולאות בשר ושרימפס בשיעור בישול בקרטחנה",
   'cartagena-cooking-school-kitchen-bar': "בר המטבח של בית ספר לבישול בקרטחנה",
+  'isla-mangata-beach-club-cartagena': "איסלה מנגטה – בייץ' קלאב עם מיטות שיזוף וים טורקיז ליד קרטחנה",
+  'isla-mangata-kayak-snorkel-cartagena': "קיאק ושנורקל במים הטורקיז של איסלה מנגטה, קרטחנה, מלמעלה",
+  'cartagena-speedboat-to-islands': "סירה מהירה מקרטחנה לאיים, עם קו הרקיע של בוקגרנדה ברקע",
+  'isla-mangata-snorkeling-beach-cartagena': "חברות עם מסכות שנורקל בחוף של איסלה מנגטה ליד קרטחנה",
 };
 
 /** Hebrew description of a photo, for alt text. */

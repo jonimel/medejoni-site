@@ -576,6 +576,36 @@ const en: Record<string, TourText> = {
       ...commonFaq,
     ],
   },
+  'cartagena-isla-mangata-day-trip': {
+    title: 'Isla Mangata Beach Club Day Trip from Cartagena',
+    place: 'Isla Mangata, Cartagena',
+    short: 'A speedboat from Cartagena to an island beach club in the Caribbean: lunch, DJ, kayak and snorkeling.',
+    intro:
+      'A fun day on a Caribbean island, a short boat ride from Cartagena. Leave in the morning by speedboat with views of the Bocagrande skyline and arrive at Isla Mangata, a beach club with sun loungers, clear turquoise water and DJ music. Relax in the sun, go kayaking and snorkeling over the reefs, and have lunch on the island. Back in Cartagena in the afternoon.',
+    includes: ['Round-trip speedboat', 'Lunch', 'Beach club sun loungers', 'Kayak and snorkeling', 'DJ and music'],
+    excludes: ['Drinks (open bar option available for extra)'],
+    schedule: [
+      { title: 'Meet at a Cartagena marina at 7:30 AM' },
+      { title: 'Speedboat to Isla Mangata' },
+      { title: 'A day at the beach club', text: 'Sun loungers, clear water, kayak, snorkeling and a DJ.' },
+      { title: 'Lunch on the island' },
+      { title: 'Back in Cartagena around 4:00 PM' },
+    ],
+    pickup: 'Meeting point: a Cartagena marina',
+    start: '7:30 AM',
+    end: 'around 4:00 PM',
+    duration: 'Full day',
+    tags: ['Speedboat', 'Lunch included', 'Kayak and snorkeling'],
+    highlights: ['Island beach club', 'Turquoise water and snorkeling', 'Kayaking', 'Lunch and DJ'],
+    ages: 'Suitable for all ages',
+    bring: ['Swimsuit and towel', 'Sunscreen and a hat', 'Passport or a copy', 'Cash for drinks'],
+    faq: [
+      { q: 'What is included?', a: 'Round-trip boat, lunch, sun loungers, kayak and snorkeling. Drinks are extra.' },
+      { q: 'Where do we leave from?', a: 'A marina in Cartagena at 7:30 AM. I’ll send the exact spot with your booking.' },
+      { q: 'When do we get back?', a: 'Around 4:00 PM, so you have the whole evening in the city.' },
+      ...commonFaq,
+    ],
+  },
 };
 
 /** English price-tier labels, built from the group sizes ("3 people", "5–8 people", "per person"). */
