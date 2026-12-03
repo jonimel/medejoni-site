@@ -532,7 +532,7 @@ const en: Record<string, TourText> = {
     short: 'A private 4x4 jeep in the Minca mountains: Oído del Mundo, Marinka Waterfalls and Sierra Minca with views of the Caribbean.',
     intro:
       'Minca is a small village in the Sierra Nevada mountains, about half an hour from Santa Marta, surrounded by jungle, streams and coffee farms. Hop in a private 4x4 jeep on the mountain dirt roads to three places: Oído del Mundo ("Ear of the World"), a small waterfall with pools among the trees; Marinka Waterfalls, a double waterfall in the jungle where you can swim; and finally Sierra Minca, a mountaintop hostel with its famous giant hammock, a pool and open views all the way to Santa Marta and the sea.',
-    includes: ['Private 4x4 jeep for your group (up to 5 people)', 'Local driver for the whole tour', 'Pickup from your hotel in Minca'],
+    includes: ['Private 4x4 jeep for your group (2 to 5 people)', 'Local driver for the whole tour', 'Pickup from your hotel in Minca'],
     excludes: ['Entrance fees (paid on site)', 'Food and drinks'],
     schedule: [
       { title: 'Pickup from your hotel in Minca', text: 'Hop in the jeep and head up the mountain roads.' },
@@ -562,7 +562,7 @@ const en: Record<string, TourText> = {
     short: 'Five places in one day: Pozo Azul, La Victoria coffee farm, Los Pinos viewpoint, Sierra Minca and Marinka Waterfalls.',
     intro:
       'A full day in the Minca mountains with a private 4x4 jeep and five stops. Start at Pozo Azul, natural pools and small waterfalls in a jungle river. Continue to the historic La Victoria coffee farm, which still processes coffee with its old machinery, then climb to Los Pinos viewpoint for views over the Sierra Nevada, Santa Marta and the Caribbean Sea. At midday reach Sierra Minca with its giant hammock and pool facing the view, and finish with a swim at Marinka Waterfalls.',
-    includes: ['Private 4x4 jeep for your group (up to 5 people)', 'Local driver for the whole day', 'Pickup from your hotel in Minca'],
+    includes: ['Private 4x4 jeep for your group (2 to 5 people)', 'Local driver for the whole day', 'Pickup from your hotel in Minca'],
     excludes: ['Entrance fees (paid on site)'],
     schedule: [
       { title: 'Pickup from your hotel in Minca' },
@@ -597,7 +597,7 @@ const en: Record<string, TourText> = {
     short: 'A private 4x4 jeep to La Candelaria cacao farm, from bean to chocolate, then a swim at Marinka Waterfalls.',
     intro:
       'Taste and nature in the Minca mountains. Ride a private 4x4 jeep to La Candelaria, a family farm that grows cacao, and see the whole journey from the fruit on the tree to chocolate: roasting, grinding, making and tasting. Then continue to Marinka Waterfalls, a double waterfall in the jungle, and get in the water to cool off before heading back.',
-    includes: ['Private 4x4 jeep for your group (up to 5 people)', 'Local driver for the whole tour', 'Pickup from your hotel in Minca'],
+    includes: ['Private 4x4 jeep for your group (2 to 5 people)', 'Local driver for the whole tour', 'Pickup from your hotel in Minca'],
     excludes: ['Cacao tour at the farm (paid on site)', 'Marinka Waterfalls entrance (paid on site)'],
     schedule: [
       { title: 'Pickup from your hotel in Minca' },
