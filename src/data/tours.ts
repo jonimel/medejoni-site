@@ -972,7 +972,7 @@ const allTours: Tour[] = [
     ages: 'מתאים לכל הגילאים',
     bring: ['בגד ים ומגבת', 'קרם הגנה וכובע', 'דרכון או צילום שלו', 'מזומן לשתייה'],
     couples: true,
-    images: ['isla-mangata-beach-club-cartagena', 'isla-mangata-kayak-snorkel-cartagena', 'cartagena-speedboat-to-islands', 'isla-mangata-snorkeling-beach-cartagena'],
+    images: ['isla-mangata-beach-club-cartagena', 'isla-mangata-kayak-snorkel-cartagena', 'cartagena-speedboat-to-islands', 'isla-mangata-snorkeling-beach-cartagena', 'isla-mangata-beach-club-friends-cartagena'],
     faq: [
       { q: 'מה כלול?', a: 'שייט הלוך וחזור, ארוחת צהריים, מיטות שיזוף, קיאק ושנורקל. השתייה בתשלום נפרד.' },
       { q: 'מאיפה יוצאים?', a: 'ממרינה בקרטחנה ב־7:30. את המיקום המדויק אשלח לכם עם ההזמנה.' },

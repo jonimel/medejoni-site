@@ -132,6 +132,7 @@ export const photoAlt: Record<string, string> = {
   'isla-mangata-kayak-snorkel-cartagena': "קיאק ושנורקל במים הטורקיז של איסלה מנגטה, קרטחנה, מלמעלה",
   'cartagena-speedboat-to-islands': "סירה מהירה מקרטחנה לאיים, עם קו הרקיע של בוקגרנדה ברקע",
   'isla-mangata-snorkeling-beach-cartagena': "חברות עם מסכות שנורקל בחוף של איסלה מנגטה ליד קרטחנה",
+  'isla-mangata-beach-club-friends-cartagena': "חברות בבייץ' קלאב באיסלה מנגטה, יום באי ליד קרטחנה",
 };
 
 /** Hebrew description of a photo, for alt text. */
