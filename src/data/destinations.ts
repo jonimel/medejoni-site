@@ -93,6 +93,7 @@ export const destinations: Destination[] = [
       { title: 'קאבו סן חואן', text: 'החוף המפורסם בפארק, עם הבקתה על הסלע בין שני מפרצים.' },
       { title: 'טגנגה', text: 'כפר דייגים קטן ליד סנטה מרתה, נקודת יציאה פופולרית לסירות ולצלילה.' },
       { title: 'שייט בסירה', text: 'הדרך המהירה לחופי טאירונה: מגיעים ישר לחוף, בלי שעות הליכה בג׳ונגל.' },
+      { title: 'מינקה', text: 'כפר בהרי הסיירה נבדה, כחצי שעה מסנטה מרתה: מפלים, חוות קפה וקקאו, ציפורים ונוף עד הים.' },
     ],
     gallery: ['tayrona-park-beach-rocks', 'santa-marta-speedboat', 'santa-marta-colombia-taganga', 'tayrona-park-cabo-san-juan'],
   },
