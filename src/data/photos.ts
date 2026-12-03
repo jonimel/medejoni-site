@@ -123,6 +123,11 @@ export const photoAlt: Record<string, string> = {
   'pozo-azul-minca-jungle-waterfall': "פוסו אסול במינקה – מפל קטן ובריכה ירוקה בין עצי הג'ונגל",
   'cacao-pods-minca-finca-la-candelaria': "פירות קקאו פתוחים עם הזרעים – סיור קקאו בחוות לה קנדלריה במינקה",
   'minca-hummingbird-sierra-nevada': "יונק דבש בטיסה ליד פרח סגול בהרי מינקה, סיירה נבדה",
+  'cartagena-cooking-class-colombian-food': "שיעור בישול בקרטחנה – מבשלים אוכל קולומביאני על המרפסת",
+  'cartagena-cocktail-class': "שיעור קוקטיילים בקרטחנה – מטיילים מכינים קוקטייל עם שייקר",
+  'colombian-coconut-rice-patacones-cartagena': "אוכל קולומביאני בקרטחנה – אורז קוקוס, פטקונס וסלט ליים",
+  'colombian-arepas-cooking-class-cartagena': "ארפות ממולאות בשר ושרימפס בשיעור בישול בקרטחנה",
+  'cartagena-cooking-school-kitchen-bar': "בר המטבח של בית ספר לבישול בקרטחנה",
 };
 
 /** Hebrew description of a photo, for alt text. */

@@ -553,6 +553,29 @@ const en: Record<string, TourText> = {
       ...commonFaq,
     ],
   },
+  'cartagena-cooking-class': {
+    title: 'Colombian Cooking Class in Cartagena',
+    place: 'Cartagena',
+    short: 'Cook three typical Colombian dishes, learn to make a cocktail, and eat what you made.',
+    intro:
+      'The tastiest way to get to know Caribbean coast cooking. In a 90-minute class you cook three typical Colombian dishes with a local chef, learn to make a cocktail, and then sit down to eat what you made. There are four time slots a day, so it is easy to combine with an Old City tour or a day on the islands.',
+    includes: ['About 90-minute cooking class with a local chef', 'Three typical Colombian dishes', 'Cocktail class', 'One drink on the house'],
+    excludes: ['Transport to and from the class'],
+    pickup: 'Meeting point in Cartagena (address sent with your booking)',
+    start: '11:30 AM, 2:30, 5:30 or 7:30 PM',
+    end: 'about 90 minutes later',
+    duration: '90 minutes',
+    tags: ['90 minutes', '3 dishes', 'Cocktail class'],
+    highlights: ['Cook 3 Colombian dishes', 'Cocktail class', 'Eat what you made', '4 time slots a day'],
+    ages: 'Suitable for all ages',
+    bring: ['An appetite', 'Cash for extra drinks'],
+    faq: [
+      { q: 'What do we cook?', a: 'Three typical dishes of Colombian and Caribbean cooking. The menu changes; ask me in advance.' },
+      { q: 'Dietary restrictions?', a: 'Tell me when you book (vegetarian, no pork, no seafood, etc.) and I’ll check with the chef.' },
+      { q: 'What time?', a: 'Four slots: 11:30 AM, 2:30, 5:30 or 7:30 PM. You choose when booking.' },
+      ...commonFaq,
+    ],
+  },
 };
 
 /** English price-tier labels, built from the group sizes ("3 people", "5–8 people", "per person"). */

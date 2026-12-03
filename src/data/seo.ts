@@ -84,6 +84,10 @@ export const tourSeo: Record<string, { title: string; description: string }> = {
     title: 'סיור קקאו במינקה ומפלי מרינקה',
     description: 'סיור קקאו במינקה (Minca) ליד סנטה מרתה: ג׳יפ 4x4 פרטי לחוות לה קנדלריה, מכינים וטועמים שוקולד, ושחייה במפלי מרינקה.',
   },
+  'cartagena-cooking-class': {
+    title: 'שיעור בישול בקרטחנה – אוכל קולומביאני',
+    description: 'שיעור בישול בקרטחנה (קרטגנה, Cartagena): מבשלים 3 מנות קולומביאניות עם שף מקומי, שיעור קוקטיילים ואוכלים יחד. 90 דקות, 4 מועדים ביום.',
+  },
 };
 
 export const destinationSeo: Record<string, { title: string; description: string; h1Sub: string }> = {
