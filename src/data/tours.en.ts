@@ -591,6 +591,35 @@ const en: Record<string, TourText> = {
       ...commonFaq,
     ],
   },
+  'minca-cacao-waterfall-tour': {
+    title: 'Minca Cacao Tour & Marinka Waterfalls',
+    place: 'Minca, Sierra Nevada de Santa Marta',
+    short: 'A private 4x4 jeep to La Candelaria cacao farm, from bean to chocolate, then a swim at Marinka Waterfalls.',
+    intro:
+      'Taste and nature in the Minca mountains. Ride a private 4x4 jeep to La Candelaria, a family farm that grows cacao, and see the whole journey from the fruit on the tree to chocolate: roasting, grinding, making and tasting. Then continue to Marinka Waterfalls, a double waterfall in the jungle, and get in the water to cool off before heading back.',
+    includes: ['Private 4x4 jeep for your group (up to 5 people)', 'Local driver for the whole tour', 'Pickup from your hotel in Minca'],
+    excludes: ['Cacao tour at the farm (paid on site)', 'Marinka Waterfalls entrance (paid on site)'],
+    schedule: [
+      { title: 'Pickup from your hotel in Minca' },
+      { title: 'La Candelaria cacao farm', text: 'From the fruit on the tree to chocolate: roasting, grinding, making and tasting.' },
+      { title: 'Marinka Waterfalls', text: 'A double waterfall in the jungle. You can get in the water and cool off.' },
+      { title: 'Back to your hotel' },
+    ],
+    pickup: 'Pickup from your hotel in Minca',
+    duration: 'Half day',
+    tags: ['Private 4x4 jeep', 'Cacao tour', 'Waterfall'],
+    highlights: ['La Candelaria cacao farm', 'Make and taste chocolate', 'Marinka Waterfalls'],
+    guide: 'Local Spanish-speaking driver',
+    ages: 'Suitable for all ages, including families with kids',
+    bring: ['Swimsuit and towel', 'Comfortable shoes that can get wet', 'Insect repellent', 'Cash for the cacao tour and entrance'],
+    goodToKnow: ['Hotels outside Minca village: pickup costs extra, depending on the location.', 'The jeep is private, so the jeep price is shared by your group.'],
+    faq: [
+      { q: 'Are the cacao tour and waterfall entrance included?', a: 'No. Both are paid on site, in cash.' },
+      { q: 'Can we do the tour by motorbike?', a: 'Yes, there is also a motorbike option with a driver. Message me for details.' },
+      { q: 'We are staying in Santa Marta. Is that possible?', a: 'Yes. Message me and I’ll arrange a transfer to Minca and back.' },
+      ...commonFaq,
+    ],
+  },
 };
 
 /** English price-tier labels, built from the group sizes ("3 people", "5–8 people", "per person"). */

@@ -92,6 +92,10 @@ export const tourSeo: Record<string, { title: string; description: string }> = {
     title: 'מינקה יום מלא – פוסו אסול, קפה ומפלי מרינקה',
     description: 'יום מלא במינקה (Minca) בג׳יפ 4x4 פרטי: פוסו אסול, חוות הקפה לה ויקטוריה, מצפה לוס פינוס, סיירה מינקה ומפלי מרינקה.',
   },
+  'minca-cacao-waterfall-tour': {
+    title: 'סיור קקאו במינקה ומפלי מרינקה',
+    description: 'סיור קקאו במינקה (Minca) ליד סנטה מרתה: ג׳יפ 4x4 פרטי לחוות לה קנדלריה, מכינים וטועמים שוקולד, ושחייה במפלי מרינקה.',
+  },
 };
 
 export const destinationSeo: Record<string, { title: string; description: string; h1Sub: string }> = {
