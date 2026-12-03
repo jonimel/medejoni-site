@@ -115,17 +115,13 @@ export const photoAlt: Record<string, string> = {
   'amazon-kayak-jungle-river': 'קיאק בפלג בתוך הג׳ונגל של האמזונס',
   'amazon-squirrel-monkey-leticia': 'קוף סנאי יושב על ראש של מטיילת באמזונס',
   'amazon-jungle-night-walk-spider': 'עכביש על גזע עץ בהליכת לילה בג׳ונגל של האמזונס',
-  'minca-viewpoint-santa-marta-caribbean': "מינקה קולומביה – תצפית מהרי הסיירה נבדה על סנטה מרתה והים הקריבי",
   'marinka-waterfall-minca': "מפלי מרינקה במינקה – מפל בתוך הג'ונגל ליד סנטה מרתה",
-  'minca-jungle-trail-sierra-nevada': "טיול במינקה – מטיילים בשביל עפר ירוק בהרי הסיירה נבדה",
-  'minca-sierra-nevada-golden-hour': "הרי מינקה בשעת שקיעה – עץ אורן ענק ושמיים כחולים בסיירה נבדה",
-  'marinka-waterfalls-minca-colombia': "מפלי מרינקה – מפל גבוה על סלעים בג'ונגל של מינקה, קולומביה",
-  'minca-hummingbird-sierra-nevada': "יונק דבש בטיסה ליד פרח סגול בהרי מינקה, סיירה נבדה",
   'pozo-azul-waterfall-minca-colombia': "מטיילת יושבת מול מפל ובריכה בפוסו אסול, מינקה קולומביה",
   'minca-los-pinos-viewpoint-caribbean-sea': "מצפה לוס פינוס במינקה – נוף מהרי הסיירה נבדה על סנטה מרתה והים הקריבי",
   'minca-mountain-viewpoint-sculpture-couple': "זוג על פסל ענק בתצפית בהרי מינקה, קולומביה",
   'minca-jungle-waterfall-sun-rays': "מפל בג'ונגל של מינקה עם קרני שמש בין העצים",
   'pozo-azul-minca-jungle-waterfall': "פוסו אסול במינקה – מפל קטן ובריכה ירוקה בין עצי הג'ונגל",
+  'cacao-pods-minca-finca-la-candelaria': "פירות קקאו פתוחים עם הזרעים – סיור קקאו בחוות לה קנדלריה במינקה",
 };
 
 /** Hebrew description of a photo, for alt text. */
