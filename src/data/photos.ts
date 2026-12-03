@@ -122,8 +122,8 @@ export const photoAlt: Record<string, string> = {
   'pozo-azul-minca-waterfall-pool': "פוסו אסול במינקה – מפל ובריכה טבעית צלולה בג'ונגל",
   'pozo-azul-river-swimming-minca': "שחייה בבריכה טבעית בנהר בפוסו אסול, מינקה",
   'marinka-waterfalls-minca-colombia': "מפלי מרינקה – מפל גבוה על סלעים בג'ונגל של מינקה, קולומביה",
-  'minca-coffee-farm-beans-drying': "חוות קפה במינקה – פולי קפה מתייבשים בשמש בחצר החווה",
   'minca-hummingbird-sierra-nevada': "יונק דבש בטיסה ליד פרח סגול בהרי מינקה, סיירה נבדה",
+  'pozo-azul-waterfall-minca-colombia': "מטיילת יושבת מול מפל ובריכה בפוסו אסול, מינקה קולומביה",
 };
 
 /** Hebrew description of a photo, for alt text. */

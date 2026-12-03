@@ -961,7 +961,7 @@ const allTours: Tour[] = [
       'הכניסות לכל האתרים יחד הן כ־140,000 פסו לאדם, כולל ארוחת צהריים ושתייה בסיירה מינקה.',
       'מלון מחוץ לכפר מינקה: האיסוף בתוספת תשלום, לפי המיקום.',
     ],
-    images: ['pozo-azul-minca-waterfall-pool', 'minca-viewpoint-santa-marta-caribbean', 'minca-coffee-farm-beans-drying', 'marinka-waterfalls-minca-colombia', 'pozo-azul-river-swimming-minca'],
+    images: ['pozo-azul-waterfall-minca-colombia', 'pozo-azul-river-swimming-minca', 'marinka-waterfalls-minca-colombia', 'pozo-azul-minca-waterfall-pool', 'minca-viewpoint-santa-marta-caribbean'],
     faq: [
       { q: 'הכניסות כלולות במחיר?', a: 'לא. משלמים במקום, בערך 140,000 פסו לאדם לכל האתרים יחד, כולל ארוחת צהריים ושתייה בסיירה מינקה.' },
       { q: 'אפשר לעשות את הטיול באופנוע?', a: 'כן, יש גם אפשרות באופנוע עם נהג. דברו איתי לפרטים.' },
