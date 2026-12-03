@@ -84,6 +84,14 @@ export const tourSeo: Record<string, { title: string; description: string }> = {
     title: "שייט לבאיה קונצ'ה בפארק טאירונה",
     description: "באיה קונצ'ה, החוף הקרוב ביותר בפארק טאירונה: ים טורקיז, חול זהוב ושביל לתצפית. סירה ממפרץ סנטה מרתה ב־9:30, חזרה ב־16:00.",
   },
+  'minca-jeep-adventure-tour': {
+    title: 'טיול ג׳יפים במינקה – מפלי מרינקה וסיירה מינקה',
+    description: 'טיול במינקה (Minca) ליד סנטה מרתה בג׳יפ 4x4 פרטי: מפל אוידו דל מונדו, מפלי מרינקה וסיירה מינקה עם הערסל הענק והנוף לים.',
+  },
+  'minca-full-day-jeep-tour': {
+    title: 'מינקה יום מלא – פוסו אסול, קפה ומפלי מרינקה',
+    description: 'יום מלא במינקה (Minca) בג׳יפ 4x4 פרטי: פוסו אסול, חוות הקפה לה ויקטוריה, מצפה לוס פינוס, סיירה מינקה ומפלי מרינקה.',
+  },
 };
 
 export const destinationSeo: Record<string, { title: string; description: string; h1Sub: string }> = {

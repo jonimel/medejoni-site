@@ -115,6 +115,14 @@ export const photoAlt: Record<string, string> = {
   'amazon-kayak-jungle-river': 'קיאק בפלג בתוך הג׳ונגל של האמזונס',
   'amazon-squirrel-monkey-leticia': 'קוף סנאי יושב על ראש של מטיילת באמזונס',
   'amazon-jungle-night-walk-spider': 'עכביש על גזע עץ בהליכת לילה בג׳ונגל של האמזונס',
+  'minca-viewpoint-santa-marta-caribbean': "מינקה קולומביה – תצפית מהרי הסיירה נבדה על סנטה מרתה והים הקריבי",
+  'marinka-waterfall-minca': "מפלי מרינקה במינקה – מפל בתוך הג'ונגל ליד סנטה מרתה",
+  'minca-jungle-trail-sierra-nevada': "טיול במינקה – מטיילים בשביל עפר ירוק בהרי הסיירה נבדה",
+  'minca-sierra-nevada-golden-hour': "הרי מינקה בשעת שקיעה – עץ אורן ענק ושמיים כחולים בסיירה נבדה",
+  'pozo-azul-minca-waterfall-pool': "פוסו אסול במינקה – מפל ובריכה טבעית צלולה בג'ונגל",
+  'pozo-azul-waterfall-minca-colombia': "מטיילת יושבת מול מפל ובריכה בפוסו אסול, מינקה קולומביה",
+  'pozo-azul-river-swimming-minca': "שחייה בבריכה טבעית בנהר בפוסו אסול, מינקה",
+  'marinka-waterfalls-minca-colombia': "מפלי מרינקה – מפל גבוה על סלעים בג'ונגל של מינקה, קולומביה",
 };
 
 /** Hebrew description of a photo, for alt text. */
