@@ -228,7 +228,7 @@ const allTours: Tour[] = [
     bookAheadHours: 36,
     duration: '4 עד 5 שעות (לפי התנועה)',
     tags: [pickupHotel, 'מוזיאון פבלו אסקובר', 'מדריך צמוד'],
-    images: ['pablo-escobar-tour-medellin', 'barrio-pablo-escobar-mural', 'pablo-escobar-museum-medellin', 'pablo-escobar-magazine-cover'],
+    images: ['pablo-escobar-art-posters-medellin', 'barrio-pablo-escobar-mural', 'pablo-escobar-museum-medellin', 'pablo-escobar-magazine-cover'],
     faq: [
       { q: 'האם סיור פבלו אסקובר בטוח?', a: 'כן. כל המקומות בסיור פתוחים לציבור.' },
       { q: 'אפשר לשלב עם קומונה 13?', a: 'כן. יש סיור משולב של פבלו אסקובר וקומונה 13 ביום אחד.' },
@@ -303,7 +303,7 @@ const allTours: Tour[] = [
     bookAheadHours: 36,
     duration: 'יום מלא',
     tags: [pickupHotel, 'מדריך צמוד', 'שני סיורים ביום אחד'],
-    images: ['comuna-13-medellin-christ-statue', 'pablo-escobar-tour-medellin', 'comuna-13-tour-que-chimba-medellin', 'pablo-escobar-museum-medellin', 'comuna-13-street-art', 'comuna-13-medellin-view'],
+    images: ['comuna-13-medellin-christ-statue', 'pablo-escobar-art-posters-medellin', 'comuna-13-tour-que-chimba-medellin', 'pablo-escobar-museum-medellin', 'comuna-13-street-art', 'comuna-13-medellin-view'],
     faq: [
       { q: 'מה ההבדל בין הסיור המשולב לסיורים הנפרדים?', a: 'בסיור המשולב עושים את שניהם ביום אחד, עם אותו נהג ומדריך, וזה יוצא זול יותר משני סיורים נפרדים.' },
       { q: 'כמה הליכה יש?', a: 'בחלק של פבלו אסקובר מעט מאוד. בקומונה 13 יש מדרגות נעות, אבל גם קטעים בעלייה.' },
