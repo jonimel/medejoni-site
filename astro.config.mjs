@@ -29,6 +29,8 @@ function imageDimensions() {
         for (const file of walk(root).filter((f) => f.endsWith('.html'))) {
           const html = readFileSync(file, 'utf8');
           const out = html.replace(/<img\b[^>]*>/g, (tag) => {
+            // Photos inside article text (markdown) come without loading="lazy": load them only when scrolled near.
+            if (!/\s(loading|fetchpriority)=/.test(tag) && !/logo-/.test(tag)) tag = tag.replace(/^<img\b/, '<img loading="lazy" decoding="async"');
             if (/\swidth=/.test(tag)) return tag;
             const src = tag.match(/\ssrc="(\/images\/[^"]+)"/)?.[1];
             if (!src) return tag;
