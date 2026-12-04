@@ -542,7 +542,7 @@ const allTours: Tour[] = [
     end: 'בסביבות 21:00',
     guide: 'נהג דובר אנגלית',
     bring: ['בגד ים ומגבת (נכנסים למים במערה)', 'נעליים שמותר להן להירטב', 'ז׳קט קל', 'מזומן לארוחת הצהריים'],
-    images: ['jardin-town-mountain-view', 'jardin-colombia-horse-trail', 'jardin-cueva-del-esplendor', 'jardin-waterfall-horses', 'cueva-del-esplendor-waterfall', 'jardin-mountains', 'jardin-horse-ride-road', 'jardin-jungle-stream'],
+    images: ['jardin-town-mountain-view', 'jardin-waterfall-horses', 'cueva-del-esplendor-waterfall', 'jardin-mountains', 'jardin-horse-ride-road', 'jardin-jungle-stream'],
     faq: [
       { q: 'מתי יוצאים ומתי חוזרים?', a: 'איסוף ב־7:00 בבוקר, וחוזרים למדג׳ין בסביבות 21:00.' },
       { q: 'האטרקציות כלולות במחיר?', a: 'כן. טיול הג׳יפים, המערה והרכיבה על סוסים כלולים. ארוחת הצהריים משולמת בנפרד.' },

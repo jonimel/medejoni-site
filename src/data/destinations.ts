@@ -53,7 +53,7 @@ export const destinations: Destination[] = [
     slug: 'jardin',
     name: 'חרדין',
     latin: 'Jardín',
-    image: 'jardin-horseback-riding',
+    image: 'jardin-mountains',
     hero: 'jardin-antioquia-colombia',
     intro: 'כפר קולוניאלי קסום בדרום אנטיוקיה, מוקף הרים, מפלים ומטעי קפה.',
     bestTime: 'כל השנה. בעונת הגשמים (אפריל–מאי, אוקטובר–נובמבר) כדאי להצטייד במעיל.',
