@@ -132,7 +132,7 @@ const allTours: Tour[] = [
     ages: 'מתאים לכל הגילאים',
     bring: ['נעליים נוחות (כ־700 מדרגות לראש הסלע)', 'קרם הגנה וכובע', 'ז׳קט קל לשייט', 'מזומן לכניסה לסלע (35,000)'],
     goodToKnow: ['העלייה לסלע לא חובה. מי שלא עולה מחכה למטה עם נוף לאגם.'],
-    images: ['guatape-colombia-el-penol', 'guatape-day-trip-umbrella-street', 'day-trips-from-medellin-guatape-lake', 'guatape-colorful-streets'],
+    images: ['guatape-islands-lake-aerial-view', 'guatape-colombia-el-penol', 'guatape-day-trip-umbrella-street', 'day-trips-from-medellin-guatape-lake', 'guatape-colorful-streets'],
     faq: [
       { q: 'מאיפה יוצאים?', a: 'הטיול הקבוצתי יוצא מפארק אל פובלדו במדג׳ין.' },
       { q: 'הכניסה לסלע אל פניול כלולה?', a: 'לא. מי שרוצה לעלות לסלע משלם במקום 35,000 פסו.' },
@@ -353,7 +353,7 @@ const allTours: Tour[] = [
     bookAheadHours: 48,
     duration: 'יום מלא',
     tags: ['מצנח או פיינטבול', 'דייג וארוחה', 'שקיעה'],
-    images: ['paragliding-medellin', 'paragliding-medellin-tandem-flight', 'san-pedro-trout-fishing-lunch', 'paintball-antioquia', 'san-pedro-de-los-milagros-cows', 'antioquia-countryside-colombia', 'private-tour-medellin-fishing'],
+    images: ['paragliding-medellin', 'paragliding-medellin-tandem-flight', 'san-pedro-trout-fishing-lunch', 'aguila-beer-trout-lake-san-pedro', 'paintball-antioquia', 'san-pedro-de-los-milagros-cows', 'antioquia-countryside-colombia', 'private-tour-medellin-fishing'],
     video: { name: 'paragliding-medellin-video', poster: 'paragliding-medellin-tandem-flight', title: 'מצנח רחיפה מעל מדג׳ין – וידאו מהטיול קולומביאני ליום אחד' },
     faq: [
       { q: 'אפשר לעשות גם מצנח וגם פיינטבול?', a: 'לא. בוחרים אטרקציה אחת.' },
@@ -429,7 +429,7 @@ const allTours: Tour[] = [
     bookAheadHours: 48,
     duration: 'ערב',
     tags: ['17:00 עד 22:00', 'כולל כניסה', 'שקיעה'],
-    images: ['medellin-attractions-viewpoint-night', 'medellin-nightlife-city-lights', 'medellin-tours-viewpoint-evening'],
+    images: ['yonatan-medellin-viewpoint-night', 'finca-mirador-el-sol-heart-medellin-night', 'medellin-city-view-from-viewpoint-day', 'medellin-attractions-viewpoint-night', 'medellin-nightlife-city-lights'],
     faq: [{ q: 'יש מינימום משתתפים?', a: 'כן, מינימום שלושה משתתפים.' }, ...commonFaq],
   },
   {
@@ -615,7 +615,7 @@ const allTours: Tour[] = [
     bookAheadHours: 48,
     duration: 'יום מלא',
     tags: ['חווה עם חיות', 'רכיבה על סוסים', 'רחצה בנהר'],
-    images: ['caldas-river-day-trip-medellin', 'farm-day-trip-medellin-caldas', 'horse-riding-caldas-antioquia', 'farm-animals-medellin-family-trip', 'caldas-antioquia-river-swim', 'caldas-river-waterfall-nature', 'river-near-medellin-nature-trip'],
+    images: ['caldas-river-day-trip-medellin', 'farm-day-trip-medellin-caldas', 'horse-riding-caldas-antioquia', 'farm-animals-medellin-family-trip', 'caldas-antioquia-river-swim', 'caldas-river-waterfall-nature', 'caldas-river-small-waterfall', 'caldas-mountain-stream-rocks', 'caldas-river-families-swimming', 'river-near-medellin-nature-trip'],
     faq: [
       { q: 'מתאים לילדים?', a: 'כן. החווה, הסוסים והנהר מתאימים לכל הגילאים.' },
       { q: 'הרכיבה על סוסים כלולה?', a: 'לא. המחיר נקבע לפי משך הרכיבה, ואפשר לסגור אותו מראש.' },
@@ -663,11 +663,15 @@ const allTours: Tour[] = [
     tags: ['8:00 עד 19:00', 'טבע והרים', 'מצפה'],
     images: [
       'west-medellin-mountains-green-valley',
+      'west-medellin-mountain-peak-clouds',
       'san-antonio-de-prado-green-hills',
       'west-medellin-viewpoint-coffee-colombian-flag',
       'west-medellin-restaurant-lunch-mountain-view',
       'west-medellin-mirador-restaurant-terrace',
       'west-medellin-mountain-viewpoint-clouds',
+      'west-medellin-green-valley-mountains',
+      'west-medellin-hills-valley-view',
+      'west-medellin-mountains-panorama',
     ],
     video: { name: 'west-medellin-mountain-viewpoint-video', poster: 'west-medellin-mountains-green-valley', title: "הנוף מהמצפה במערב מדג'ין – וידאו" },
     faq: [
