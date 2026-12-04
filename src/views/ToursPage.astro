@@ -62,7 +62,7 @@ const itemList = {
 ---
 <Base lang={lang} title={L?.title ?? "סיורים בקולומביה: טיולי יום ממדג'ין וטאירונה"} description={L?.desc ?? "כל הטיולים והאטרקציות: מדג'ין, גואטפה, חרדין, כפרי אנטיוקיה ופארק טאירונה. טיולים פרטיים, קבוצתיים וחוויות ערב, עם מחירים לאדם ב־COP."} nav="tours" jsonLd={[ld, itemList]}>
   <section class="page-top">
-    <div class="wrap" style="padding-top:40px;padding-bottom:40px">
+    <div class="wrap tours-top" style="padding-top:40px;padding-bottom:40px">
       <nav class="crumbs" aria-label={t.crumbs} style="padding-top:0;color:var(--ink)"><a href={lp(lang, '/')} style="color:var(--ink)">{t.nav.home}</a> › {L?.crumb ?? 'טיולים'}</nav>
       <h1 style="font-size:clamp(34px,5vw,52px);font-weight:800">{L?.h1 ?? 'כל הטיולים בקולומביה'}</h1>
       <p style="font-size:19px;margin-top:10px">{L?.sub ?? 'פרטיים, קבוצתיים וחוויות ערב. כל המחירים לאדם.'}</p>
@@ -80,19 +80,19 @@ const itemList = {
       </div>
       <fieldset class="filter-box">
         <legend>{L?.dest ?? 'יעד'}</legend>
-        {activeDests.map((d) => (
+        <div class="chip-row">{activeDests.map((d) => (
           <label class="check"><input type="checkbox" value={d.slug} data-dest /> {destName(d)}</label>
-        ))}
+        ))}</div>
       </fieldset>
       <fieldset class="filter-box">
         <legend>{L?.kind ?? 'סוג טיול'}</legend>
-        {Object.entries(kindLabel).map(([k, v]) => (
+        <div class="chip-row">{Object.entries(kindLabel).map(([k, v]) => (
           <label class="check"><input type="checkbox" value={k} data-kind /> {v}</label>
-        ))}
+        ))}</div>
       </fieldset>
-      <div class="filter-box">
+      <div class="filter-box price-box">
         <label for="price" style="font-weight:700;display:block;margin-bottom:8px">{L?.priceUpTo ?? 'מחיר עד:'} <span class="ltr" data-price-out>{maxPrice.toLocaleString('en-US')}</span> COP</label>
-        <input id="price" type="range" min="100000" max={maxPrice} step="10000" value={maxPrice} data-price style="width:100%;accent-color:var(--blue)" />
+        <input id="price" type="range" min="100000" max={maxPrice} step="10000" value={maxPrice} data-price style="width:100%;accent-color:var(--yellow-dark)" />
       </div>
       <button type="button" class="btn btn-outline btn-block" data-reset>{L?.reset ?? 'ניקוי סינון'}</button>
     </aside>
@@ -161,13 +161,29 @@ const itemList = {
   .filters { position: sticky; top: 90px; display: flex; flex-direction: column; gap: 14px; }
   .filter-box { border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin: 0; display: flex; flex-direction: column; gap: 6px; }
   .filter-box legend { font-weight: 700; padding: 0 4px; }
+  .chip-row { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
   .check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 16px; cursor: pointer; }
-  .check input { width: 18px; height: 18px; accent-color: var(--blue); }
+  .check input { width: 18px; height: 18px; accent-color: var(--yellow-dark); }
   .search-mini { display: flex; align-items: center; gap: 8px; color: var(--muted); }
   .search-mini input { border: 0; outline: none; font: inherit; font-size: 16px; min-height: 40px; flex: 1; min-width: 0; color: var(--ink); }
   @media (max-width: 900px) {
-    .tours-layout { grid-template-columns: 1fr; }
-    .filters { position: static; }
+    .tours-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    /* Phones: the filters become compact rows of chips that scroll sideways, so the tours start on the first screen. */
+    .filters { position: static; gap: 10px; min-width: 0; }
+    .filter-box { padding: 6px 14px; }
+    fieldset.filter-box { min-inline-size: 0; min-width: 0; border: 0; padding: 0; }
+    .chip-row { flex-direction: row; gap: 8px; overflow-x: auto; padding: 2px 0; scrollbar-width: none; }
+    .chip-row::-webkit-scrollbar { display: none; }
+    fieldset.filter-box legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .check { position: relative; flex: none; min-height: 40px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: 999px; background: #fff; font-size: 15px; font-weight: 600; white-space: nowrap; }
+    .check input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .check:has(input:checked) { background: var(--yellow); border-color: var(--yellow); }
+    .check:has(input:focus-visible) { outline: 3px solid var(--blue); outline-offset: 2px; }
+    .price-box { padding: 10px 14px; }
+    .price-box label { margin-bottom: 2px !important; font-size: 15px; }
+    .filters > [data-reset] { display: none; }
+    .tours-top { padding-top: 20px !important; padding-bottom: 20px !important; }
+    .tours-top p { font-size: 16px !important; margin-top: 6px !important; }
   }
 </style>
 

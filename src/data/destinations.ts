@@ -4,6 +4,8 @@ export interface Destination {
   latin: string;
   image: string;
   hero: string;
+  /** Which part of the hero photo stays visible when it is cropped (CSS object-position), e.g. 'center 80%' to show the bottom. */
+  heroPos?: string;
   intro: string;
   /** Destinations without tours yet show as "בקרוב" and get no page. */
   comingSoon?: boolean;
@@ -22,7 +24,9 @@ export const destinations: Destination[] = [
     name: "מדג'ין",
     latin: 'Medellín',
     image: 'medellin-for-travelers-aburra-valley',
-    hero: 'medellin-tours-viewpoint-evening',
+    hero: 'medellin-city-view-aburra-valley',
+    heroPos: 'center 80%',
+    gallery: ['medellin-christmas-lights-river-alumbrados', 'medellin-city-view-from-viewpoint-day', 'medellin-christmas-lights-street-trees', 'comuna-13-medellin-view', 'medellin-attractions-viewpoint-night', 'finca-mirador-el-sol-heart-medellin-night'],
     intro: "עיר האביב הנצחי: שכונות צבעוניות, תצפיות מטורפות, כדורגל וחיי לילה. מכאן יוצאים לרוב הטיולים.",
     bestTime: 'מזג האוויר נעים כל השנה, בערך 22–28 מעלות. דצמבר–מרץ ויולי–אוגוסט יבשים יותר.',
     highlights: [
@@ -50,7 +54,7 @@ export const destinations: Destination[] = [
     slug: 'jardin',
     name: 'חרדין',
     latin: 'Jardín',
-    image: 'jardin-horseback-riding',
+    image: 'jardin-mountains',
     hero: 'jardin-antioquia-colombia',
     intro: 'כפר קולוניאלי קסום בדרום אנטיוקיה, מוקף הרים, מפלים ומטעי קפה.',
     bestTime: 'כל השנה. בעונת הגשמים (אפריל–מאי, אוקטובר–נובמבר) כדאי להצטייד במעיל.',

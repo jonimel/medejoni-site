@@ -22,7 +22,7 @@ const L = en
       title: 'Book a tour', desc: 'Complete your tour booking in Colombia with Medejoni.', h1: 'Complete your booking', steps: 'Booking steps',
       s1: 'The tour', s2: 'Your details', s3: 'Confirm', step: (n: number) => `Step ${n}: `,
       chosen: 'Your tour', tour: 'Tour', date: 'Date', people: 'People', cont: 'Continue', back: 'Back',
-      details: 'Your details', name: 'Full name', phone: 'Phone (WhatsApp)', phonePh: '+1 555 000 0000', email: 'Email',
+      details: 'Your details', name: 'Full name', phone: 'Phone (WhatsApp)', phonePh: '+1 555 000 0000', phoneTitle: 'Phone number with country code, digits only', email: 'Email',
       hotel: 'Hotel name or pickup address', notes: 'Notes', confirm: 'Confirm and send',
       howT: 'How does it work?', howX: 'After sending, you pay by credit card on Bold’s secure payment page: a 40% deposit (the rest in Colombia, in cash or to the guide) or the full amount. A 5% card fee is added to what you pay by card. Yonatan gets back to you to confirm availability, usually the same day.',
       payOpt: 'How would you like to pay?', optDep: 'Deposit of 40% now, the rest in cash in Colombia', optFull: 'Full amount now',
@@ -39,7 +39,7 @@ const L = en
       title: 'הזמנת טיול', desc: 'השלמת הזמנה לטיול בקולומביה עם Medejoni.', h1: 'השלמת הזמנה', steps: 'שלבי ההזמנה',
       s1: 'הטיול', s2: 'הפרטים שלכם', s3: 'אישור', step: (n: number) => `שלב ${n}: `,
       chosen: 'הטיול שבחרתם', tour: 'טיול', date: 'תאריך', people: 'משתתפים', cont: 'המשך', back: 'חזרה',
-      details: 'הפרטים שלכם', name: 'שם מלא', phone: 'טלפון (וואטסאפ)', phonePh: '+972 50 000 0000', email: 'אימייל',
+      details: 'הפרטים שלכם', name: 'שם מלא', phone: 'טלפון (וואטסאפ)', phonePh: '+972 50 000 0000', phoneTitle: 'מספר טלפון עם קידומת, ספרות בלבד', email: 'אימייל',
       hotel: 'שם המלון או כתובת לאיסוף', notes: 'הערות', confirm: 'אישור ושליחה',
       howT: 'איך זה עובד?', howX: 'אחרי השליחה משלמים בכרטיס אשראי, בדף התשלום המאובטח של Bold: מקדמה של 40% (את היתרה משלמים בקולומביה, במזומן או למדריך) או את כל הסכום. על מה שמשולם באשראי נוספת עמלה של 5%. יונתן חוזר אליכם לאישור זמינות, בדרך כלל באותו יום.',
       payOpt: 'איך תרצו לשלם?', optDep: 'מקדמה של 40% עכשיו, והיתרה במזומן בקולומביה', optFull: 'תשלום מלא עכשיו',
@@ -91,7 +91,7 @@ const L = en
           <legend tabindex="-1">{L.details}</legend>
           <div class="row">
             <label class="f">{L.name}<input name="name" required autocomplete="name" /></label>
-            <label class="f">{L.phone}<input name="phone" type="tel" inputmode="tel" required autocomplete="tel" dir="ltr" placeholder={L.phonePh} /></label>
+            <label class="f">{L.phone}<input name="phone" type="tel" inputmode="tel" required autocomplete="tel" dir="ltr" pattern="\+?[0-9\(][0-9 \(\)\-]{6,}" title={L.phoneTitle} placeholder={L.phonePh} /></label>
           </div>
           <label class="f">{L.email}<input name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" /></label>
           <label class="f" data-hotel-wrap>{L.hotel}<input name="hotel" autocomplete="street-address" /></label>
@@ -167,7 +167,7 @@ const L = en
   .b-form fieldset.pay-opt { border: 0; padding: 0; gap: 4px; animation: none; }
   .b-form .pay-opt legend { font-size: 17px; font-weight: 700; padding: 0 0 4px; }
   .pay-opt label { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
-  .pay-opt input { width: 20px; height: 20px; accent-color: var(--blue); flex: 0 0 auto; }
+  .pay-opt input { width: 20px; height: 20px; accent-color: var(--yellow-dark); flex: 0 0 auto; }
   .ils { color: var(--muted); font-weight: 400; font-size: 0.8em; margin-inline-start: 6px; }
   .pay-lines { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 0; }
   .pay-lines dd { margin: 0; text-align: end; }
@@ -197,7 +197,7 @@ const L = en
   .row .f { flex: 1 1 200px; }
   .nav-row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
   .check { display: flex; gap: 10px; align-items: flex-start; min-height: 48px; font-size: 16px; cursor: pointer; }
-  .check input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--blue); flex: 0 0 auto; }
+  .check input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--yellow-dark); flex: 0 0 auto; }
   .note { background: var(--cream); border-inline-start: 5px solid var(--yellow); border-radius: 12px; padding: 14px 18px; display: flex; flex-direction: column; gap: 4px; line-height: 1.6; }
   .review { display: grid; grid-template-columns: auto 1fr; gap: 8px 20px; margin: 0; font-size: 16px; }
   .review :global(dt) { color: var(--muted); }
@@ -210,7 +210,7 @@ const L = en
   .done-icon { width: 72px; height: 72px; border-radius: 50%; background: var(--ok-bg); color: var(--ok); font-size: 36px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
   :global(.addon-list) { display: flex; flex-direction: column; gap: 4px; }
   :global(.addon-list label) { display: flex; align-items: center; gap: 10px; min-height: 48px; cursor: pointer; }
-  :global(.addon-list input) { width: 18px; height: 18px; accent-color: var(--blue); }
+  :global(.addon-list input) { width: 18px; height: 18px; accent-color: var(--yellow-dark); }
   .summary { position: sticky; top: 90px; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-lg); }
   .summary img { width: 100%; height: 180px; object-fit: cover; }
   .s-body { padding: 20px; display: flex; flex-direction: column; gap: 8px; }
@@ -374,6 +374,9 @@ const L = en
     });
     return ok;
   }
+  // The trip date in words ("Monday, December 7, 2026"), for the review step and the WhatsApp message.
+  const dateWords = () => (fDate.value ? new Date(fDate.value + 'T12:00').toLocaleDateString(EN ? 'en-US' : 'he-IL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : '');
+
   function fillReview() {
     const { t, n, extras, total, totalTo } = totals();
     const fd = new FormData(form);
@@ -381,7 +384,7 @@ const L = en
       ? ['Tour', 'Date', 'People', 'Add-ons', 'None', 'Name', 'Phone', 'Total', 'Deposit now (40% + 5% fee)', 'Balance in Colombia', 'To pay now (incl. 5% fee)']
       : ['טיול', 'תאריך', 'משתתפים', 'תוספות', 'ללא', 'שם', 'טלפון', 'סה״כ', 'מקדמה עכשיו (40% + 5% עמלה)', 'יתרה בקולומביה', 'לתשלום עכשיו (כולל 5% עמלה)'];
     const rows: [string, string][] = [
-      [k[0], t.title], [k[1], fDate.value], [k[2], String(n)],
+      [k[0], t.title], [k[1], dateWords()], [k[2], String(n)],
       [k[3], extras.map((e) => e.name).join(', ') || k[4]],
       [k[5], String(fd.get('name') ?? '')], [k[6], String(fd.get('phone') ?? '')],
       [k[7], fmtIls(total)],
@@ -396,7 +399,13 @@ const L = en
     }
     const dl = root.querySelector('[data-review]')!;
     dl.innerHTML = '';
-    rows.forEach(([k, v]) => { const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v; dl.append(dt, dd); });
+    rows.forEach(([key, v]) => {
+      const dt = document.createElement('dt'); dt.textContent = key;
+      const dd = document.createElement('dd');
+      // Phone numbers stay left-to-right, so "+972..." doesn't show as "972...+" in Hebrew.
+      if (key === k[6]) { const b = document.createElement('bdi'); b.dir = 'ltr'; b.textContent = v; dd.append(b); } else dd.textContent = v;
+      dl.append(dt, dd);
+    });
   }
 
   let cur = 0;
@@ -420,7 +429,7 @@ const L = en
     const msg = [
       w[0],
       `${w[1]}: ${t.title}`,
-      `${w[2]}: ${fDate.value}`,
+      `${w[2]}: ${dateWords()} (${fDate.value})`,
       `${w[3]}: ${n}`,
       extras.length ? `${w[4]}: ${extras.map((x) => x.name).join(', ')}` : '',
       `${w[5]}: ${totalTxt}`,

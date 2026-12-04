@@ -106,7 +106,7 @@ export const guides: Guide[] = [
     slug: 'nature-near-medellin',
     title: "מפלים, מערות וטבע ליד מדג'ין",
     sub: 'הטבע הכי יפה במרחק נסיעה מהעיר',
-    image: 'jardin-cave-waterfall',
+    image: 'cueva-del-esplendor-waterfall',
     tag: 'טבע',
     description: "טבע ליד מדג'ין: חרדין עם מערה ומפל, רכיבה על סוסים, כפרי אנטיוקיה, מצנח רחיפה וגואטפה. איך בוחרים את טיול היום שמתאים לכם.",
     markdown: true,

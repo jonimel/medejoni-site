@@ -66,6 +66,12 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
 const org = { '@id': new URL('/#org', Astro.site).toString() };
 const inLanguage = lang;
 const prices = tour.tiers.map((t) => t.price);
+// "From X" is the price for the biggest group. Also show the per-person price for the group size the booking box starts with (usually 2), so it's no surprise.
+const startN = Math.max(2, tour.minPeople);
+const startPrice = [...tour.tiers].sort((a, b) => b.min - a.min).find((x) => startN >= x.min)?.price ?? price;
+const startTxt = hasTiers(tour) && !tour.priceTo && startPrice !== price
+  ? (en ? `For ${startN} people: ${formatCOP(startPrice)} per person` : `ל־${startN} משתתפים: ${formatCOP(startPrice)} לאדם`)
+  : '';
 const offerBase = { priceCurrency: 'COP', availability: 'https://schema.org/InStock', url: pageUrl, seller: org };
 // Guides that mention this tour (only finished ones), for internal links.
 const relatedGuides = en ? [] : guides.filter((g) => !isDraft(g) && (g.tours?.includes(tour.slug) || g.sections.some((s) => s.tours?.includes(tour.slug))));
@@ -157,7 +163,7 @@ const booking = JSON.stringify({
       <article>
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
           {tour.recommended && <span class="pill pill-reco">{t.recommended}</span>}
-          {tour.badge && <span class="pill pill-reco">{tour.badge}</span>}
+          {tour.badge && <span class:list={['pill', tour.badgeTone === 'yellow' ? 'pill-new' : 'pill-reco']}>{tour.badge}</span>}
           <span class="pill">{kinds[tour.kind]}</span>
           <span class="pill pill-soft">{tour.duration}</span>
         </div>
@@ -270,6 +276,7 @@ const booking = JSON.stringify({
       <aside class="book" id="book" aria-label={L.book} data-booking={booking} data-lang={lang}>
         <div class="book-card">
           <div class="price" style={`font-size:${tour.priceTo ? 22 : 26}px`}>{tour.priceTo ? <span class="ltr">{formatCOPRange(price, tour.priceTo)}</span> : <>{hasTiers(tour) ? t.from : ''}<span class="ltr">{formatCOP(price)}</span></>}<small>{t.perPerson}</small></div>
+          {startTxt && <div class="start-price">{startTxt}</div>}
           <label class="field">
             <span>{L.date}</span>
             <input type="date" required data-date />
@@ -312,7 +319,7 @@ const booking = JSON.stringify({
     </div>
   </section>
   <div class="book-bar" data-book-bar>
-    <span class="price-line">{tour.priceTo ? <span class="ltr">{formatCOPRange(price, tour.priceTo)}</span> : <>{hasTiers(tour) ? t.from : ''}<span class="ltr">{formatCOP(price)}</span></>}<small>/ {t.perPerson}</small></span>
+    <span class="price-line">{tour.priceTo ? <span class="ltr">{formatCOPRange(price, tour.priceTo)}</span> : <>{hasTiers(tour) ? t.from : ''}<span class="ltr">{formatCOP(price)}</span></>}<small>/ {t.perPerson}</small>{startTxt && <span class="start-price">{startTxt}</span>}</span>
     <a href="#book" class="btn btn-yellow" data-book-bar-btn>{L.bookBtn}</a>
   </div>
 </Base>
@@ -334,7 +341,7 @@ const booking = JSON.stringify({
   .g-thumbs img { width: 100%; height: 100%; object-fit: cover; }
   .tour-layout { display: grid; grid-template-columns: 1fr 380px; gap: 48px; align-items: start; padding-bottom: 72px; }
   .facts { list-style: none; padding: 16px; margin: 24px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
-  .facts li { display: flex; gap: 10px; align-items: flex-start; color: var(--blue); min-width: 0; }
+  .facts li { display: flex; gap: 10px; align-items: flex-start; color: var(--ink); min-width: 0; }
   .facts li :global(svg) { flex: 0 0 auto; margin-top: 2px; }
   .facts span { display: flex; flex-direction: column; color: var(--text); font-size: 14px; line-height: 1.4; min-width: 0; }
   .facts strong { color: var(--muted); font-size: 13px; font-weight: 600; }
@@ -345,7 +352,7 @@ const booking = JSON.stringify({
   .inc ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; font-size: 17px; }
   .inc li { display: flex; gap: 10px; align-items: center; }
   .inc li::before { flex: 0 0 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; }
-  .inc li.yes::before { content: '✓'; background: var(--cream); color: var(--blue); }
+  .inc li.yes::before { content: '✓'; background: var(--yellow-soft); color: var(--ink); }
   .inc li.no::before { content: '✕'; background: var(--line); color: var(--muted); }
   .highlights { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
   .highlights li { background: var(--cream); color: var(--ink); border-radius: 999px; padding: 6px 14px; font-size: 15px; font-weight: 600; }
@@ -372,12 +379,12 @@ const booking = JSON.stringify({
   .field { display: flex; flex-direction: column; gap: 6px; font-weight: 600; border: 0; padding: 0; margin: 0; }
   .field input[type='date'] { min-height: 48px; border: 1px solid var(--line-strong); border-radius: 12px; padding: 0 12px; font: inherit; font-weight: 400; }
   .counter { display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--line-strong); border-radius: 12px; padding: 4px; }
-  .counter button { width: 44px; height: 44px; border-radius: 10px; border: 0; background: var(--cream); font-size: 22px; cursor: pointer; color: var(--blue); }
+  .counter button { width: 44px; height: 44px; border-radius: 10px; border: 0; background: var(--cream); font-size: 22px; cursor: pointer; color: var(--ink); }
   .counter button:disabled { opacity: 0.4; cursor: not-allowed; }
   .counter output { font-size: 20px; font-weight: 700; }
   .addons legend { font-weight: 600; margin-bottom: 6px; }
   .addons label { display: flex; align-items: center; gap: 10px; min-height: 48px; font-weight: 400; cursor: pointer; }
-  .addons input { width: 18px; height: 18px; accent-color: var(--blue); }
+  .addons input { width: 18px; height: 18px; accent-color: var(--yellow-dark); }
   .total { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px dashed var(--line); padding-top: 14px; font-size: 17px; }
   .total strong { font-size: 24px; }
   @media (max-width: 900px) {
@@ -389,12 +396,14 @@ const booking = JSON.stringify({
     .book { position: static; scroll-margin-top: 80px; }
     .upsell img { width: 96px; height: 80px; }
   }
+  .start-price { font-size: 14px; font-weight: 600; color: var(--text); margin-top: 2px; }
+  .book-bar .start-price { flex-basis: 100%; font-size: 13px; margin-top: 0; }
   .book-bar { display: none; }
   @media (max-width: 900px) {
     /* Sticky booking bar: always visible on phones, hidden while the booking box itself is on screen. */
     .book-bar { display: flex; position: fixed; inset-inline: 0; bottom: 0; z-index: 55; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -6px 18px rgba(17, 24, 39, 0.08); transition: transform 250ms ease; }
     .book-bar.is-hidden { transform: translateY(110%); }
-    .book-bar .btn { min-height: 48px; padding: 0 28px; }
+    .book-bar .btn { min-height: 48px; padding: 0 28px; white-space: nowrap; flex: none; }
     :global(.has-book-bar .wa-float) { display: none; }
     :global(.has-book-bar .site-footer) { padding-bottom: 76px; }
     .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 14px; gap: 12px; }
@@ -474,8 +483,12 @@ const booking = JSON.stringify({
   const bookBox = document.getElementById('book');
   if (bar && bookBox) {
     new IntersectionObserver(([e]) => bar.classList.toggle('is-hidden', e.isIntersecting), { threshold: 0.15 }).observe(bookBox);
-    bar.querySelector('[data-book-bar-btn]')?.addEventListener('click', () => {
-      setTimeout(() => bookBox.querySelector<HTMLInputElement>('[data-date]')?.focus({ preventScroll: true }), 400);
+    // "להזמנה" goes straight to the booking form with the default date and group size (same as the button in the box).
+    bar.querySelector('[data-book-bar-btn]')?.addEventListener('click', (e) => {
+      const go = bookBox.querySelector<HTMLButtonElement>('[data-book]');
+      if (!go) return;
+      e.preventDefault();
+      go.click();
     });
   }
 </script>

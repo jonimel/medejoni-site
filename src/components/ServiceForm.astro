@@ -16,7 +16,7 @@ const submit = id === 'trip-planning' ? (en ? 'Send, and I’ll get back to you'
   <p hidden aria-hidden="true"><label>Leave empty <input name="hp_field" tabindex="-1" autocomplete="off" /></label></p>
   <h3>{title}</h3>
   <label>{t.fullName}<input name="name" required autocomplete="name" /></label>
-  <label>{t.phone}<input name="phone" type="tel" inputmode="tel" required autocomplete="tel" dir="ltr" /></label>
+  <label>{t.phone}<input name="phone" type="tel" inputmode="tel" required autocomplete="tel" dir="ltr" pattern="\+?[0-9\(][0-9 \(\)\-]{6,}" /></label>
   <label>{t.howMany}<input name="people" type="number" min="1" max="50" value="2" required inputmode="numeric" /></label>
   {fields.map((f) => (
     <label class:list={{ full: f.full }}>

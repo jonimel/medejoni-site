@@ -72,7 +72,7 @@ const L = en
       desc: 'Authentic Colombia with Yonatan Milman, who lives in Medellín: Guatapé day trip, Comuna 13 and Pablo Escobar tours, Jardín, Tayrona Park and airport transfers. Hotel pickup.',
       imageAlt: 'El Peñol Rock and the lake in Guatapé, Colombia', slider: 'Main slider', h1: 'Tours & day trips in Colombia, with Yonatan',
       search: 'Search tours', searchPh: 'Guatapé, Escobar, viewpoints...', searchBtn: 'Search', slide: (i: number, n: number) => `Slide ${i} of ${n}`,
-      pause: 'Pause the slider', play: 'Play the slider', toursH: 'Tours & day trips from Medellín', filter: 'Filter by tour type',
+      pause: 'Pause the slider', play: 'Play the slider', toursH: 'Tours & day trips in Colombia', filter: 'Filter by tour type',
       couples: 'Time for two, with no rush and no group: views, sunsets, clear beaches and experiences built around you. I set the pace for you and take care of everything else.',
       allTours: 'All tours', destH: 'Destinations in Colombia', destLabel: 'Destinations', comingSoon: 'Coming soon', whyH: 'Why travel with me?',
       svcNav: 'Transfers, flights and trip planning', meAlt: 'Yonatan Milman on a horse in the hills of Antioquia', hi: 'Hi, I’m Yonatan Milman',
@@ -81,7 +81,7 @@ const L = en
     }
   : null;
 // "Moments" strip: 4 still photos linking to Instagram (no moving strip).
-const moments = ['guatape-wakeboard-el-penol', 'chiva-rumbera-party-bus', 'jardin-cave-waterfall', 'antioquia-farm-cow'];
+const moments = ['guatape-wakeboard-el-penol', 'chiva-rumbera-party-bus', 'cueva-del-esplendor-waterfall', 'antioquia-farm-cow'];
 // Article cards on the home page use a photo that is not already shown in the destinations row above.
 const homeGuides = guides.slice(0, 2).map((g, i) => ({ ...g, card: ['coffee-valley-colombia-cocora', 'tayrona-park-beach-rocks'][i] ?? g.image }));
 ---
@@ -131,7 +131,7 @@ const homeGuides = guides.slice(0, 2).map((g, i) => ({ ...g, card: ['coffee-vall
   </section>
 
   <section class="section wrap" data-filter-root>
-    <h2 class="section-title">{L?.toursH ?? "טיולים וסיורים ממדג'ין"}</h2>
+    <h2 class="section-title">{L?.toursH ?? 'טיולים וסיורים בקולומביה'}</h2>
     <div class="chips" role="group" aria-label={L?.filter ?? 'סינון לפי סוג טיול'}>
       {cats.map(([k, label], i) => <button type="button" class="chip" aria-pressed={i === 0 ? 'true' : 'false'} data-cat={k}>{label}</button>)}
     </div>
@@ -300,7 +300,7 @@ const homeGuides = guides.slice(0, 2).map((g, i) => ({ ...g, card: ['coffee-vall
 
 <style>
   .hero-slide-title { font-size: clamp(22px, 3vw, 30px) !important; font-weight: 700; }
-  .section-tight { padding-top: 8px; padding-bottom: 48px; }
+  .section-tight { padding-top: 40px; padding-bottom: 48px; }
   .svc-row { margin: 32px auto 0; max-width: 1000px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
   .svc-row a { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 14px 8px; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 600; line-height: 1.3; }
   .svc-row a:hover { border-color: var(--blue); color: var(--blue); }
@@ -310,7 +310,7 @@ const homeGuides = guides.slice(0, 2).map((g, i) => ({ ...g, card: ['coffee-vall
   .about-text h2 { font-size: clamp(24px, 3.5vw, 32px); }
   .about-text p { font-size: 17px; line-height: 1.65; color: var(--text); }
   .about-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
-  .post-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; max-width: 1000px; margin: 0 auto; }
+  .post-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; max-width: 1000px; margin: 0 auto; }
   .moments-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
   .moments-head h2 { font-size: clamp(22px, 3vw, 28px); }
   .moments-head span { font-weight: 600; }
