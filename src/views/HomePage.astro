@@ -72,7 +72,7 @@ const L = en
       desc: 'Authentic Colombia with Yonatan Milman, who lives in Medellín: Guatapé day trip, Comuna 13 and Pablo Escobar tours, Jardín, Tayrona Park and airport transfers. Hotel pickup.',
       imageAlt: 'El Peñol Rock and the lake in Guatapé, Colombia', slider: 'Main slider', h1: 'Tours & day trips in Colombia, with Yonatan',
       search: 'Search tours', searchPh: 'Guatapé, Escobar, viewpoints...', searchBtn: 'Search', slide: (i: number, n: number) => `Slide ${i} of ${n}`,
-      pause: 'Pause the slider', play: 'Play the slider', toursH: 'Tours & day trips from Medellín', filter: 'Filter by tour type',
+      pause: 'Pause the slider', play: 'Play the slider', toursH: 'Tours & day trips in Colombia', filter: 'Filter by tour type',
       couples: 'Time for two, with no rush and no group: views, sunsets, clear beaches and experiences built around you. I set the pace for you and take care of everything else.',
       allTours: 'All tours', destH: 'Destinations in Colombia', destLabel: 'Destinations', comingSoon: 'Coming soon', whyH: 'Why travel with me?',
       svcNav: 'Transfers, flights and trip planning', meAlt: 'Yonatan Milman on a horse in the hills of Antioquia', hi: 'Hi, I’m Yonatan Milman',
@@ -131,7 +131,7 @@ const homeGuides = guides.slice(0, 2).map((g, i) => ({ ...g, card: ['coffee-vall
   </section>
 
   <section class="section wrap" data-filter-root>
-    <h2 class="section-title">{L?.toursH ?? "טיולים וסיורים ממדג'ין"}</h2>
+    <h2 class="section-title">{L?.toursH ?? 'טיולים וסיורים בקולומביה'}</h2>
     <div class="chips" role="group" aria-label={L?.filter ?? 'סינון לפי סוג טיול'}>
       {cats.map(([k, label], i) => <button type="button" class="chip" aria-pressed={i === 0 ? 'true' : 'false'} data-cat={k}>{label}</button>)}
     </div>

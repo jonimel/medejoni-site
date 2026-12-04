@@ -1,5 +1,7 @@
 :root {
-  --yellow: #FCD116;
+  --yellow: #F7C843; /* softer than the flag yellow (#FCD116) */
+  --yellow-dark: #E2AC1C; /* hover, checkboxes, small accents */
+  --flag-yellow: #FCD116; /* only for the flag stripe */
   --yellow-soft: #FFF1A8;
   --cream: #FFF8E1;
   --blue: #2852A0;
@@ -61,22 +63,24 @@ button { font: inherit; }
 }
 .btn:active { transform: scale(0.98); }
 .btn-yellow { background: var(--yellow); color: var(--ink); }
-.btn-yellow:hover { background: var(--yellow); color: var(--ink); filter: brightness(0.95); }
+.btn-yellow:hover { background: var(--yellow-dark); color: var(--ink); }
 .btn-blue { background: var(--blue); color: #fff; }
 .btn-blue:hover { background: var(--blue-dark); color: #fff; }
 .btn-dark { background: var(--ink); color: #fff; }
 .btn-dark:hover { color: #fff; background: var(--ink); filter: brightness(0.8); }
-.btn-outline { background: #fff; color: var(--blue); border: 1.5px solid var(--blue); font-weight: 600; }
+.btn-outline { background: #fff; color: var(--ink); border: 1.5px solid var(--yellow-dark); font-weight: 600; }
+.btn-outline:hover { background: var(--yellow-soft); color: var(--ink); }
 .btn-pill { border-radius: 999px; min-height: 44px; padding: 0 18px; font-size: 16px; }
 .btn-block { width: 100%; }
 
 .pill { display: inline-block; font-size: 13px; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: #fff; color: var(--ink); border: 1px solid var(--line); }
 .pill-blue, .pill-soft { background: var(--cream); border-color: var(--cream); }
 .pill-reco { background: var(--red); border-color: var(--red); color: #fff; font-weight: 800; }
+.pill-new { background: var(--yellow); border-color: var(--yellow); color: var(--ink); font-weight: 800; }
 .tag { font-size: 13px; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 3px 9px; }
 /* Icons: one style everywhere, blue icon on a soft cream circle. */
 .bg-cream .ico-circle, .page-top .ico-circle { background: #fff; }
-.ico-circle { flex: 0 0 48px; width: 48px; height: 48px; border-radius: 50%; background: var(--cream); color: var(--blue); display: inline-flex; align-items: center; justify-content: center; }
+.ico-circle { flex: 0 0 48px; width: 48px; height: 48px; border-radius: 50%; background: var(--yellow-soft); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; }
 
 /* Header */
 .site-header { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 50; }
@@ -98,7 +102,7 @@ button { font: inherit; }
 
 /* Flag stripe */
 .flag { height: 8px; display: flex; }
-.flag span:nth-child(1) { flex: 2; background: var(--yellow); }
+.flag span:nth-child(1) { flex: 2; background: var(--flag-yellow); }
 .flag span:nth-child(2) { flex: 1; background: var(--blue); }
 .flag span:nth-child(3) { flex: 1; background: var(--red); }
 
@@ -250,7 +254,7 @@ button { font: inherit; }
 .faq details { border-bottom: 1px solid var(--line); }
 .faq summary { list-style: none; cursor: pointer; min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 18px; font-weight: 600; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: '+'; font-size: 26px; color: var(--blue); transition: transform 200ms ease; }
+.faq summary::after { content: '+'; font-size: 26px; color: var(--yellow-dark); transition: transform 200ms ease; }
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq details p { padding: 0 0 18px; font-size: 17px; line-height: 1.7; color: var(--text); }
 
@@ -324,7 +328,7 @@ main:focus { outline: none; }
   .site-footer details.col { border-bottom: 1px solid var(--line); gap: 0; }
   .site-footer details.col summary { min-height: 52px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
   .site-footer details.col summary strong { font-size: 18px; }
-  .site-footer details.col summary::after { content: '+'; font-size: 24px; color: var(--blue); transition: transform 200ms ease; }
+  .site-footer details.col summary::after { content: '+'; font-size: 24px; color: var(--yellow-dark); transition: transform 200ms ease; }
   .site-footer details.col[open] summary::after { transform: rotate(45deg); }
   .site-footer details.col .col-links { padding: 4px 0 18px; gap: 12px; }
   .site-footer .col:last-child { padding-top: 24px; }

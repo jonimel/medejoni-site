@@ -14,7 +14,7 @@ const price = fromPrice(tour);
     <img class="zoom" src={thumb(tour.images[0])} alt={tour.title} loading={lazy ? 'lazy' : 'eager'} width="600" height="420" />
     <span class="pill">{kinds[tour.kind]}</span>
     {tour.recommended && <span class="pill pill-reco reco">{t.recommended}</span>}
-    {!tour.recommended && tour.badge && <span class="pill pill-reco reco">{tour.badge}</span>}
+    {!tour.recommended && tour.badge && <span class:list={['pill reco', tour.badgeTone === 'yellow' ? 'pill-new' : 'pill-reco']}>{tour.badge}</span>}
   </div>
   <div class="body">
     <span class="place">{tour.place}, {t.colombia}</span>

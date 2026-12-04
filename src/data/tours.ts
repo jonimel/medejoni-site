@@ -63,6 +63,8 @@ export interface Tour {
   goodToKnow?: string[];
   /** Extra badge on the card and page, e.g. "למשוגעים בלבד". Tours with a badge are listed first. */
   badge?: string;
+  /** Badge color: red (default, e.g. "למשוגעים בלבד") or yellow for a plain "חדש!" label. Red is kept for warnings and "מומלץ". */
+  badgeTone?: 'red' | 'yellow';
   /** Top of a price range (per person). When set, the price shows as "from–to" (e.g. it depends on the season),
    *  the final price is confirmed by Jonathan, and there is no online Bold payment for this tour. */
   priceTo?: number;
@@ -625,6 +627,7 @@ const allTours: Tour[] = [
     slug: 'green-west-medellin-day-trip',
     title: "ירוק בעיניים: מערב מדג'ין",
     badge: 'חדש!',
+    badgeTone: 'yellow',
     kind: 'private',
     destination: 'medellin',
     place: "מערב מדג'ין",
