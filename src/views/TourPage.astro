@@ -394,7 +394,7 @@ const booking = JSON.stringify({
     /* Sticky booking bar: always visible on phones, hidden while the booking box itself is on screen. */
     .book-bar { display: flex; position: fixed; inset-inline: 0; bottom: 0; z-index: 55; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -6px 18px rgba(17, 24, 39, 0.08); transition: transform 250ms ease; }
     .book-bar.is-hidden { transform: translateY(110%); }
-    .book-bar .btn { min-height: 48px; padding: 0 28px; }
+    .book-bar .btn { min-height: 48px; padding: 0 28px; white-space: nowrap; flex: none; }
     :global(.has-book-bar .wa-float) { display: none; }
     :global(.has-book-bar .site-footer) { padding-bottom: 76px; }
     .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 14px; gap: 12px; }
