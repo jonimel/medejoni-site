@@ -31,6 +31,7 @@ export const photoAlt: Record<string, string> = {
   'comuna-13-medellin-christ-statue': "סיור פבלו אסקובר וקומונה 13 – פסל ישו בצבעי דגל קולומביה מעל שכונת קומונה 13 במדג'ין",
   'comuna-13-street-art': "אמנות רחוב ופוסטרים צבעוניים בקומונה 13 במדג'ין",
   'comuna-13-crafts-market': "צמידים ומלאכות יד בדוכן בקומונה 13 במדג'ין",
+  'medellin-city-view-aburra-valley': "נוף של מדג'ין ועמק אבורה מההרים, ביום בהיר",
   'pablo-escobar-tour-medellin': "סיור פבלו אסקובר במדג'ין – ציור קיר בשכונת ברריו פבלו אסקובר",
   'barrio-pablo-escobar-mural': "ציור קיר של פבלו אסקובר בשכונה שנקראת על שמו במדג'ין",
   'pablo-escobar-museum-medellin': "תמונות של פבלו אסקובר במוזיאון במדג'ין",

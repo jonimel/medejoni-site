@@ -48,7 +48,7 @@ const ld = [
 ---
 <Base title={seo?.title ?? `טיולים ב${dest.name} (${dest.latin}), קולומביה`} description={seo?.description ?? `${dest.intro} חוויה מקומית ואותנטית ב${dest.name}, בארגון של יונתן מילמן.`} image={img(dest.hero)} imageAlt={`${dest.name} (${dest.latin}), קולומביה`} nav="destinations" jsonLd={ld}>
   <section class="d-hero">
-    <img src={img(dest.hero)} alt={alt(dest.hero) || `${dest.name} (${dest.latin}), קולומביה`} fetchpriority="high" />
+    <img src={img(dest.hero)} alt={alt(dest.hero) || `${dest.name} (${dest.latin}), קולומביה`} fetchpriority="high" style={dest.heroPos ? `object-position:${dest.heroPos}` : undefined} />
     <div class="wrap d-hero-body">
       <nav class="crumbs" aria-label="פירורי לחם" style="color:#fff"><a href="/" style="color:#fff">דף הבית</a> › <a href="/destinations/" style="color:#fff">יעדים</a> › {dest.name}</nav>
       <span class="pill">{dest.latin}</span>
