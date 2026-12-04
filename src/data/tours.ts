@@ -188,7 +188,7 @@ const allTours: Tour[] = [
     bookAheadHours: 48,
     duration: 'יום מלא',
     tags: [pickupHotel, 'מדריך צמוד', 'ארוחת בוקר'],
-    images: ['guatape-wakeboard-el-penol', 'guatape-jet-ski', 'guatape-lake-wakeboarding', 'guatape-helicopter-view-el-penol', 'guatape-helicopter-tour', 'guatape-horse-riding', 'day-trips-from-medellin-guatape-lake'],
+    images: ['guatape-lake-view-penol-reservoir', 'guatape-wakeboard-el-penol', 'guatape-jet-ski', 'guatape-helicopter-view-el-penol', 'guatape-helicopter-tour', 'guatape-horse-riding', 'day-trips-from-medellin-guatape-lake'],
     faq: [
       { q: 'אפשר להוסיף אטרקציות?', a: 'כן. אופנועי ים, ווייקבורד, סקי מים ועוד, בתיאום מראש ובתוספת תשלום.' },
       { q: 'כמה זמן מראש צריך להזמין?', a: 'מומלץ לפחות 48 שעות מראש.' },
