@@ -20,30 +20,37 @@ const { lang = 'he' } = Astro.props;
 const en = lang === 'en';
 const t = ui[lang];
 const tourList = en ? toursEn : tours;
+// Home grid: every second card at the start is a trip outside the Medellín area, so the first cards show all of Colombia.
+// The rest keep the catalog order (badge tours, then recommended, then the others).
+const homeMix = ['tayrona-cabo-san-juan', 'amazon-jungle-leticia-4-days', 'cartagena-isla-mangata-day-trip', 'minca-full-day-jeep-tour'];
+const mixTours = homeMix.flatMap((s) => tourList.filter((x) => x.slug === s));
+const homeTours = tourList.filter((x) => !homeMix.includes(x.slug)).flatMap((x, i) => (mixTours[i] ? [x, mixTours[i]] : [x]));
 const serviceList = en ? servicesEn : services;
 
 const slidesHe = [
   { kicker: 'קולומביה, כמו שהמקומיים חיים אותה', title: 'קולומביה אותנטית, עם יונתן', sub: "לא עוד טיול של תיירים. המקומות, האנשים והטעמים שאני חי כאן כל יום", img: 'guatape-colombia-el-penol' },
-  { kicker: "מדג'ין בלילה", title: 'העיר נדלקת בערב', sub: 'סיור מצפים, צ׳יבה רומברה, ואורות העמק מלמעלה', img: 'medellin-nightlife-city-lights' },
-  { kicker: 'חוויה של פעם בחיים', title: 'משחק של אתלטיקו נסיונל', sub: 'כרטיס, הסעה, מדריך, וכל הבירות עלינו', img: 'atletico-nacional-fans-medellin' },
+  { kicker: 'הקריביים', title: 'חופים בטאירונה ואיים ליד קרטחנה', sub: 'שייט לקאבו סן חואן, מפלים במינקה ויום באי בקריביים', img: 'cabo-san-juan-tayrona' },
+  { kicker: 'יער הגשם', title: "4 ימים בג'ונגל של האמזונס", sub: 'קופים, עצלנים ושיט באגמים ליד לטיסיה', img: 'amazon-canoe-sunset-javari-river' },
+  { kicker: "מדג'ין בלילה", title: 'העיר נדלקת בערב', sub: 'סיור מצפים, משחק של נסיונל ואורות העמק מלמעלה', img: 'medellin-nightlife-city-lights' },
 ];
 const slidesEn = [
   { kicker: 'Colombia, the way locals live it', title: 'Authentic Colombia, with Yonatan', sub: 'Not another tourist trip. The places, people and flavors I live with here every day', img: 'guatape-colombia-el-penol' },
-  { kicker: 'Medellín by night', title: 'The city lights up at night', sub: 'Viewpoints tour, Chiva Rumbera, and the valley lights from above', img: 'medellin-nightlife-city-lights' },
-  { kicker: 'A once-in-a-lifetime experience', title: 'An Atlético Nacional match', sub: 'Ticket, transport, guide, and all the beers on us', img: 'atletico-nacional-fans-medellin' },
+  { kicker: 'The Caribbean', title: 'Tayrona beaches and islands near Cartagena', sub: 'A boat to Cabo San Juan, waterfalls in Minca and a day on a Caribbean island', img: 'cabo-san-juan-tayrona' },
+  { kicker: 'The rainforest', title: '4 days in the Amazon jungle', sub: 'Monkeys, sloths and lake boat rides near Leticia', img: 'amazon-canoe-sunset-javari-river' },
+  { kicker: 'Medellín by night', title: 'The city lights up at night', sub: 'Viewpoints tour, an Atlético Nacional match, and the valley lights from above', img: 'medellin-nightlife-city-lights' },
 ];
 const slides = en ? slidesEn : slidesHe;
 const whyHe = [
-  { icon: 'heart', title: 'ליווי אישי וזמינות', text: "גר במדג'ין, קולומביה, וזמין לתת שירות לאורך כל הדרך." },
+  { icon: 'heart', title: 'ליווי אישי וזמינות', text: 'גר בקולומביה וזמין לכם בוואטסאפ, מהנחיתה ועד הטיסה הביתה.' },
   { icon: 'wallet', title: 'מחירים מקומיים – לכל כיס', text: 'מחירים של מקומי, בלי תיווך של סוכנות. בטיולים פרטיים המחיר לאדם יורד ככל שאתם יותר.' },
   { icon: 'star', title: 'אותנטיות', text: 'חוויות מקומיות ואותנטיות, לא מה שכולם עושים.' },
-  { icon: 'award', title: 'ניסיון', text: 'מעל שנתיים של ניסיון והיכרות עם העיר.' },
+  { icon: 'award', title: 'ניסיון', text: 'מעל שנתיים בקולומביה, ואנשים מקומיים שאני סומך עליהם בכל יעד.' },
 ] as const;
 const whyEn = [
-  { icon: 'heart', title: 'Personal support', text: 'I live in Medellín, Colombia, and I’m available to help you all the way.' },
+  { icon: 'heart', title: 'Personal support', text: 'I live in Colombia and I’m on WhatsApp for you, from landing to your flight home.' },
   { icon: 'wallet', title: 'Local prices for every budget', text: 'Local prices with no agency markup. On private tours, the price per person drops as your group grows.' },
   { icon: 'star', title: 'Authentic', text: 'Local, authentic experiences, not what everyone else does.' },
-  { icon: 'award', title: 'Experience', text: 'More than two years of experience and knowing the city.' },
+  { icon: 'award', title: 'Experience', text: 'More than two years in Colombia, and local people I trust in every destination.' },
 ] as const;
 const why = en ? whyEn : whyHe;
 const countFor = (slug: string) => {
@@ -68,15 +75,15 @@ const cats = en
     ];
 const L = en
   ? {
-      title: 'Medellín Tours & Day Trips in Colombia',
-      desc: 'Authentic Colombia with Yonatan Milman, who lives in Medellín: Guatapé day trip, Comuna 13 and Pablo Escobar tours, Jardín, Tayrona Park and airport transfers. Hotel pickup.',
-      imageAlt: 'El Peñol Rock and the lake in Guatapé, Colombia', slider: 'Main slider', h1: 'Tours & day trips in Colombia, with Yonatan',
-      search: 'Search tours', searchPh: 'Guatapé, Escobar, viewpoints...', searchBtn: 'Search', slide: (i: number, n: number) => `Slide ${i} of ${n}`,
+      title: 'Tours in Colombia: Medellín, Cartagena & Tayrona',
+      desc: 'Authentic Colombia with Yonatan Milman, who lives in Colombia: Medellín and Guatapé, Cartagena and its islands, Tayrona and Minca, and the Amazon jungle. Arranged personally.',
+      imageAlt: 'El Peñol Rock and the lake in Guatapé, Colombia', slider: 'Main slider', h1: 'Tours in Colombia, from the Caribbean to the Amazon',
+      search: 'Search tours', searchPh: 'Guatapé, Tayrona...', searchBtn: 'Search', slide: (i: number, n: number) => `Slide ${i} of ${n}`,
       pause: 'Pause the slider', play: 'Play the slider', toursH: 'Tours & day trips in Colombia', filter: 'Filter by tour type',
       couples: 'Time for two, with no rush and no group: views, sunsets, clear beaches and experiences built around you. I set the pace for you and take care of everything else.',
       allTours: 'All tours', destH: 'Destinations in Colombia', destLabel: 'Destinations', comingSoon: 'Coming soon', whyH: 'Why travel with me?',
       svcNav: 'Transfers, flights and trip planning', meAlt: 'Yonatan Milman on a horse in the hills of Antioquia', hi: 'Hi, I’m Yonatan Milman',
-      meText: 'I’ve lived in Medellín for two years, and Colombia is my second home. Every trip goes through me: I build it with you and choose the people who will be with you.',
+      meText: 'I’ve lived in Colombia for two years, based in Medellín. From the Caribbean to the Amazon, every trip goes through me: I build it with you and choose the people who will be with you.',
       talk: 'Message me on WhatsApp', more: 'More about me', moments: 'Moments from the field', momentsAria: 'More moments on Instagram',
     }
   : null;
@@ -87,8 +94,8 @@ const homeGuides = guides.slice(0, 2).map((g, i) => ({ ...g, card: ['coffee-vall
 ---
 <Base
   lang={lang}
-  title={L?.title ?? "סיורים וטיולים בקולומביה עם ישראלי ממדג'ין"}
-  description={L?.desc ?? "קולומביה אותנטית עם יונתן מילמן, ישראלי שגר במדג'ין: טיול לגואטפה, סיור קומונה 13 ואסקובר, חרדין, פארק טאירונה והסעות משדה התעופה. איסוף מהמלון."}
+  title={L?.title ?? "טיולים וסיורים בקולומביה: מדג'ין, קרטחנה וטאירונה"}
+  description={L?.desc ?? "טיול בקולומביה עם יונתן מילמן, ישראלי שחי בקולומביה: מדג'ין וגואטפה, קרטחנה והאיים, טאירונה ומינקה, והג'ונגל באמזונס. הכל בתיאום אישי."}
   imageAlt={L?.imageAlt ?? 'סלע אל פניול והאגם בגואטפה, קולומביה'}
   jsonLd={{
     '@context': 'https://schema.org',
@@ -109,7 +116,7 @@ const homeGuides = guides.slice(0, 2).map((g, i) => ({ ...g, card: ['coffee-vall
     ))}
     <div class="hero-body">
       <div class="hero-text" data-hero-text style="display:flex;flex-direction:column;align-items:center;gap:18px">
-        <h1>{L?.h1 ?? 'סיורים וטיולים בקולומביה, עם יונתן'}</h1>
+        <h1>{L?.h1 ?? 'טיולים וסיורים בקולומביה, מהקריביים ועד האמזונס'}</h1>
         <p class="hero-slide-title" data-t>{slides[0].title}</p>
         <p data-s>{slides[0].sub}</p>
       </div>
@@ -117,7 +124,7 @@ const homeGuides = guides.slice(0, 2).map((g, i) => ({ ...g, card: ['coffee-vall
         <label>
           <Icon name="search" />
           <span class="sr-only">{L?.search ?? 'חיפוש טיולים'}</span>
-          <input type="search" name="q" placeholder={L?.searchPh ?? 'גואטפה, אסקובר, מצפים...'} />
+          <input type="search" name="q" placeholder={L?.searchPh ?? 'גואטפה, טאירונה...'} />
         </label>
         <button type="submit">{L?.searchBtn ?? 'חיפוש'}</button>
       </form>
@@ -137,7 +144,7 @@ const homeGuides = guides.slice(0, 2).map((g, i) => ({ ...g, card: ['coffee-vall
     </div>
     <p class="couples-note" data-couples-note hidden>{L?.couples ?? 'זמן לשניים, בלי לחץ ובלי קבוצה: נופים, שקיעות, חופים צלולים וחוויות שבונים סביבכם. אני מתאים לכם את הקצב, ודואג לכל השאר.'}</p>
     <div class="tour-grid swipe-row">
-      {tourList.map((x) => <TourCard tour={x} lang={lang} />)}
+      {homeTours.map((x) => <TourCard tour={x} lang={lang} />)}
     </div>
     <div style="text-align:center;margin-top:24px"><a href={lp(lang, '/tours/')} class="btn btn-outline">{L?.allTours ?? 'לכל הטיולים'}</a></div>
   </section>
@@ -199,7 +206,7 @@ const homeGuides = guides.slice(0, 2).map((g, i) => ({ ...g, card: ['coffee-vall
       <img src={thumb('israeli-guide-medellin-yonatan')} alt={L?.meAlt ?? 'יונתן מילמן רוכב על סוס בהרי אנטיוקיה'} loading="lazy" width="160" height="160" />
       <div class="about-text">
         <h2>{L?.hi ?? 'היי, אני יונתן מילמן'}</h2>
-        <p>{L?.meText ?? "אני גר במדג'ין כבר שנתיים, וקולומביה היא הבית השני שלי. כל טיול עובר דרכי: אני בונה אותו איתכם ובוחר את האנשים שילוו אתכם."}</p>
+        <p>{L?.meText ?? "אני גר בקולומביה כבר שנתיים, עם בסיס במדג'ין. מהקריביים ועד האמזונס, כל טיול עובר דרכי: אני בונה אותו איתכם ובוחר את האנשים שילוו אתכם."}</p>
         <div class="about-btns">
           <a href={waLink(t.waDefault)} class="btn btn-yellow" target="_blank" rel="noopener">{L?.talk ?? 'דברו איתי בוואטסאפ'}</a>
           <a href={lp(lang, '/about/')} class="btn btn-outline">{L?.more ?? 'עוד עליי'}</a>

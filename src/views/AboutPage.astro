@@ -39,22 +39,22 @@ const reviews = en ? reviewsEn : reviewsHe;
 const L = en
   ? {
       title: 'Your Personal Contact in Colombia: Yonatan in Medellín',
-      desc: 'Hi, I’m Yonatan Milman, and I live in Medellín. I show you authentic Colombia the way locals live it, take care of every detail and stay available throughout your trip.',
-      pill: 'About me', h1a: 'Hi, I’m Yonatan.', h1b: 'I live in Medellín.',
-      p1: 'Colombia is my home. I want you to experience it the way I live it: local, real, with the people and places I know. And I’m available to you all the way.',
+      desc: 'Hi, I’m Yonatan Milman, and I live in Colombia, based in Medellín. I show you authentic Colombia the way locals live it, take care of every detail and stay available throughout your trip.',
+      pill: 'About me', h1a: 'Hi, I’m Yonatan.', h1b: 'I live in Colombia.',
+      p1: 'Colombia is my home, and my base is in Medellín. The trips I arrange cover the whole country, from the Caribbean beaches to the Amazon jungle. I want you to experience it the way I live it: local, real, with the people and places I know. And I’m available to you all the way.',
       p2: 'Whether you’re backpackers, on a bachelor party, or retirees out for an adventure, I’ll plan a great experience that fits you exactly.',
       talk: 'Message me on WhatsApp', meAlt: 'Yonatan Milman on a horse in the hills of Antioquia', how: 'How I work',
       say: 'What travelers say', note: 'Reviews translated from Hebrew', rating: (n: number) => `Rated ${n} out of 5 stars`, prev: 'Previous review', next: 'Next review',
     }
   : null;
 ---
-<Base lang={lang} title={L?.title ?? "מדריך אישי בקולומביה: יונתן, ישראלי במדג'ין"} description={L?.desc ?? "היי, אני יונתן מילמן, ישראלי שגר במדג'ין. אני מראה לכם את קולומביה האותנטית, כמו שהמקומיים חיים אותה, דואג לכל הפרטים וזמין לכם לאורך כל הטיול."} image={img('israeli-guide-medellin-yonatan')} nav="about">
+<Base lang={lang} title={L?.title ?? "מדריך אישי בקולומביה: יונתן, ישראלי במדג'ין"} description={L?.desc ?? "היי, אני יונתן מילמן, ישראלי שחי בקולומביה, עם בסיס במדג'ין. אני מראה לכם את קולומביה האותנטית, דואג לכל הפרטים וזמין לכם לאורך כל הטיול."} image={img('israeli-guide-medellin-yonatan')} nav="about">
   <section class="page-top">
     <div class="wrap a-hero">
       <div style="display:flex;flex-direction:column;gap:18px">
         <span class="pill" style="align-self:flex-start">{L?.pill ?? 'מי אני'}</span>
-        <h1 style="font-size:clamp(40px,6vw,56px);line-height:1.1;font-weight:800">{L?.h1a ?? 'היי, אני יונתן.'}<br />{L?.h1b ?? "ישראלי שגר במדג'ין."}</h1>
-        <p style="font-size:20px;line-height:1.7;max-width:560px">{L?.p1 ?? 'קולומביה היא הבית שלי. אני רוצה שתחוו אותה כמו שאני חי אותה: מקומית, אמיתית, עם האנשים והמקומות שאני מכיר. ואני זמין לכם לאורך כל הדרך.'}</p>
+        <h1 style="font-size:clamp(40px,6vw,56px);line-height:1.1;font-weight:800">{L?.h1a ?? 'היי, אני יונתן.'}<br />{L?.h1b ?? 'ישראלי שחי בקולומביה.'}</h1>
+        <p style="font-size:20px;line-height:1.7;max-width:560px">{L?.p1 ?? "קולומביה היא הבית שלי, והבסיס שלי במדג'ין. הטיולים שאני מארגן מגיעים לכל הארץ: מהחופים של הקריביים ועד הג'ונגל באמזונס. אני רוצה שתחוו אותה כמו שאני חי אותה: מקומית, אמיתית, עם האנשים והמקומות שאני מכיר. ואני זמין לכם לאורך כל הדרך."}</p>
         <p style="font-size:18px;line-height:1.7;max-width:560px">{L?.p2 ?? "גם אם אתם מוצ'ילרים אחרי צבא, במסיבת רווקים או פנסיונרים שיוצאים לחוות, אני אתכנן בשבילכם חוויה נעימה שמתאימה בדיוק לכם."}</p>
         <a href={waLink(t.waDefault)} class="btn btn-yellow" style="align-self:flex-start" target="_blank" rel="noopener">{L?.talk ?? 'דברו איתי בוואטסאפ'}</a>
       </div>

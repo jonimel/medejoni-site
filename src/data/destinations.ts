@@ -27,7 +27,7 @@ export const destinations: Destination[] = [
     hero: 'medellin-city-view-aburra-valley',
     heroPos: 'center 80%',
     gallery: ['medellin-christmas-lights-river-alumbrados', 'medellin-city-view-from-viewpoint-day', 'medellin-christmas-lights-street-trees', 'comuna-13-medellin-view', 'medellin-attractions-viewpoint-night', 'finca-mirador-el-sol-heart-medellin-night'],
-    intro: "עיר האביב הנצחי: שכונות צבעוניות, תצפיות מטורפות, כדורגל וחיי לילה. מכאן יוצאים לרוב הטיולים.",
+    intro: "עיר האביב הנצחי: שכונות צבעוניות, תצפיות מטורפות, כדורגל וחיי לילה. מכאן יוצאים לטיולי היום באנטיוקיה.",
     bestTime: 'מזג האוויר נעים כל השנה, בערך 22–28 מעלות. דצמבר–מרץ ויולי–אוגוסט יבשים יותר.',
     highlights: [
       { title: 'קומונה 13', text: 'גרפיטי, היפ־הופ והמדרגות הנעות. יש לנו סיור מודרך.' },

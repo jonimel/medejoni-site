@@ -18,8 +18,8 @@ const kindLabel = en ? kindLabelEn : kindLabelHe;
 const destName = (d: { slug: string; name: string }) => (en ? destNamesEn[d.slug] ?? d.name : d.name);
 const L = en
   ? {
-      title: 'Colombia Tours: Day Trips from Medellín & Tayrona',
-      desc: 'All tours and activities: Medellín, Guatapé, Jardín, the Antioquia countryside and Tayrona Park. Private tours, group tours and evening experiences, with per-person prices in COP.',
+      title: 'Colombia Tours: Medellín, Cartagena & the Amazon',
+      desc: 'All tours in Colombia: Medellín and Guatapé, Cartagena and the islands, Tayrona and Minca, and the Amazon. Private, group and evening experiences, per-person prices in COP.',
       crumb: 'Tours', h1: 'All tours in Colombia', sub: 'Private, group and evening experiences. All prices are per person.',
       filters: 'Filters', search: 'Search', searchPh: 'Search tours', dest: 'Destination', kind: 'Tour type', priceUpTo: 'Max price:',
       reset: 'Clear filters', count: 'tours', sort: 'Sort', rec: 'Recommended', low: 'Price: low to high', high: 'Price: high to low',
@@ -60,7 +60,7 @@ const itemList = {
   itemListElement: tours.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(lp(lang, `/tours/${x.slug}/`), Astro.site).toString(), name: x.title })),
 };
 ---
-<Base lang={lang} title={L?.title ?? "סיורים בקולומביה: טיולי יום ממדג'ין וטאירונה"} description={L?.desc ?? "כל הטיולים והאטרקציות: מדג'ין, גואטפה, חרדין, כפרי אנטיוקיה ופארק טאירונה. טיולים פרטיים, קבוצתיים וחוויות ערב, עם מחירים לאדם ב־COP."} nav="tours" jsonLd={[ld, itemList]}>
+<Base lang={lang} title={L?.title ?? "טיולים בקולומביה: מדג'ין, קרטחנה, טאירונה ואמזונס"} description={L?.desc ?? "כל הטיולים בקולומביה: מדג'ין וגואטפה, קרטחנה והאיים, טאירונה ומינקה, וטיול לאמזונס. פרטיים, קבוצתיים וחוויות ערב, מחיר לאדם ב־COP."} nav="tours" jsonLd={[ld, itemList]}>
   <section class="page-top">
     <div class="wrap tours-top" style="padding-top:40px;padding-bottom:40px">
       <nav class="crumbs" aria-label={t.crumbs} style="padding-top:0;color:var(--ink)"><a href={lp(lang, '/')} style="color:var(--ink)">{t.nav.home}</a> › {L?.crumb ?? 'טיולים'}</nav>
