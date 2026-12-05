@@ -83,7 +83,9 @@ const orgLd = {
   knowsLanguage: ['he', 'es', 'en'],
   sameAs: [site.instagram, site.tiktok, site.googleBusiness].filter((u) => !/\.com\/?$/.test(u)),
 };
-const footerTours = (en ? toursEn : tours).filter((x) => x.featured).slice(0, 4);
+// Footer tours: one link per region, so every page links beyond Medellín.
+const footerSlugs = ['guatape-private', 'comuna-13-tour', 'tayrona-cabo-san-juan', 'amazon-jungle-leticia-4-days'];
+const footerTours = footerSlugs.flatMap((s) => (en ? toursEn : tours).filter((x) => x.slug === s));
 const footerServices = en ? servicesEn : services;
 ---
 <!doctype html>

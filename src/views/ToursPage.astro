@@ -18,8 +18,8 @@ const kindLabel = en ? kindLabelEn : kindLabelHe;
 const destName = (d: { slug: string; name: string }) => (en ? destNamesEn[d.slug] ?? d.name : d.name);
 const L = en
   ? {
-      title: 'Colombia Tours: Day Trips from Medellín & Tayrona',
-      desc: 'All tours and activities: Medellín, Guatapé, Jardín, the Antioquia countryside and Tayrona Park. Private tours, group tours and evening experiences, with per-person prices in COP.',
+      title: 'Colombia Tours: Medellín, Cartagena & the Amazon',
+      desc: 'All tours in Colombia: Medellín and Guatapé, Cartagena and the islands, Tayrona and Minca, and the Amazon. Private, group and evening experiences, per-person prices in COP.',
       crumb: 'Tours', h1: 'All tours in Colombia', sub: 'Private, group and evening experiences. All prices are per person.',
       filters: 'Filters', search: 'Search', searchPh: 'Search tours', dest: 'Destination', kind: 'Tour type', priceUpTo: 'Max price:',
       reset: 'Clear filters', count: 'tours', sort: 'Sort', rec: 'Recommended', low: 'Price: low to high', high: 'Price: high to low',
@@ -35,14 +35,14 @@ const activeDests = destinations.filter((d) => !d.comingSoon && tours.some((t) =
 const maxPrice = Math.max(...tours.map(fromPrice));
 const faqHe = [
   { q: 'כל המחירים לאדם?', a: 'כן. כל המחירים באתר הם לאדם, בפסו קולומביאני (COP).' },
-  { q: 'יש איסוף מהמלון?', a: 'בכל הטיולים יש איסוף מהמלון, חוץ מהטיול הקבוצתי לגואטפה שיוצא מפארק אל פובלדו.' },
+  { q: 'יש איסוף מהמלון?', a: 'ברוב הטיולים יש איסוף מהמלון. בחלק מהטיולים יש נקודת מפגש, ובכל עמוד טיול כתוב בדיוק מאיפה יוצאים.' },
   { q: 'עד מתי אפשר לבטל?', a: 'אפשר לבטל עד 12 שעות לפני תחילת הטיול.' },
   { q: 'כמה זמן מראש צריך להזמין?', a: 'טיול קבוצתי: לפחות 36 שעות מראש. טיול פרטי: מומלץ לפחות 48 שעות מראש.' },
   { q: 'אפשר להוסיף אטרקציות?', a: 'בחלק מהטיולים אפשר להוסיף אטרקציות בתוספת תשלום. הן מופיעות בדף של כל טיול.' },
 ];
 const faqEn = [
   { q: 'Are all prices per person?', a: 'Yes. All prices on the site are per person, in Colombian pesos (COP).' },
-  { q: 'Is there hotel pickup?', a: 'All tours include hotel pickup, except the Guatapé group tour, which leaves from Parque El Poblado.' },
+  { q: 'Is there hotel pickup?', a: 'Most tours include hotel pickup. Some have a meeting point instead, and each tour’s page says exactly where it starts.' },
   { q: 'How late can I cancel?', a: 'You can cancel up to 12 hours before the tour starts.' },
   { q: 'How far ahead should I book?', a: 'Group tours: at least 36 hours ahead. Private tours: we recommend at least 48 hours ahead.' },
   { q: 'Can I add activities?', a: 'On some tours you can add activities for an extra fee. They’re listed on each tour’s page.' },
@@ -60,7 +60,7 @@ const itemList = {
   itemListElement: tours.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(lp(lang, `/tours/${x.slug}/`), Astro.site).toString(), name: x.title })),
 };
 ---
-<Base lang={lang} title={L?.title ?? "סיורים בקולומביה: טיולי יום ממדג'ין וטאירונה"} description={L?.desc ?? "כל הטיולים והאטרקציות: מדג'ין, גואטפה, חרדין, כפרי אנטיוקיה ופארק טאירונה. טיולים פרטיים, קבוצתיים וחוויות ערב, עם מחירים לאדם ב־COP."} nav="tours" jsonLd={[ld, itemList]}>
+<Base lang={lang} title={L?.title ?? "טיולים בקולומביה: מדג'ין, קרטחנה, טאירונה ואמזונס"} description={L?.desc ?? "כל הטיולים בקולומביה: מדג'ין וגואטפה, קרטחנה והאיים, טאירונה ומינקה, וטיול לאמזונס. פרטיים, קבוצתיים וחוויות ערב, מחיר לאדם ב־COP."} nav="tours" jsonLd={[ld, itemList]}>
   <section class="page-top">
     <div class="wrap tours-top" style="padding-top:40px;padding-bottom:40px">
       <nav class="crumbs" aria-label={t.crumbs} style="padding-top:0;color:var(--ink)"><a href={lp(lang, '/')} style="color:var(--ink)">{t.nav.home}</a> › {L?.crumb ?? 'טיולים'}</nav>
