@@ -6,12 +6,9 @@ import rubikHebrew from '@fontsource-variable/rubik/files/rubik-hebrew-wght-norm
 import Icon from '../components/Icon.astro';
 import PromoPopup from '../components/PromoPopup.astro';
 import { site, waLink } from '../data/site';
-import { tours } from '../data/tours';
 import { guides } from '../data/guides';
-import { services } from '../data/services';
-import { toursEn } from '../data/tours.en';
-import { servicesEn } from '../data/services.en';
-import { ui, lp, translated, type Lang } from '../i18n';
+import { toursFor, servicesFor } from '../data/lang';
+import { ui, lp, translated, hePathOf, langs, langSwitch, type Lang } from '../i18n';
 import { imageSize } from '../lib/image-size.mjs';
 import { join } from 'node:path';
 
@@ -29,12 +26,12 @@ interface Props {
   imageAlt?: string;
   /** Hide the floating WhatsApp button (booking page, or pages with their own sticky booking bar). */
   bodyClass?: string;
-  /** Page language. Hebrew is the main site; English pages live under /en/. */
+  /** Page language. Hebrew is the main site; English pages live under /en/, Spanish under /es/. */
   lang?: Lang;
 }
 const { title, description, image = '/images/guatape-colombia-el-penol.jpg', jsonLd, nav, waText, noindex, ogType = 'website', imageAlt, bodyClass, lang = 'he' } = Astro.props;
 const t = ui[lang];
-const en = lang === 'en';
+const intl = lang !== 'he';
 const fullTitle = title.includes(site.name) || title.includes("מדג'וני") ? title : `${title} | ${site.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogPath = image.replace(/\.webp$/, '.jpg');
@@ -42,17 +39,15 @@ const ogImage = new URL(ogPath, Astro.site);
 const ogSize = imageSize(join(process.cwd(), 'public', ogPath));
 const siteUrl = new URL('/', Astro.site).toString();
 const wa = waLink(waText ?? t.waDefault);
-// The same page in the other language (hreflang + the language link in the header).
+// The same page in the other languages (hreflang + the language links in the header).
 const path = Astro.url.pathname;
 const hasTwin = !noindex && translated(path);
-const hePath = path.replace(/^\/en\//, '/');
-const enPath = lp('en', hePath);
-const heUrl = new URL(hePath, Astro.site);
-const enUrl = new URL(enPath, Astro.site);
+const hePath = hePathOf(path);
+const twinUrl = (l: Lang) => new URL(lp(l, hePath), Astro.site);
 // The switch keeps the visitor on the same page (on booking, the script below also carries over the ?tour= choice); hreflang only on indexed pages.
-const twinForSwitch = translated(path) || /^\/(en\/)?booking\/$/.test(path);
-const switchHref = (en ? (twinForSwitch ? hePath : '/') : twinForSwitch ? enPath : '/en/');
-// The English site has no destination or article pages (yet).
+const twinForSwitch = translated(path) || hePath === '/booking/';
+const switches = langs.filter((l) => l !== lang).map((l) => ({ lang: l, href: lp(l, twinForSwitch ? hePath : '/'), ...langSwitch[l] }));
+// The English and Spanish sites have no destination or article pages (yet).
 const navItems = [
   { key: 'home', href: '/' },
   { key: 'destinations', href: '/destinations/' },
@@ -61,7 +56,7 @@ const navItems = [
   { key: 'guides', href: '/guides/' },
   { key: 'about', href: '/about/' },
 ]
-  .filter((n) => !en || (n.key !== 'destinations' && n.key !== 'guides'))
+  .filter((n) => !intl || (n.key !== 'destinations' && n.key !== 'guides'))
   .map((n) => ({ ...n, href: lp(lang, n.href), label: t.nav[n.key as keyof typeof t.nav] }));
 // The business, once per page. Other schema (tours, articles) points to it by @id.
 const orgLd = {
@@ -85,8 +80,8 @@ const orgLd = {
 };
 // Footer tours: one link per region, so every page links beyond Medellín.
 const footerSlugs = ['guatape-private', 'comuna-13-tour', 'tayrona-cabo-san-juan', 'amazon-jungle-leticia-4-days'];
-const footerTours = footerSlugs.flatMap((s) => (en ? toursEn : tours).filter((x) => x.slug === s));
-const footerServices = en ? servicesEn : services;
+const footerTours = footerSlugs.flatMap((s) => toursFor(lang).filter((x) => x.slug === s));
+const footerServices = servicesFor(lang);
 ---
 <!doctype html>
 <html lang={lang} dir={t.dir}>
@@ -96,9 +91,9 @@ const footerServices = en ? servicesEn : services;
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
   {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical} />}
-  {!noindex && <link rel="alternate" hreflang="he" href={hasTwin ? heUrl : canonical} />}
-  {hasTwin && <link rel="alternate" hreflang="en" href={enUrl} />}
-  {!noindex && <link rel="alternate" hreflang="x-default" href={hasTwin ? heUrl : canonical} />}
+  {hasTwin && langs.map((l) => <link rel="alternate" hreflang={l} href={twinUrl(l)} />)}
+  {!noindex && !hasTwin && <link rel="alternate" hreflang={lang} href={canonical} />}
+  {!noindex && <link rel="alternate" hreflang="x-default" href={hasTwin ? twinUrl('he') : canonical} />}
   {site.gscVerification && <meta name="google-site-verification" content={site.gscVerification} />}
   {site.bingVerification && <meta name="msvalidate.01" content={site.bingVerification} />}
   <meta property="og:type" content={ogType} />
@@ -152,7 +147,7 @@ const footerServices = en ? servicesEn : services;
       <nav class="main-nav" aria-label={t.mainNav}>
         {navItems.map((n) => <a href={n.href} aria-current={(nav ?? (Astro.url.pathname === lp(lang, '/') ? 'home' : undefined)) === n.key ? 'page' : undefined}>{n.label}</a>)}
       </nav>
-      <a href={switchHref} class="lang-switch" lang={en ? 'he' : 'en'} hreflang={en ? 'he' : 'en'} aria-label={t.switchAria}>{t.switchLabel}</a>
+      <span class="lang-switches">{switches.map((s) => <a href={s.href} class="lang-switch" lang={s.lang} hreflang={s.lang} aria-label={s.aria}>{s.short}</a>)}</span>
       <button class="menu-btn" type="button" aria-label={t.openMenu} aria-expanded="false" aria-controls="mobile-nav" data-menu-btn><Icon name="menu" size={26} /></button>
     </div>
     <nav id="mobile-nav" class="mobile-nav" aria-label={t.mobileNav}>
@@ -173,7 +168,7 @@ const footerServices = en ? servicesEn : services;
             <a href={lp(lang, '/tours/')} style="color: var(--blue); font-weight: 600">{t.allToursArrow}</a>
           </div>
         </details>
-        {!en && (
+        {!intl && (
           <details class="col" open data-foot-group>
             <summary><strong>{t.articles}</strong></summary>
             <div class="col-links">
@@ -192,7 +187,7 @@ const footerServices = en ? servicesEn : services;
           <div class="col-links">
             <a href={lp(lang, '/about/')}>{t.nav.about}</a>
             <a href={lp(lang, '/tours/#faq')}>{t.faq}</a>
-            {!en && <a href="/accessibility/">{t.accessibility}</a>}
+            {!intl && <a href="/accessibility/">{t.accessibility}</a>}
             <a href={lp(lang, '/terms/')}>{t.terms}</a>
             <a href={lp(lang, '/privacy/')}>{t.privacy}</a>
             <span style="color:var(--muted)">{t.cancelNote}</span>
@@ -217,21 +212,28 @@ const footerServices = en ? servicesEn : services;
     </div>
     <a href={waLink(t.waQuestion)} class="wa-float" target="_blank" rel="noopener" aria-label={t.waFloat}><Icon name="whatsapp" size={28} /></a>
   </footer>
-  {!en && <PromoPopup />}
+  {!intl && <PromoPopup />}
 
   <script>
-    // English pages (/en/) use English messages in these scripts.
-    const EN = document.documentElement.lang === 'en';
+    // English (/en/) and Spanish (/es/) pages use their own messages in these scripts.
+    const LANG = document.documentElement.lang;
+    const LTR = LANG !== 'he';
+    const MSG = ({
+      he: { close: 'סגירת תפריט', open: 'פתיחת תפריט', tooMany: 'כבר קיבלנו את הפנייה שלכם 🙏 אפשר לשלוח שוב בעוד 10 דקות, או ', tooManyLink: 'לכתוב לי עכשיו בוואטסאפ', sending: 'שולח...', thanks: 'תודה! קיבלנו את הפרטים, ויונתן יחזור אליכם בהקדם.', error: 'משהו השתבש בשליחה. נסו שוב בעוד רגע.', resume: 'הפעלת גלילה', pause: 'עצירת גלילה' },
+      en: { close: 'Close menu', open: 'Open menu', tooMany: 'We already received your message 🙏 You can send again in 10 minutes, or ', tooManyLink: 'message me on WhatsApp now', sending: 'Sending...', thanks: 'Thank you! We got your details, and Yonatan will get back to you soon.', error: 'Something went wrong. Please try again in a moment.', resume: 'Resume scrolling', pause: 'Pause scrolling' },
+      es: { close: 'Cerrar menú', open: 'Abrir menú', tooMany: 'Ya recibimos tu mensaje 🙏 Puedes enviar otro en 10 minutos, o ', tooManyLink: 'escríbeme ahora por WhatsApp', sending: 'Enviando...', thanks: '¡Gracias! Recibimos tus datos y Yonatan te responde muy pronto.', error: 'Algo salió mal. Inténtalo de nuevo en un momento.', resume: 'Reanudar desplazamiento', pause: 'Pausar desplazamiento' },
+    } as Record<string, Record<string, string>>)[LANG] ?? {};
     // Language switch on the booking page: keep the chosen tour and group size.
-    const sw = document.querySelector<HTMLAnchorElement>('.lang-switch');
-    if (sw && location.search && /\/booking\/$/.test(sw.pathname)) sw.search = location.search;
+    document.querySelectorAll<HTMLAnchorElement>('.lang-switch').forEach((sw) => {
+      if (location.search && /\/(booking|reservar)\/$/.test(sw.pathname)) sw.search = location.search;
+    });
     // Mobile menu
     const btn = document.querySelector<HTMLButtonElement>('[data-menu-btn]');
     const menu = document.getElementById('mobile-nav');
     const setMenu = (open: boolean) => {
       menu?.classList.toggle('is-open', open);
       btn?.setAttribute('aria-expanded', String(open));
-      btn?.setAttribute('aria-label', open ? (EN ? 'Close menu' : 'סגירת תפריט') : (EN ? 'Open menu' : 'פתיחת תפריט'));
+      btn?.setAttribute('aria-label', open ? MSG.close : MSG.open);
     };
     btn?.addEventListener('click', () => setMenu(!menu?.classList.contains('is-open')));
     // Escape closes the mobile menu and returns focus to its button.
@@ -283,12 +285,12 @@ const footerServices = en ? servicesEn : services;
 
     // Message for a visitor who sent more than 3 forms in 30 minutes (the server answers 429), with a WhatsApp link.
     (window as any).mjTooMany = (el: HTMLElement) => {
-      el.textContent = EN ? 'We already received your message 🙏 You can send again in 10 minutes, or ' : 'כבר קיבלנו את הפנייה שלכם 🙏 אפשר לשלוח שוב בעוד 10 דקות, או ';
+      el.textContent = MSG.tooMany;
       const a = document.createElement('a');
       a.href = document.querySelector<HTMLAnchorElement>('.wa-float')?.href || 'https://wa.me/';
       a.target = '_blank';
       a.rel = 'noopener';
-      a.textContent = EN ? 'message me on WhatsApp now' : 'לכתוב לי עכשיו בוואטסאפ';
+      a.textContent = MSG.tooManyLink;
       a.style.textDecoration = 'underline';
       el.append(a);
     };
@@ -302,7 +304,7 @@ const footerServices = en ? servicesEn : services;
         const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
         const label = btn.textContent;
         btn.disabled = true;
-        btn.textContent = EN ? 'Sending...' : 'שולח...';
+        btn.textContent = MSG.sending;
         status.className = 'form-status full';
         status.textContent = '';
         try {
@@ -326,10 +328,10 @@ const footerServices = en ? servicesEn : services;
           (window as any).gtag?.('event', 'generate_lead', { form_name: form.getAttribute('name') || 'lead' });
           form.reset();
           status.classList.add('ok');
-          status.textContent = EN ? 'Thank you! We got your details, and Yonatan will get back to you soon.' : 'תודה! קיבלנו את הפרטים, ויונתן יחזור אליכם בהקדם.';
+          status.textContent = MSG.thanks;
         } catch {
           status.classList.add('err');
-          status.textContent = EN ? 'Something went wrong. Please try again in a moment.' : 'משהו השתבש בשליחה. נסו שוב בעוד רגע.';
+          status.textContent = MSG.error;
         } finally {
           btn.disabled = false;
           btn.textContent = label;
@@ -359,7 +361,7 @@ const footerServices = en ? servicesEn : services;
         return first ? first.getBoundingClientRect().width + 24 : 300;
       };
       // RTL: scrollLeft is 0 at start and negative going forward. LTR (English): positive going forward.
-      const fwd = EN ? 1 : -1;
+      const fwd = LTR ? 1 : -1;
       const update = () => {
         const max = track.scrollWidth - track.clientWidth;
         const pos = Math.abs(track.scrollLeft);
@@ -383,7 +385,7 @@ const footerServices = en ? servicesEn : services;
           pauseBtn.addEventListener('click', () => {
             stopped = !stopped;
             pauseBtn.setAttribute('aria-pressed', String(stopped));
-            pauseBtn.setAttribute('aria-label', stopped ? (EN ? 'Resume scrolling' : 'הפעלת גלילה') : (EN ? 'Pause scrolling' : 'עצירת גלילה'));
+            pauseBtn.setAttribute('aria-label', stopped ? MSG.resume : MSG.pause);
           });
         }
         let visible = false;

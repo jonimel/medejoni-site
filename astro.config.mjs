@@ -7,9 +7,10 @@ import { fileURLToPath } from 'node:url';
 import { imageSize } from './src/lib/image-size.mjs';
 import { guides, isDraft } from './src/data/guides.ts';
 import { tours } from './src/data/tours.ts';
+import { langs, lp, hePathOf, translated } from './src/i18n.ts';
 
 // Pages Google should not index (also kept out of the sitemap).
-const hidden = ['/form/', '/booking/', '/en/booking/', '/payment/', '/en/payment/', '/404/', ...guides.filter(isDraft).map((g) => `/guides/${g.slug}/`)];
+const hidden = ['/form/', '/booking/', '/en/booking/', '/es/reservar/', '/payment/', '/en/payment/', '/es/pago/', '/404/', ...guides.filter(isDraft).map((g) => `/guides/${g.slug}/`)];
 
 /** After the build: mark new-tab links for screen readers, and give every <img src="/images/..."> its real width/height (less layout jumping = better Core Web Vitals)
  *  and a srcset with the small copy, so phones download smaller photos. */
@@ -46,8 +47,8 @@ function imageDimensions() {
             return tag.replace(/^<img\b/, `<img${attrs}`);
           });
           // Links that open a new tab say so to screen readers (WCAG 3.2.5 / IS 5568).
-          const isEn = /[\\/]en[\\/]/.test(file.slice(root.length - 1));
-          const NEW_TAB = isEn ? ' (opens in a new tab)' : ' (נפתח בחלון חדש)';
+          const rel = file.slice(root.length - 1);
+          const NEW_TAB = /[\\/]en[\\/]/.test(rel) ? ' (opens in a new tab)' : /[\\/]es[\\/]/.test(rel) ? ' (se abre en una pestaña nueva)' : ' (נפתח בחלון חדש)';
           const out2 = out.replace(/<a\b([^>]*\btarget="_blank"[^>]*)>([\s\S]*?)<\/a>/g, (m, attrs, inner) => {
             if (m.includes(NEW_TAB.trim())) return m;
             if (/\saria-label="/.test(attrs)) return m.replace(/(\saria-label="[^"]*)"/, `$1${NEW_TAB}"`);
@@ -81,7 +82,13 @@ export default defineConfig({
   site: 'https://medejoni.com',
   integrations: [sitemap({
     filter: (page) => !hidden.some((p) => page.endsWith(p)),
-    // Tells Google which English page is the twin of which Hebrew page (same as the hreflang tags on the pages).
-    i18n: { defaultLocale: 'he', locales: { he: 'he', en: 'en' } },
+    // Tells Google which Hebrew, English and Spanish pages are twins (same as the hreflang tags on the pages).
+    // Done by hand (not the plugin's i18n option) because Spanish pages have Spanish URLs (/es/sobre-mi/ = /about/).
+    serialize: (item) => {
+      const path = new URL(item.url).pathname;
+      if (!translated(path)) return item;
+      const he = hePathOf(path);
+      return { ...item, links: langs.map((l) => ({ lang: l, url: new URL(lp(l, he), 'https://medejoni.com').toString() })) };
+    },
   }), imageDimensions(), serverPrices()],
 });

@@ -1,0 +1,13 @@
+---
+// Spanish tour pages, at their Spanish URL (slugs.es.ts): /es/tours/tour-privado-guatape/ etc.
+import TourPage from '../../../views/TourPage.astro';
+import { toursEs } from '../../../data/tours.es';
+import { esSlugs } from '../../../data/slugs.es';
+import type { Tour } from '../../../data/tours';
+
+export function getStaticPaths() {
+  return toursEs.map((tour) => ({ params: { slug: esSlugs[tour.slug] }, props: { tour } }));
+}
+interface Props { tour: Tour }
+---
+<TourPage tour={Astro.props.tour} lang="es" />

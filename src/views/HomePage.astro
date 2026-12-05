@@ -1,31 +1,27 @@
 ---
-import { alt } from '../data/photos';
 import Base from '../layouts/Base.astro';
 import TourCard from '../components/TourCard.astro';
 import Carousel from '../components/Carousel.astro';
 import Icon from '../components/Icon.astro';
 import LeadForm from '../components/LeadForm.astro';
-import { tours } from '../data/tours';
 import { destinations } from '../data/destinations';
 import { guides } from '../data/guides';
-import { services } from '../data/services';
 import { img, thumb, waLink, site } from '../data/site';
-import { toursEn } from '../data/tours.en';
-import { servicesEn, destNamesEn } from '../data/services.en';
-import { ui, lp, altEn, type Lang } from '../i18n';
+import { toursFor, servicesFor, destNameFor, photoAltFor, pick } from '../data/lang';
+import { ui, lp, type Lang } from '../i18n';
 
-// The home page, in Hebrew (/) or English (/en/).
+// The home page, in Hebrew (/), English (/en/) or Spanish (/es/).
 interface Props { lang?: Lang }
 const { lang = 'he' } = Astro.props;
-const en = lang === 'en';
+const intl = lang !== 'he';
 const t = ui[lang];
-const tourList = en ? toursEn : tours;
+const tourList = toursFor(lang);
 // Home grid: every second card at the start is a trip outside the Medellín area, so the first cards show all of Colombia.
 // The rest keep the catalog order (badge tours, then recommended, then the others).
 const homeMix = ['tayrona-cabo-san-juan', 'amazon-jungle-leticia-4-days', 'cartagena-isla-mangata-day-trip', 'minca-full-day-jeep-tour'];
 const mixTours = homeMix.flatMap((s) => tourList.filter((x) => x.slug === s));
 const homeTours = tourList.filter((x) => !homeMix.includes(x.slug)).flatMap((x, i) => (mixTours[i] ? [x, mixTours[i]] : [x]));
-const serviceList = en ? servicesEn : services;
+const serviceList = servicesFor(lang);
 
 const slidesHe = [
   { kicker: 'קולומביה, כמו שהמקומיים חיים אותה', title: 'קולומביה אותנטית, עם יונתן', sub: "לא עוד טיול של תיירים. המקומות, האנשים והטעמים שאני חי כאן כל יום", img: 'guatape-colombia-el-penol' },
@@ -39,7 +35,13 @@ const slidesEn = [
   { kicker: 'The rainforest', title: '4 days in the Amazon jungle', sub: 'Monkeys, sloths and lake boat rides near Leticia', img: 'amazon-canoe-sunset-javari-river' },
   { kicker: 'Medellín by night', title: 'The city lights up at night', sub: 'Viewpoints tour, an Atlético Nacional match, and the valley lights from above', img: 'medellin-nightlife-city-lights' },
 ];
-const slides = en ? slidesEn : slidesHe;
+const slidesEs = [
+  { kicker: 'Colombia, como la viven los locales', title: 'Colombia auténtica, con Yonatan', sub: 'No es otro viaje de turistas. Los lugares, la gente y los sabores que vivo aquí todos los días', img: 'guatape-colombia-el-penol' },
+  { kicker: 'El Caribe', title: 'Playas del Tayrona e islas cerca de Cartagena', sub: 'Lancha al Cabo San Juan, cascadas en Minca y un día en una isla del Caribe', img: 'cabo-san-juan-tayrona' },
+  { kicker: 'La selva', title: '4 días en la selva del Amazonas', sub: 'Micos, perezosos y paseos en lancha por los lagos cerca de Leticia', img: 'amazon-canoe-sunset-javari-river' },
+  { kicker: 'Medellín de noche', title: 'La ciudad se enciende en la noche', sub: 'Tour de miradores, un partido de Atlético Nacional y las luces del valle desde arriba', img: 'medellin-nightlife-city-lights' },
+];
+const slides = pick(lang, slidesHe, slidesEn, slidesEs);
 const whyHe = [
   { icon: 'heart', title: 'ליווי אישי וזמינות', text: 'גר בקולומביה וזמין לכם בוואטסאפ, מהנחיתה ועד הטיסה הביתה.' },
   { icon: 'wallet', title: 'מחירים מקומיים – לכל כיס', text: 'מחירים של מקומי, בלי תיווך של סוכנות. בטיולים פרטיים המחיר לאדם יורד ככל שאתם יותר.' },
@@ -52,13 +54,28 @@ const whyEn = [
   { icon: 'star', title: 'Authentic', text: 'Local, authentic experiences, not what everyone else does.' },
   { icon: 'award', title: 'Experience', text: 'More than two years in Colombia, and local people I trust in every destination.' },
 ] as const;
-const why = en ? whyEn : whyHe;
+const whyEs = [
+  { icon: 'heart', title: 'Acompañamiento personal', text: 'Vivo en Colombia y estoy en WhatsApp para ti, desde que aterrizas hasta tu vuelo de regreso.' },
+  { icon: 'wallet', title: 'Precios locales para todos', text: 'Precios de local, sin comisiones de agencia. En los tours privados, el precio por persona baja cuantos más sean.' },
+  { icon: 'star', title: 'Auténtico', text: 'Experiencias locales y auténticas, no lo que hacen todos.' },
+  { icon: 'award', title: 'Experiencia', text: 'Más de dos años en Colombia, y gente local de confianza en cada destino.' },
+] as const;
+const why = pick(lang, whyHe, whyEn, whyEs);
 const countFor = (slug: string) => {
   const n = tourList.filter((x) => x.destination === slug).length;
-  if (en) return n === 0 ? 'Coming soon' : n === 1 ? '1 tour' : `${n} tours`;
+  if (lang === 'en') return n === 0 ? 'Coming soon' : n === 1 ? '1 tour' : `${n} tours`;
+  if (lang === 'es') return n === 0 ? 'Próximamente' : n === 1 ? '1 tour' : `${n} tours`;
   return n === 0 ? 'בקרוב' : n === 1 ? 'טיול אחד' : `${n} טיולים`;
 };
-const cats = en
+const cats = lang === 'es'
+  ? [
+      ['all', 'Todos'],
+      ['private', 'Tours privados'],
+      ['group', 'Tours grupales'],
+      ['couples', 'Para parejas'],
+      ['evening', 'Planes de noche'],
+    ]
+  : lang === 'en'
   ? [
       ['all', 'All'],
       ['private', 'Private tours'],
@@ -73,7 +90,19 @@ const cats = en
       ['couples', 'טיולים לזוגות'],
       ['evening', 'חוויות ערב'],
     ];
-const L = en
+const LEs = {
+  title: 'Tours en Colombia: Medellín, Cartagena y Tayrona',
+  desc: 'Colombia auténtica con Yonatan Milman, un israelí que vive en Colombia: Medellín y Guatapé, Cartagena y sus islas, Tayrona y Minca, y la selva del Amazonas. Todo coordinado en persona.',
+  imageAlt: 'La Piedra del Peñol y la represa de Guatapé, Colombia', slider: 'Carrusel principal', h1: 'Tours en Colombia, del Caribe al Amazonas',
+  search: 'Buscar tours', searchPh: 'Guatapé, Tayrona...', searchBtn: 'Buscar', slide: (i: number, n: number) => `Diapositiva ${i} de ${n}`,
+  pause: 'Pausar el carrusel', play: 'Reanudar el carrusel', toursH: 'Tours y pasadías en Colombia', filter: 'Filtrar por tipo de tour',
+  couples: 'Tiempo para dos, sin afán y sin grupo: paisajes, atardeceres, playas de agua clara y experiencias a su medida. Yo ajusto el ritmo y me encargo de todo lo demás.',
+  allTours: 'Todos los tours', destH: 'Destinos en Colombia', destLabel: 'Destinos', comingSoon: 'Próximamente', whyH: '¿Por qué viajar conmigo?',
+  svcNav: 'Traslados, vuelos y planeación de viajes', meAlt: 'Yonatan Milman a caballo en las montañas de Antioquia', hi: 'Hola, soy Yonatan Milman',
+  meText: 'Soy israelí y vivo en Colombia hace dos años, con base en Medellín. Del Caribe al Amazonas, cada viaje pasa por mí: lo armo contigo y elijo a la gente que te va a acompañar.',
+  talk: 'Escríbeme por WhatsApp', more: 'Más sobre mí', moments: 'Momentos de los tours', momentsAria: 'Más momentos en Instagram',
+};
+const L = lang === 'es' ? LEs : lang === 'en'
   ? {
       title: 'Tours in Colombia: Medellín, Cartagena & Tayrona',
       desc: 'Authentic Colombia with Yonatan Milman, who lives in Colombia: Medellín and Guatapé, Cartagena and its islands, Tayrona and Minca, and the Amazon jungle. Arranged personally.',
@@ -100,7 +129,7 @@ const homeGuides = guides.slice(0, 2).map((g, i) => ({ ...g, card: ['coffee-vall
   jsonLd={{
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    '@id': new URL(en ? '/en/#website' : '/#website', Astro.site).toString(),
+    '@id': new URL(lp(lang, '/') + '#website', Astro.site).toString(),
     name: 'Medejoni',
     alternateName: 'מדג׳וני',
     url: new URL(lp(lang, '/'), Astro.site).toString(),
@@ -111,7 +140,7 @@ const homeGuides = guides.slice(0, 2).map((g, i) => ({ ...g, card: ['coffee-vall
   <section class="hero" aria-label={L?.slider ?? 'סליידר ראשי'} data-hero>
     {slides.map((s, i) => (
       <div class:list={['hero-slide', { 'is-active': i === 0 }]} data-kicker={s.kicker} data-title={s.title} data-sub={s.sub}>
-        <img src={img(s.img)} alt={en ? s.title : alt(s.img)} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'low'} />
+        <img src={img(s.img)} alt={intl ? s.title : photoAltFor(lang, s.img)} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'low'} />
       </div>
     ))}
     <div class="hero-body">
@@ -153,10 +182,10 @@ const homeGuides = guides.slice(0, 2).map((g, i) => ({ ...g, card: ['coffee-vall
   <section class="section-tight wrap">
     <h2 class="section-title">{L?.destH ?? 'יעדים בקולומביה'}</h2>
     <Carousel label={L?.destLabel ?? 'יעדים'} auto lang={lang}>
-      {en ? destinations.filter((d) => !d.comingSoon || d.link).map((d) => (
-        <a href={d.link ? lp(lang, d.link) : `/en/tours/?dest=${d.slug}`} class="dest-card card">
-          <img class="zoom" src={thumb(d.image)} alt={destNamesEn[d.slug]} loading="lazy" />
-          <div class="cap"><strong>{destNamesEn[d.slug]}</strong><span>{d.link ? 'Transfer from Medellín' : countFor(d.slug)}</span></div>
+      {intl ? destinations.filter((d) => !d.comingSoon || d.link).map((d) => (
+        <a href={d.link ? lp(lang, d.link) : lp(lang, `/tours/?dest=${d.slug}`)} class="dest-card card">
+          <img class="zoom" src={thumb(d.image)} alt={destNameFor(lang, d)} loading="lazy" />
+          <div class="cap"><strong>{destNameFor(lang, d)}</strong><span>{d.link ? (lang === 'es' ? 'Traslado desde Medellín' : 'Transfer from Medellín') : countFor(d.slug)}</span></div>
         </a>
       )) : destinations.map((d) => (
         d.comingSoon && d.link ? (
@@ -215,7 +244,7 @@ const homeGuides = guides.slice(0, 2).map((g, i) => ({ ...g, card: ['coffee-vall
     </div>
   </section>
 
-  {!en && <section class="bg-cream">
+  {!intl && <section class="bg-cream">
     <div class="wrap section">
       <h2 class="section-title">מאמרים לפני שטסים</h2>
       <div class="post-grid swipe-row">
@@ -240,10 +269,10 @@ const homeGuides = guides.slice(0, 2).map((g, i) => ({ ...g, card: ['coffee-vall
       <span><a href={site.instagram} target="_blank" rel="noopener">{t.instagram}</a> · <a href={site.tiktok} target="_blank" rel="noopener">{t.tiktok}</a></span>
     </div>
     <a href={site.instagram} class="moments" target="_blank" rel="noopener" aria-label={L?.momentsAria ?? 'עוד רגעים מהשטח באינסטגרם'}>
-      {moments.map((m) => <img src={thumb(m)} alt={en ? altEn(m) : alt(m)} loading="lazy" width="300" height="400" />)}
+      {moments.map((m) => <img src={thumb(m)} alt={photoAltFor(lang, m)} loading="lazy" width="300" height="400" />)}
     </a>
   </section>
-  <LeadForm source={en ? 'home-en' : 'home'} lang={lang} />
+  <LeadForm source={intl ? `home-${lang}` : 'home'} lang={lang} />
 </Base>
 
 <script>
@@ -282,8 +311,8 @@ const homeGuides = guides.slice(0, 2).map((g, i) => ({ ...g, card: ['coffee-vall
       pauseBtn.addEventListener('click', () => {
         stopped = !stopped;
         pauseBtn.setAttribute('aria-pressed', String(stopped));
-        const EN = document.documentElement.lang === 'en';
-        pauseBtn.setAttribute('aria-label', stopped ? (EN ? 'Play the slider' : 'הפעלת הסליידר') : (EN ? 'Pause the slider' : 'עצירת הסליידר'));
+        const PL = ({ en: ['Play the slider', 'Pause the slider'], es: ['Reanudar el carrusel', 'Pausar el carrusel'] } as Record<string, string[]>)[document.documentElement.lang] ?? ['הפעלת הסליידר', 'עצירת הסליידר'];
+        pauseBtn.setAttribute('aria-label', stopped ? PL[0] : PL[1]);
         start();
       });
     }

@@ -2,6 +2,7 @@
 // Shared layout for the legal pages (/terms/, /privacy/): Hebrew first, then the same text in Spanish
 // (for Colombian authorities and the payment company Bold, which reviews the site).
 // The English site (/en/terms/, /en/privacy/) uses it too, with lang="en": English first, then Spanish.
+// The Spanish site (/es/terminos/, /es/privacidad/) shows only the Spanish text (the "es" slot).
 import Base from '../layouts/Base.astro';
 import { ui, lp, type Lang } from '../i18n';
 interface Props { title: string; description: string; crumb: string; intro: string; lang?: Lang }
@@ -14,14 +15,18 @@ const t = ui[lang];
       <nav class="crumbs" aria-label={t.crumbs} style="padding-top:0;color:var(--ink)"><a href={lp(lang, '/')} style="color:var(--ink)">{t.nav.home}</a> › {crumb}</nav>
       <h1 style="font-size:clamp(32px,5vw,50px);font-weight:800">{title}</h1>
       <p style="font-size:19px;margin-top:10px">{intro}</p>
-      <p style="margin-top:8px"><a href="#es" lang="es" style="color:var(--ink);text-decoration:underline">Versión en español</a></p>
+      {lang !== 'es' && <p style="margin-top:8px"><a href="#es" lang="es" style="color:var(--ink);text-decoration:underline">Versión en español</a></p>}
     </div>
   </section>
   <article class="wrap section legal">
-    <slot />
-    <section id="es" lang="es" dir="ltr" class="legal-es">
-      <slot name="es" />
-    </section>
+    {lang === 'es' ? <slot name="es" /> : (
+      <>
+        <slot />
+        <section id="es" lang="es" dir="ltr" class="legal-es">
+          <slot name="es" />
+        </section>
+      </>
+    )}
   </article>
 </Base>
 

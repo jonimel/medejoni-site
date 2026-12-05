@@ -1,7 +1,7 @@
 ---
 // "How did you hear about us?" Optional. Shown in the lead email as "איך הגיע אלינו".
 // No default answer: partner-link visitors are already marked in the lead email ("הגיע דרך שותף").
-// The value sent stays in Hebrew in both languages, so Jonathan's emails and reports read the same.
+// The value sent stays in Hebrew in every language, so Jonathan's emails and reports read the same.
 import { ui, type Lang } from '../i18n';
 const optionsHe = [
   { value: 'רשתות חברתיות', label: 'רשתות חברתיות (אינסטגרם, טיקטוק...)' },
@@ -15,10 +15,16 @@ const optionsEn = [
   { value: 'חבר', label: 'A friend' },
   { value: 'המלצה', label: 'A recommendation' },
 ];
+const optionsEs = [
+  { value: 'רשתות חברתיות', label: 'Redes sociales (Instagram, TikTok...)' },
+  { value: 'גוגל', label: 'Google / Google Maps' },
+  { value: 'חבר', label: 'Un amigo' },
+  { value: 'המלצה', label: 'Una recomendación' },
+];
 interface Props { full?: boolean; class?: string; lang?: Lang }
 const { full = false, class: cls, lang = 'he' } = Astro.props;
 const t = ui[lang];
-const options: { value: string; label: string; partner?: string }[] = lang === 'en' ? optionsEn : optionsHe;
+const options: { value: string; label: string; partner?: string }[] = lang === 'en' ? optionsEn : lang === 'es' ? optionsEs : optionsHe;
 ---
 <label class:list={[cls, { full }]}>{t.heardFrom}
   <select name="heard_from" data-heard-from>

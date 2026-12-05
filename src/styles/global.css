@@ -337,12 +337,14 @@ main:focus { outline: none; }
 .pause-btn .ico-pause, .pause-btn[aria-pressed='true'] .ico-play { display: inline-flex; }
 
 /* Language link in the header (English ⇄ עברית). */
-.lang-switch { flex: none; font-size: 14px; font-weight: 700; color: var(--blue); text-decoration: none; border: 1px solid var(--line-strong); border-radius: 999px; padding: 6px 14px; line-height: 1.2; }
+.lang-switches { flex: none; display: flex; gap: 6px; }
+.lang-switch { flex: none; font-size: 14px; font-weight: 700; color: var(--blue); text-decoration: none; border: 1px solid var(--line-strong); border-radius: 999px; padding: 6px 12px; line-height: 1.2; min-width: 44px; text-align: center; }
 .lang-switch:hover { border-color: var(--blue); }
 @media (min-width: 901px) { .main-nav { padding-inline-end: 80px; } }
-@media (max-width: 900px) { .lang-switch { margin-inline-start: auto; } }
+@media (max-width: 900px) { .lang-switches { margin-inline-start: auto; } }
+@media (max-width: 380px) { .lang-switches { gap: 4px; } .lang-switch { padding: 5px 8px; min-width: 36px; font-size: 13px; } }
 
-/* English pages (left to right): mirror the few things placed with left/right. */
+/* English and Spanish pages (left to right): mirror the few things placed with left/right. */
 [dir='ltr'] .skip-link:focus { right: auto; left: 12px; }
 [dir='ltr'] .hero .pause-btn { left: auto; right: 14px; }
 [dir='ltr'] .carousel-btn.prev { right: auto; left: -18px; }

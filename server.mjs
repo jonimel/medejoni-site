@@ -213,8 +213,10 @@ async function createDepositLink(fields) {
     reference: `MJ-${tour.slug.slice(0, 32)}-${Date.now()}`,
     description: (fields.lang === 'English'
       ? `${q.full ? 'Full payment' : 'Deposit'}: ${tour.slug.replace(/-/g, ' ')}`
+      : fields.lang === 'Español'
+      ? `${q.full ? 'Pago total' : 'Anticipo'}: ${tour.slug.replace(/-/g, ' ')}`
       : `${q.full ? 'תשלום מלא' : 'מקדמה'} ${tour.title}`).slice(0, 100),
-    callback_url: fields.lang === 'English' ? 'https://medejoni.com/en/payment/' : 'https://medejoni.com/payment/',
+    callback_url: fields.lang === 'English' ? 'https://medejoni.com/en/payment/' : fields.lang === 'Español' ? 'https://medejoni.com/es/pago/' : 'https://medejoni.com/payment/',
   };
   if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email || '')) body.payer_email = fields.email;
   try {

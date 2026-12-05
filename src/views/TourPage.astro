@@ -1,29 +1,42 @@
 ---
-import { alt } from '../data/photos';
 import Base from '../layouts/Base.astro';
 import TourCard from '../components/TourCard.astro';
 import Carousel from '../components/Carousel.astro';
 import Icon from '../components/Icon.astro';
-import { tours, kindLabel, fromPrice, hasTiers, type Tour } from '../data/tours';
+import { fromPrice, hasTiers, type Tour } from '../data/tours';
 import { getDestination } from '../data/destinations';
 import { guides, isDraft } from '../data/guides';
 import { tourSeo } from '../data/seo';
 import { formatCOP, formatCOPRange, img, thumb, waLink } from '../data/site';
-
-import { toursEn, kindLabelEn } from '../data/tours.en';
-import { destNamesEn } from '../data/services.en';
+import { toursFor, kindLabelFor, destNameFor, photoAltFor } from '../data/lang';
 import { ui, lp, type Lang } from '../i18n';
 
-// One tour page, in Hebrew (/tours/<slug>/) or English (/en/tours/<slug>/).
+// One tour page, in Hebrew (/tours/<slug>/), English (/en/tours/<slug>/) or Spanish (/es/tours/<spanish-slug>/).
 interface Props { tour: Tour; lang?: Lang }
 const { tour, lang = 'he' } = Astro.props;
-const en = lang === 'en';
+const intl = lang !== 'he';
 const t = ui[lang];
-const list = en ? toursEn : tours;
-const kinds = en ? kindLabelEn : kindLabel;
+const list = toursFor(lang);
+const kinds = kindLabelFor(lang);
 const dest = getDestination(tour.destination)!;
-const destName = en ? destNamesEn[dest.slug] ?? dest.latin : dest.name;
-const L = en
+const destName = intl ? destNameFor(lang, { slug: dest.slug, name: dest.latin }) : dest.name;
+const LEs = {
+  photo: 'foto', gallery: 'Galería de fotos', prevPhoto: 'Foto anterior', nextPhoto: 'Foto siguiente', showPhoto: (i: number, n: number) => `Ver foto ${i} de ${n}`,
+  inShort: 'En resumen', pickup: 'Punto de salida', hours: 'Horario', leave: 'Salida', back: 'Regreso', guiding: 'Guía', suits: 'Ideal para', ahead: 'Reservar con',
+  aheadVal: (h: number) => `Al menos ${h} horas`, people: 'Personas', minP: (n: number) => `Mínimo ${n}`, fromOne: 'Desde 1 persona', cancel: 'Cancelación', cancelVal: 'Hasta 12 horas antes',
+  about: 'Sobre el tour', inc: 'Qué incluye', exc: 'No incluye', day: 'El día', bring: 'Qué llevar', good: 'Bueno saber', how: '¿Cómo funciona?',
+  howGuide: 'Yo planeo y me encargo de cada detalle, y en el terreno te acompaña un guía local de mi confianza. Estoy disponible para ti por WhatsApp todo el día.',
+  howNoGuide: 'Yo me encargo de la reserva y de cada detalle, y estoy disponible para ti por WhatsApp todo el día.',
+  tiers: 'Precios según el tamaño del grupo', upTitle: '¿Quieren Guatapé solo para ustedes?', upText: 'En el tour privado tienen su propio conductor y guía, y pueden sumar motos de agua, wakeboard y esquí acuático.', upGo: 'Ver el tour privado →',
+  faqOf: (x: string) => `Preguntas frecuentes: ${x}`, more: 'Más tours en', moreLabel: 'Más sobre el destino:',
+  book: 'Reserva', date: 'Fecha', ppl: 'Personas', fewer: 'Menos personas', more1: 'Más personas', minPpl: (n: number) => `Mínimo ${n} personas`,
+  big: '¿Más de 8 personas?', bigWa: (x: string) => `Hola Yonatan, somos un grupo de más de 8 para "${x}"`, talk: 'Escríbeme por WhatsApp',
+  extras: 'Adicionales', agreed: 'A convenir', total: 'Total', bookBtn: 'Reservar', ask: 'Pregúntale a Yonatan', askWa: (x: string) => `Hola Yonatan, tengo una pregunta sobre "${x}"`,
+  freeCancel: 'Cancelación gratis hasta 12 horas antes', similar: 'Otros tours que te pueden gustar', similarLabel: 'Tours similares', home: 'Inicio', tours: 'Tours',
+  waText: (x: string) => `Hola Yonatan, quiero información sobre "${x}"`,
+  rangeNote: 'Precio estimado. El precio final depende de la temporada y del tamaño del grupo, y te lo confirmo después de reservar.',
+};
+const L = lang === 'es' ? LEs : lang === 'en'
   ? {
       photo: 'photo', gallery: 'Photo gallery', prevPhoto: 'Previous photo', nextPhoto: 'Next photo', showPhoto: (i: number, n: number) => `Show photo ${i} of ${n}`,
       inShort: 'In short', pickup: 'Starting point', hours: 'Hours', leave: 'Leaves', back: 'Back', guiding: 'Guide', suits: 'Good for', ahead: 'Book ahead',
@@ -58,10 +71,10 @@ const L = en
     };
 const price = fromPrice(tour);
 // Price as text: a range ("2,500,000–3,500,000 COP") or "from X" / "X".
-const priceTxt = tour.priceTo ? formatCOPRange(price, tour.priceTo) : `${hasTiers(tour) ? (en ? 'From ' : 'החל מ־') : ''}${formatCOP(price)}`;
+const priceTxt = tour.priceTo ? formatCOPRange(price, tour.priceTo) : `${hasTiers(tour) ? t.from : ''}${formatCOP(price)}`;
 const similar = list.filter((t) => t.slug !== tour.slug).sort((a, b) => Number(b.destination === tour.destination) - Number(a.destination === tour.destination));
 const upsell = tour.slug === 'guatape-group' ? list.find((t) => t.slug === 'guatape-private') : undefined;
-const seo = en ? undefined : tourSeo[tour.slug];
+const seo = intl ? undefined : tourSeo[tour.slug];
 const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
 const org = { '@id': new URL('/#org', Astro.site).toString() };
 const inLanguage = lang;
@@ -70,11 +83,11 @@ const prices = tour.tiers.map((t) => t.price);
 const startN = Math.max(2, tour.minPeople);
 const startPrice = [...tour.tiers].sort((a, b) => b.min - a.min).find((x) => startN >= x.min)?.price ?? price;
 const startTxt = hasTiers(tour) && !tour.priceTo && startPrice !== price
-  ? (en ? `For ${startN} people: ${formatCOP(startPrice)} per person` : `ל־${startN} משתתפים: ${formatCOP(startPrice)} לאדם`)
+  ? ({ he: `ל־${startN} משתתפים: ${formatCOP(startPrice)} לאדם`, en: `For ${startN} people: ${formatCOP(startPrice)} per person`, es: `Para ${startN} personas: ${formatCOP(startPrice)} por persona` }[lang])
   : '';
 const offerBase = { priceCurrency: 'COP', availability: 'https://schema.org/InStock', url: pageUrl, seller: org };
 // Guides that mention this tour (only finished ones), for internal links.
-const relatedGuides = en ? [] : guides.filter((g) => !isDraft(g) && (g.tours?.includes(tour.slug) || g.sections.some((s) => s.tours?.includes(tour.slug))));
+const relatedGuides = intl ? [] : guides.filter((g) => !isDraft(g) && (g.tours?.includes(tour.slug) || g.sections.some((s) => s.tours?.includes(tour.slug))));
 const ld = [
   {
     '@context': 'https://schema.org',
@@ -84,7 +97,7 @@ const ld = [
     description: tour.intro,
     url: pageUrl,
     image: tour.images.map((i) => new URL(img(i), Astro.site).toString()),
-    touristType: en ? 'International travelers' : 'Israeli travelers',
+    touristType: { he: 'Israeli travelers', en: 'International travelers', es: 'Viajeros hispanohablantes' }[lang],
     inLanguage,
     provider: org,
     brand: { '@type': 'Brand', name: 'Medejoni' },
@@ -108,7 +121,7 @@ const ld = [
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: L.home, item: new URL(lp(lang, '/'), Astro.site).toString() },
       { '@type': 'ListItem', position: 2, name: L.tours, item: new URL(lp(lang, '/tours/'), Astro.site).toString() },
-      ...(en
+      ...(intl
         ? [{ '@type': 'ListItem', position: 3, name: tour.title }]
         : [
             { '@type': 'ListItem', position: 3, name: dest.name, item: new URL(`/destinations/${dest.slug}/`, Astro.site).toString() },
@@ -141,15 +154,15 @@ const booking = JSON.stringify({
   aheadHours: tour.bookAheadHours,
 });
 ---
-<Base lang={lang} title={seo?.title ?? (en ? `${tour.title} – ${tour.place}, Colombia` : `${tour.title} – ${tour.place}`)} description={en ? `${tour.short} ${priceTxt} per person.` : `${seo?.description ?? tour.short} ${priceTxt} לאדם.`} image={img(tour.images[0])} imageAlt={`${tour.title}, ${tour.place}`} nav="tours" jsonLd={ld} bodyClass="has-book-bar" waText={L.waText(tour.title)}>
+<Base lang={lang} title={seo?.title ?? (intl ? `${tour.title} – ${tour.place}, Colombia` : `${tour.title} – ${tour.place}`)} description={intl ? `${tour.short} ${priceTxt} ${t.perPerson}.` : `${seo?.description ?? tour.short} ${priceTxt} לאדם.`} image={img(tour.images[0])} imageAlt={`${tour.title}, ${tour.place}`} nav="tours" jsonLd={ld} bodyClass="has-book-bar" waText={L.waText(tour.title)}>
   <div class="wrap">
-    <nav class="crumbs" aria-label={t.crumbs}><a href={lp(lang, '/')}>{L.home}</a> › <a href={lp(lang, '/tours/')}>{L.tours}</a> › {en ? <a href={`/en/tours/?dest=${dest.slug}`}>{destName}</a> : <a href={`/destinations/${dest.slug}/`}>{dest.name}</a>} › {tour.title}</nav>
+    <nav class="crumbs" aria-label={t.crumbs}><a href={lp(lang, '/')}>{L.home}</a> › <a href={lp(lang, '/tours/')}>{L.tours}</a> › {intl ? <a href={lp(lang, `/tours/?dest=${dest.slug}`)}>{destName}</a> : <a href={`/destinations/${dest.slug}/`}>{dest.name}</a>} › {tour.title}</nav>
 
     <div class="gallery" data-gallery role="region" aria-label={L.gallery}>
       <div class="g-main">
-        {tour.images.map((im, i) => <img src={img(im)} alt={(!en && alt(im)) || `${tour.title}, ${tour.place}, ${t.colombia} – ${L.photo} ${i + 1}`} fetchpriority={i === 0 ? 'high' : 'low'} class:list={{ 'is-active': i === 0 }} loading={i === 0 ? 'eager' : 'lazy'} />)}
-        <button type="button" class="g-arrow g-prev" aria-label={L.prevPhoto} data-g-prev><Icon name={en ? 'chev-l' : 'chev-r'} size={22} /></button>
-        <button type="button" class="g-arrow g-next" aria-label={L.nextPhoto} data-g-next><Icon name={en ? 'chev-r' : 'chev-l'} size={22} /></button>
+        {tour.images.map((im, i) => <img src={img(im)} alt={(!intl && photoAltFor(lang, im)) || `${tour.title}, ${tour.place}, ${t.colombia} – ${L.photo} ${i + 1}`} fetchpriority={i === 0 ? 'high' : 'low'} class:list={{ 'is-active': i === 0 }} loading={i === 0 ? 'eager' : 'lazy'} />)}
+        <button type="button" class="g-arrow g-prev" aria-label={L.prevPhoto} data-g-prev><Icon name={intl ? 'chev-l' : 'chev-r'} size={22} /></button>
+        <button type="button" class="g-arrow g-next" aria-label={L.nextPhoto} data-g-next><Icon name={intl ? 'chev-r' : 'chev-l'} size={22} /></button>
         <span class="g-count ltr" data-g-count aria-live="polite">1/{tour.images.length}</span>
       </div>
       <div class="g-thumbs">
@@ -268,12 +281,12 @@ const booking = JSON.stringify({
         </div>
 
         <p class="more-links">
-          {L.moreLabel} <a href={en ? `/en/tours/?dest=${dest.slug}` : `/destinations/${dest.slug}/`}>{L.more}{en ? ' ' : ''}{destName}</a>
+          {L.moreLabel} <a href={intl ? lp(lang, `/tours/?dest=${dest.slug}`) : `/destinations/${dest.slug}/`}>{L.more}{intl ? ' ' : ''}{destName}</a>
           {relatedGuides.map((g) => <> · <a href={`/guides/${g.slug}/`}>{g.seoTitle ?? g.title}</a></>)}
         </p>
       </article>
 
-      <aside class="book" id="book" aria-label={L.book} data-booking={booking} data-lang={lang}>
+      <aside class="book" id="book" aria-label={L.book} data-booking={booking} data-lang={lang} data-booking-url={lp(lang, '/booking/')}>
         <div class="book-card">
           <div class="price" style={`font-size:${tour.priceTo ? 22 : 26}px`}>{tour.priceTo ? <span class="ltr">{formatCOPRange(price, tour.priceTo)}</span> : <>{hasTiers(tour) ? t.from : ''}<span class="ltr">{formatCOP(price)}</span></>}<small>{t.perPerson}</small></div>
           {startTxt && <div class="start-price">{startTxt}</div>}
@@ -473,7 +486,7 @@ const booking = JSON.stringify({
       const p = new URLSearchParams({ tour: cfg.slug, date: date.value, people: String(people) });
       const chosen = addons.filter((a) => a.checked).map((a) => a.value);
       if (chosen.length) p.set('addons', chosen.join(','));
-      location.href = `${box.dataset.lang === 'en' ? '/en' : ''}/booking/?${p}`;
+      location.href = `${box.dataset.bookingUrl}?${p}`;
     });
     render();
   }

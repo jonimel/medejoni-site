@@ -1,12 +1,12 @@
 ---
-import { type Tour, kindLabel, fromPrice, hasTiers } from '../data/tours';
-import { kindLabelEn } from '../data/tours.en';
+import { type Tour, fromPrice, hasTiers } from '../data/tours';
+import { kindLabelFor } from '../data/lang';
 import { formatCOP, formatCOPRange, img, thumb } from '../data/site';
 import { ui, lp, type Lang } from '../i18n';
 interface Props { tour: Tour; lazy?: boolean; lang?: Lang }
 const { tour, lazy = true, lang = 'he' } = Astro.props;
 const t = ui[lang];
-const kinds = lang === 'en' ? kindLabelEn : kindLabel;
+const kinds = kindLabelFor(lang);
 const price = fromPrice(tour);
 ---
 <a href={lp(lang, `/tours/${tour.slug}/`)} class="tour-card card" data-kind={tour.kind} data-couples={tour.couples ? '' : undefined} data-dest={tour.destination} data-price={price} data-title={tour.title}>

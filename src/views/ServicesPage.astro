@@ -1,21 +1,26 @@
 ---
-import { alt } from '../data/photos';
 import Base from '../layouts/Base.astro';
 import ServiceForm from '../components/ServiceForm.astro';
 import TripIntakeForm from '../components/TripIntakeForm.astro';
 import Icon from '../components/Icon.astro';
-import { services as servicesHe } from '../data/services';
-import { servicesEn } from '../data/services.en';
+import { servicesFor, photoAltFor } from '../data/lang';
 import { img, thumb } from '../data/site';
 import { ui, lp, type Lang } from '../i18n';
 
-// Transfers, flights and trip planning, in Hebrew (/services/) or English (/en/services/).
+// Transfers, flights and trip planning, in Hebrew (/services/), English (/en/services/) or Spanish (/es/servicios/).
 interface Props { lang?: Lang }
 const { lang = 'he' } = Astro.props;
-const en = lang === 'en';
+const intl = lang !== 'he';
 const t = ui[lang];
-const services = en ? servicesEn : servicesHe;
-const L = en
+const services = servicesFor(lang);
+const LEs = {
+  title: 'Traslados al aeropuerto y entre ciudades en Colombia',
+  desc: 'Traslados del aeropuerto al hotel en Medellín, Cartagena y Bogotá, traslados privados entre ciudades y reserva de vuelos nacionales e internacionales, coordinados en persona con Yonatan Milman.',
+  crumb: 'Traslados y vuelos', h1: 'Traslados, vuelos y planeación de viajes en Colombia',
+  sub: 'Desde que aterrizas hasta tu próximo vuelo, yo me encargo. Llenas un formulario corto y te envío una cotización.',
+  routes: 'Rutas populares', book: 'Reservar →',
+};
+const L = lang === 'es' ? LEs : lang === 'en'
   ? {
       title: 'Airport Transfers, Private Transfers & Flights in Colombia',
       desc: 'Airport-to-hotel transfers in Medellín, Cartagena and Bogotá, private city-to-city transfers, and domestic and international flight booking, arranged personally with Yonatan Milman.',
@@ -60,14 +65,14 @@ const ld = services.map((s) => ({
               {s.routes.map((r) => (
                 <button type="button" class="route card" data-route-from={r.from} data-route-to={r.to} data-form={s.id}>
                   <img src={thumb(r.image)} alt="" loading="lazy" />
-                  <span><strong>{en ? `${r.from} → ${r.to}` : `${r.from} ← ${r.to}`}</strong><small>{r.note}</small><em>{L?.book ?? 'להזמנה ←'}</em></span>
+                  <span><strong>{intl ? `${r.from} → ${r.to}` : `${r.from} ← ${r.to}`}</strong><small>{r.note}</small><em>{L?.book ?? 'להזמנה ←'}</em></span>
                 </button>
               ))}
             </div>
           )}
-          <img src={img(s.image)} alt={en ? s.title : alt(s.image)} loading={i === 0 ? 'eager' : 'lazy'} sizes="(max-width: 900px) 100vw, 50vw" />
+          <img src={img(s.image)} alt={intl ? s.title : photoAltFor(lang, s.image)} loading={i === 0 ? 'eager' : 'lazy'} sizes="(max-width: 900px) 100vw, 50vw" />
         </div>
-        {s.id === 'trip-planning' && !en
+        {s.id === 'trip-planning' && !intl
           ? <TripIntakeForm />
           : <ServiceForm id={s.id} title={s.formTitle} fields={s.fields} lang={lang} />}
       </div>

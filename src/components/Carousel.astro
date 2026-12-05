@@ -4,7 +4,7 @@ import { ui, type Lang } from '../i18n';
 interface Props { label: string; /** Advance by itself every few seconds. */ auto?: boolean; lang?: Lang }
 const { label, auto, lang = 'he' } = Astro.props;
 const t = ui[lang];
-// "Previous" sits on the reading-start side: right in Hebrew, left in English.
+// "Previous" sits on the reading-start side: right in Hebrew, left in English and Spanish.
 const rtl = lang === 'he';
 ---
 <div class="carousel" data-carousel data-auto={auto ? '' : undefined} role="region" aria-label={label}>
