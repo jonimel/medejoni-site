@@ -1,0 +1,34 @@
+---
+// Privacy policy in Spanish only (the same Spanish text as /privacy/ and /en/privacy/). Keep in sync with src/pages/privacy.astro.
+import LegalPage from '../../components/LegalPage.astro';
+import { site } from '../../data/site';
+
+const c = site.company;
+---
+<LegalPage lang="es" title="Política de privacidad" crumb="Política de privacidad" description="Política de privacidad de Medejoni: qué datos recoge el sitio, para qué, con quién se comparten y cómo verlos o borrarlos." intro="Qué información recogemos cuando usas el sitio o reservas, y qué hacemos con ella.">
+  <Fragment slot="es">
+    <h2>Política de tratamiento de datos personales</h2>
+    <p><strong>Responsable:</strong> {c.name}, NIT {c.nit}, {c.address}. Correo: <a href={`mailto:${site.email}`}>{site.email}</a>. WhatsApp: +{site.whatsapp}. Esta política se adopta conforme a la Ley 1581 de 2012 y el Decreto 1377 de 2013.</p>
+
+    <h2>Datos que recolectamos</h2>
+    <ul>
+      <li>Datos de los formularios: nombre, teléfono, correo, fechas, número de personas, hotel de recogida, notas y cómo nos conoció.</li>
+      <li>Pagos: los datos de la tarjeta se ingresan solo en la pasarela de Bold y no llegan a nosotros. Bold nos informa solo el estado y el valor del pago.</li>
+      <li>Navegación: Google Analytics recoge datos estadísticos mediante cookies.</li>
+      <li>Referidos: si llega por un enlace de un aliado, se guarda un identificador anónimo en una cookie, el código del aliado y los clics en WhatsApp, sin nombre, teléfono ni IP.</li>
+    </ul>
+
+    <h2>Finalidades</h2>
+    <p>Gestionar reservas (confirmar disponibilidad, coordinar recogida, cobrar el anticipo y contactarlo), atención al cliente, cumplimiento de obligaciones contables y legales, y mejora del sitio. No vendemos datos personales ni enviamos publicidad sin autorización.</p>
+
+    <h2>Transmisión y transferencia</h2>
+    <p>Compartimos los datos necesarios con el conductor o guía del tour y con proveedores que actúan por nuestra cuenta: Bold (pagos), Resend (correo), Railway (hosting), Supabase (estadísticas de referidos) y Google (analítica). Algunos almacenan datos fuera de Colombia.</p>
+
+    <h2>Derechos del titular</h2>
+    <p>Usted puede conocer, actualizar, rectificar y suprimir sus datos, y revocar la autorización, escribiendo a {site.email}. Las consultas se responden en máximo 10 días hábiles y los reclamos en máximo 15 días hábiles. También puede acudir a la Superintendencia de Industria y Comercio.</p>
+
+    <h2>Cookies y autorización</h2>
+    <p>Usamos cookies de Google Analytics y cookies anónimas de referidos; puede bloquearlas en su navegador. Al enviar un formulario en el sitio, usted autoriza el tratamiento de sus datos según esta política.</p>
+    <p class="updated">Última actualización: noviembre de 2026.</p>
+  </Fragment>
+</LegalPage>

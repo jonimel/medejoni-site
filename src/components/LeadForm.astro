@@ -19,7 +19,16 @@ const en = {
   name: 'Full name', phone: 'Phone (WhatsApp)', interest: 'How can I help?', dates: 'When are you in Colombia?',
   datesPh: 'Approximate dates, e.g. Dec 10–20', message: 'Message', send: 'Send',
 };
-const t = lang === 'en' ? en : he;
+const es = {
+  title: 'Déjanos tus datos y Yonatan te responde',
+  sub: '¿Una pregunta sobre un tour, un traslado o un vuelo? Respondo personalmente, casi siempre el mismo día.',
+  options: ['Un tour', 'Traslado al aeropuerto', 'Traslado entre ciudades', 'Reserva de vuelos', 'Planear todo el viaje', 'Otro'],
+  name: 'Nombre completo', phone: 'Teléfono (WhatsApp)', interest: '¿En qué te puedo ayudar?', dates: '¿Cuándo estás en Colombia?',
+  datesPh: 'Fechas aproximadas, ej.: 10–20 de diciembre', message: 'Mensaje', send: 'Enviar',
+};
+const t = lang === 'en' ? en : lang === 'es' ? es : he;
+// Lead emails say which site language the visitor used ("שפת האתר").
+const langName = { en: 'English', es: 'Español' }[lang as 'en' | 'es'];
 const { title = t.title, sub = t.sub, source } = Astro.props;
 ---
 <section class="lead-wrap" id="contact">
@@ -31,7 +40,7 @@ const { title = t.title, sub = t.sub, source } = Astro.props;
     <form name="lead" method="POST" data-netlify="true" netlify-honeypot="hp_field" class="form-card" data-lead>
       <input type="hidden" name="form-name" value="lead" />
       <input type="hidden" name="source" value={source} />
-      {lang === 'en' && <input type="hidden" name="lang" value="English" />}
+      {langName && <input type="hidden" name="lang" value={langName} />}
       <p hidden aria-hidden="true"><label>Leave empty <input name="hp_field" tabindex="-1" autocomplete="off" /></label></p>
       <label>{t.name}<input name="name" required autocomplete="name" /></label>
       <label>{t.phone}<input name="phone" type="tel" inputmode="tel" required autocomplete="tel" dir="ltr" pattern="\+?[0-9\(][0-9 \(\)\-]{6,}" /></label>

@@ -1,23 +1,43 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import { tours } from '../data/tours';
-import { toursEn, hotelPickup } from '../data/tours.en';
+import { hotelPickup } from '../data/tours.en';
+import { toursFor } from '../data/lang';
 import { site } from '../data/site';
 import { lp, type Lang } from '../i18n';
 import HeardFrom from '../components/HeardFrom.astro';
 
-// The booking page, in Hebrew (/booking/) or English (/en/booking/).
+// The booking page, in Hebrew (/booking/), English (/en/booking/) or Spanish (/es/reservar/).
 interface Props { lang?: Lang }
 const { lang = 'he' } = Astro.props;
-const en = lang === 'en';
-const list = en ? toursEn : tours;
+const intl = lang !== 'he';
+const list = toursFor(lang);
+// Lead emails say which site language the visitor used ("שפת האתר").
+const langName = { en: 'English', es: 'Español' }[lang as 'en' | 'es'];
 // Minimal tour data for the client-side booking flow.
 const data = JSON.stringify(list.map((t) => ({
   slug: t.slug, title: t.title, image: `/images/${t.images[0]}.webp`, tiers: t.tiers, to: t.priceTo, min: t.minPeople,
   addOns: t.addOns, single: !!t.singleAddOn, hotel: hotelPickup(t.slug), ahead: t.bookAheadHours,
 })));
-const L = en
+const L = lang === 'es'
+  ? {
+      title: 'Reservar un tour', desc: 'Completa la reserva de tu tour en Colombia con Medejoni.', h1: 'Completa tu reserva', steps: 'Pasos de la reserva',
+      s1: 'El tour', s2: 'Tus datos', s3: 'Confirmar', step: (n: number) => `Paso ${n}: `,
+      chosen: 'Tu tour', tour: 'Tour', date: 'Fecha', people: 'Personas', cont: 'Continuar', back: 'Atrás',
+      details: 'Tus datos', name: 'Nombre completo', phone: 'Teléfono (WhatsApp)', phonePh: '+52 55 0000 0000', phoneTitle: 'Número de teléfono con código de país, solo dígitos', email: 'Correo electrónico',
+      hotel: 'Nombre del hotel o dirección de recogida', notes: 'Notas', confirm: 'Confirmar y enviar',
+      howT: '¿Cómo funciona?', howX: 'Después de enviar, pagas con tarjeta de crédito en la página de pago segura de Bold: un anticipo del 40% (el resto en Colombia, en efectivo o al guía) o el valor total. A lo que pagas con tarjeta se le suma una comisión del 5%. Yonatan te escribe para confirmar disponibilidad, casi siempre el mismo día.',
+      payOpt: '¿Cómo quieres pagar?', optDep: 'Anticipo del 40% ahora y el resto en efectivo en Colombia', optFull: 'Valor total ahora',
+      agree1: 'Leí y acepto los ', terms: 'términos de reserva y cancelación', and: ' y la ', privacy: 'política de privacidad', agree2: '. Cancelación hasta 12 horas antes del tour.',
+      send: 'Enviar reserva', doneT: '¡Reserva recibida!', thanks: 'Gracias', doneX: '. Yonatan te escribe muy pronto para confirmar la reserva.',
+      payT: 'Para reservar tu fecha, paga el anticipo:', payTFull: 'Para reservar tu fecha, paga ahora:', payDep: 'Anticipo (40%)', payFull: 'Precio del tour', payFee: 'Comisión de tarjeta (5%)', payNow: 'A pagar ahora', payRest: 'Saldo en Colombia (efectivo o al guía)',
+      payBtn: 'Pagar el anticipo con tarjeta', payBtnFull: 'Pagar con tarjeta', payNote: 'El pago se hace en la página segura de Bold. El cobro es en pesos colombianos y tu banco hace la conversión.',
+      moreTours: 'Más tours', fastWa: '¿Quieres una respuesta rápida? WhatsApp', summary: 'Resumen de la reserva', totalPay: 'Total', copNote: 'Precios en pesos colombianos (COP). Pago con tarjeta: anticipo del 40% o el valor total (+5% de comisión).',
+      edit: 'Cambiar tour, fecha o personas',
+      rangeHow: 'El precio de este viaje depende de la temporada y del tamaño del grupo. Después de enviar, Yonatan te escribe con el precio final y cómo pagar. No se cobra nada ahora.',
+      rangeNote: 'Estimado en pesos colombianos (COP). Yonatan confirma el precio final después de reservar.',
+    }
+  : lang === 'en'
   ? {
       title: 'Book a tour', desc: 'Complete your tour booking in Colombia with Medejoni.', h1: 'Complete your booking', steps: 'Booking steps',
       s1: 'The tour', s2: 'Your details', s3: 'Confirm', step: (n: number) => `Step ${n}: `,
@@ -54,7 +74,7 @@ const L = en
     };
 ---
 <Base lang={lang} title={L.title} description={L.desc} noindex bodyClass="no-wa-float">
-  <div class="wrap b-wrap" data-booking-root data-tours={data} data-wa={site.whatsapp} data-lang={lang} data-ils={en ? '' : String(site.ilsRate)}>
+  <div class="wrap b-wrap" data-booking-root data-tours={data} data-wa={site.whatsapp} data-lang={lang} data-ils={intl ? '' : String(site.ilsRate)}>
     <h1 class="b-title">{L.h1}</h1>
 
     <ol class="stepper" aria-label={L.steps}>
@@ -70,7 +90,7 @@ const L = en
         <input type="hidden" name="total" data-h-total />
         <input type="hidden" name="tour_title" data-h-title />
         <input type="hidden" name="addon_ids" data-h-addon-ids />
-        {en && <input type="hidden" name="lang" value="English" />}
+        {langName && <input type="hidden" name="lang" value={langName} />}
         <p hidden aria-hidden="true"><label>Leave empty <input name="hp_field" tabindex="-1" autocomplete="off" /></label></p>
         <fieldset data-step="1">
           <legend tabindex="-1">{L.chosen}</legend>
@@ -247,7 +267,10 @@ const L = en
   const root = document.querySelector<HTMLElement>('[data-booking-root]')!;
   const tours = JSON.parse(root.dataset.tours!) as T[];
   const waNumber = root.dataset.wa ?? '';
-  const EN = root.dataset.lang === 'en';
+  const LG = root.dataset.lang ?? 'he';
+  // Text in the page's language: tr(Hebrew, English, Spanish).
+  const tr = <T,>(he: T, en: T, es: T): T => (LG === 'es' ? es : LG === 'en' ? en : he);
+  const LOCALE = tr('he-IL', 'en-US', 'es-CO');
   const form = root.querySelector<HTMLFormElement>('[data-form]')!;
   const steps = [...form.querySelectorAll<HTMLFieldSetElement>('[data-step]')];
   const inds = [...root.querySelectorAll<HTMLElement>('[data-step-ind]')];
@@ -288,7 +311,7 @@ const L = en
     if (t.addOns.length) {
       const fs = document.createElement('div');
       fs.className = 'addon-list';
-      fs.innerHTML = EN ? (t.single ? '<strong>Add-ons (choose one)</strong>' : '<strong>Add-ons</strong>') : t.single ? '<strong>תוספות (אחת לבחירה)</strong>' : '<strong>תוספות</strong>';
+      fs.innerHTML = t.single ? tr('<strong>תוספות (אחת לבחירה)</strong>', '<strong>Add-ons (choose one)</strong>', '<strong>Adicionales (elige uno)</strong>') : tr('<strong>תוספות</strong>', '<strong>Add-ons</strong>', '<strong>Adicionales</strong>');
       t.addOns.forEach((a) => {
         const l = document.createElement('label');
         const cb = document.createElement('input');
@@ -300,7 +323,7 @@ const L = en
         l.append(cb, ` ${a.name} `);
         const s = document.createElement('span');
         s.style.cssText = 'margin-inline-start:auto;color:var(--muted);font-size:14px';
-        s.textContent = a.price ? `+${a.price.toLocaleString('en-US')} ${EN ? 'per person' : 'לאדם'}` : EN ? 'Price on request' : 'מחיר בתיאום';
+        s.textContent = a.price ? `+${a.price.toLocaleString('en-US')} ${tr('לאדם', 'per person', 'por persona')}` : tr('מחיר בתיאום', 'Price on request', 'Precio a convenir');
         l.append(s);
         fs.append(l);
       });
@@ -339,7 +362,7 @@ const L = en
     rangeMode(!!t.to);
     root.querySelector<HTMLImageElement>('[data-s-img]')!.src = t.image;
     root.querySelector('[data-s-title]')!.textContent = t.title;
-    root.querySelector('[data-s-meta]')!.textContent = `${fDate.value ? new Date(fDate.value + 'T12:00').toLocaleDateString(EN ? 'en-US' : 'he-IL', { weekday: 'long', day: 'numeric', month: 'long' }) : ''} · ${n} ${EN ? 'people' : 'משתתפים'}`;
+    root.querySelector('[data-s-meta]')!.textContent = `${fDate.value ? new Date(fDate.value + 'T12:00').toLocaleDateString(LOCALE, { weekday: 'long', day: 'numeric', month: 'long' }) : ''} · ${n} ${tr('משתתפים', 'people', 'personas')}`;
     const lines = root.querySelector('[data-s-lines]')!;
     lines.innerHTML = '';
     const add = (a: string, b: string) => { const li = document.createElement('li'); li.innerHTML = `<span></span><span class="ltr"></span>`; li.children[0].textContent = a; li.children[1].textContent = b; lines.append(li); };
@@ -348,7 +371,7 @@ const L = en
       return;
     }
     add(`${n} × ${pp.toLocaleString('en-US')}`, fmt(pp * n));
-    extras.forEach((e) => add(e.name, e.price ? fmt(e.price * n) : EN ? 'On request' : 'בתיאום'));
+    extras.forEach((e) => add(e.name, e.price ? fmt(e.price * n) : tr('בתיאום', 'On request', 'A convenir')));
     root.querySelector('[data-s-total]')!.textContent = fmtIls(total);
   }
 
@@ -375,14 +398,16 @@ const L = en
     return ok;
   }
   // The trip date in words ("Monday, December 7, 2026"), for the review step and the WhatsApp message.
-  const dateWords = () => (fDate.value ? new Date(fDate.value + 'T12:00').toLocaleDateString(EN ? 'en-US' : 'he-IL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : '');
+  const dateWords = () => (fDate.value ? new Date(fDate.value + 'T12:00').toLocaleDateString(LOCALE, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : '');
 
   function fillReview() {
     const { t, n, extras, total, totalTo } = totals();
     const fd = new FormData(form);
-    const k = EN
-      ? ['Tour', 'Date', 'People', 'Add-ons', 'None', 'Name', 'Phone', 'Total', 'Deposit now (40% + 5% fee)', 'Balance in Colombia', 'To pay now (incl. 5% fee)']
-      : ['טיול', 'תאריך', 'משתתפים', 'תוספות', 'ללא', 'שם', 'טלפון', 'סה״כ', 'מקדמה עכשיו (40% + 5% עמלה)', 'יתרה בקולומביה', 'לתשלום עכשיו (כולל 5% עמלה)'];
+    const k = tr(
+      ['טיול', 'תאריך', 'משתתפים', 'תוספות', 'ללא', 'שם', 'טלפון', 'סה״כ', 'מקדמה עכשיו (40% + 5% עמלה)', 'יתרה בקולומביה', 'לתשלום עכשיו (כולל 5% עמלה)'],
+      ['Tour', 'Date', 'People', 'Add-ons', 'None', 'Name', 'Phone', 'Total', 'Deposit now (40% + 5% fee)', 'Balance in Colombia', 'To pay now (incl. 5% fee)'],
+      ['Tour', 'Fecha', 'Personas', 'Adicionales', 'Ninguno', 'Nombre', 'Teléfono', 'Total', 'Anticipo ahora (40% + 5% de comisión)', 'Saldo en Colombia', 'A pagar ahora (incl. 5% de comisión)'],
+    );
     const rows: [string, string][] = [
       [k[0], t.title], [k[1], dateWords()], [k[2], String(n)],
       [k[3], extras.map((e) => e.name).join(', ') || k[4]],
@@ -391,7 +416,7 @@ const L = en
     ];
     if (t.to) {
       rows[rows.length - 1] = [k[7], fmtRange(total, totalTo)];
-      rows.push([EN ? 'Final price' : 'מחיר סופי', EN ? 'Yonatan sends it after you book' : 'יונתן שולח אחרי ההזמנה']);
+      rows.push([tr('מחיר סופי', 'Final price', 'Precio final'), tr('יונתן שולח אחרי ההזמנה', 'Yonatan sends it after you book', 'Yonatan lo envía después de reservar')]);
     } else {
     const dq = quote(t, n, extras.map((e) => e.id), payMode());
     if (dq.full) rows.push([k[10], fmtIls(dq.charge)]);
@@ -423,9 +448,11 @@ const L = en
     const { t, n, extras, total, totalTo } = totals();
     const totalTxt = t.to ? fmtRange(total, totalTo) : fmt(total);
     const fd = new FormData(form);
-    const w = EN
-      ? ['Hi Yonatan, I would like to book:', 'Tour', 'Date', 'People', 'Add-ons', 'Estimated total', 'Name', 'Phone', 'Email', 'Pickup from', 'Notes']
-      : ['היי יונתן, אני רוצה להזמין:', 'טיול', 'תאריך', 'משתתפים', 'תוספות', 'סה״כ משוער', 'שם', 'טלפון', 'אימייל', 'איסוף מ', 'הערות'];
+    const w = tr(
+      ['היי יונתן, אני רוצה להזמין:', 'טיול', 'תאריך', 'משתתפים', 'תוספות', 'סה״כ משוער', 'שם', 'טלפון', 'אימייל', 'איסוף מ', 'הערות'],
+      ['Hi Yonatan, I would like to book:', 'Tour', 'Date', 'People', 'Add-ons', 'Estimated total', 'Name', 'Phone', 'Email', 'Pickup from', 'Notes'],
+      ['Hola Yonatan, quiero reservar:', 'Tour', 'Fecha', 'Personas', 'Adicionales', 'Total estimado', 'Nombre', 'Teléfono', 'Correo', 'Recogida en', 'Notas'],
+    );
     const msg = [
       w[0],
       `${w[1]}: ${t.title}`,
@@ -447,7 +474,7 @@ const L = en
     const btn = form.querySelector<HTMLButtonElement>('[data-submit]')!;
     const err = form.querySelector<HTMLElement>('[data-err]')!;
     btn.disabled = true;
-    btn.textContent = EN ? 'Sending...' : 'שולח...';
+    btn.textContent = tr('שולח...', 'Sending...', 'Enviando...');
     err.hidden = true;
     try {
       const res = await fetch('/', {
@@ -500,11 +527,11 @@ const L = en
       done.focus();
       root.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch {
-      err.textContent = EN ? 'Something went wrong. Please try again, or message Yonatan on WhatsApp.' : 'משהו השתבש בשליחה. נסו שוב, או כתבו ליונתן בוואטסאפ.';
+      err.textContent = tr('משהו השתבש בשליחה. נסו שוב, או כתבו ליונתן בוואטסאפ.', 'Something went wrong. Please try again, or message Yonatan on WhatsApp.', 'Algo salió mal. Inténtalo de nuevo, o escríbele a Yonatan por WhatsApp.');
       err.hidden = false;
     } finally {
       btn.disabled = false;
-      btn.textContent = EN ? 'Send booking' : 'שליחת ההזמנה';
+      btn.textContent = tr('שליחת ההזמנה', 'Send booking', 'Enviar reserva');
     }
   });
 

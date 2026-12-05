@@ -7,12 +7,15 @@ import { ui, type Lang } from '../i18n';
 interface Props { id: string; title: string; fields: FormField[]; lang?: Lang }
 const { id, title, fields, lang = 'he' } = Astro.props;
 const t = ui[lang];
-const en = lang === 'en';
-const submit = id === 'trip-planning' ? (en ? 'Send, and I’ll get back to you' : 'שלחו לי ואחזור אליכם') : en ? 'Request a quote' : 'שליחת בקשה להצעת מחיר';
+const submit = id === 'trip-planning'
+  ? { he: 'שלחו לי ואחזור אליכם', en: 'Send, and I’ll get back to you', es: 'Envíalo y te respondo' }[lang]
+  : { he: 'שליחת בקשה להצעת מחיר', en: 'Request a quote', es: 'Pedir cotización' }[lang];
+// Lead emails say which site language the visitor used ("שפת האתר").
+const langName = { en: 'English', es: 'Español' }[lang as 'en' | 'es'];
 ---
 <form name={id} method="POST" data-netlify="true" netlify-honeypot="hp_field" class="form-card" data-lead>
   <input type="hidden" name="form-name" value={id} />
-  {en && <input type="hidden" name="lang" value="English" />}
+  {langName && <input type="hidden" name="lang" value={langName} />}
   <p hidden aria-hidden="true"><label>Leave empty <input name="hp_field" tabindex="-1" autocomplete="off" /></label></p>
   <h3>{title}</h3>
   <label>{t.fullName}<input name="name" required autocomplete="name" /></label>

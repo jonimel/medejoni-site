@@ -1,13 +1,13 @@
 ---
-import { alt } from '../data/photos';
 import Base from '../layouts/Base.astro';
 import { img, waLink } from '../data/site';
-import { ui, altEn, type Lang } from '../i18n';
+import { ui, type Lang } from '../i18n';
+import { photoAltFor, pick } from '../data/lang';
 
-// About me, in Hebrew (/about/) or English (/en/about/).
+// About me, in Hebrew (/about/), English (/en/about/) or Spanish (/es/sobre-mi/).
 interface Props { lang?: Lang }
 const { lang = 'he' } = Astro.props;
-const en = lang === 'en';
+const intl = lang !== 'he';
 const t = ui[lang];
 
 const stepsHe = [
@@ -34,9 +34,30 @@ const stepsEn = [
   { title: 'Everything goes through me', text: 'I build the trip with you, choose who will be with you, and stay available all the way.' },
   { title: 'Fair prices', text: 'Local prices, with no agency in the middle.' },
 ];
-const steps = en ? stepsEn : stepsHe;
-const reviews = en ? reviewsEn : reviewsHe;
-const L = en
+// The same real reviews, translated from Hebrew for the Spanish site.
+const reviewsEs = [
+  { text: 'Llegamos a Colombia con mucha incertidumbre, hablamos con Yonatan y todo fue facilísimo. Nos organizó un tour a Guatapé, navegamos por la represa y comimos en un lugar local que nunca habríamos encontrado solos. Nos sentimos como con un amigo que vive aquí.', who: 'Michal, 23 · Tour a Guatapé', stars: 5 },
+  { text: 'Queríamos un día para conocer Colombia más allá de los lugares de siempre, y eso fue justo lo que tuvimos. Comida local, paisajes y pequeñas historias que nos ayudaron a entender la vida aquí. Yonatan estuvo atento a nuestro ritmo y creó un ambiente muy agradable. Volvimos con la sensación de haber conocido otra cara de Colombia.', who: 'Maor, 22', stars: 5 },
+  { text: 'Mi esposo y yo llegamos donde Yonatan con una lista larga de lugares que queríamos ver y sin idea de cómo conectarlos. Nos ayudó a armar una ruta según nuestro tiempo, presupuesto y estilo, y nos dijo con sinceridad qué valía la pena dejar por fuera. Durante el viaje entendimos cuánto nos ayudó esa planeación: los traslados tenían lógica, hubo tiempo para descansar y no sentimos que vivíamos con las maletas a cuestas. Nos ahorró muchísimas dudas.', who: 'Ella, 38 · Planeación del viaje', stars: 5 },
+  { text: 'Con unos amigos reservamos con Yonatan un día de cabalgata y paintball, ¡y fue muy divertido! Empezamos montando a caballo frente a paisajes increíbles y después paintball. Yonatan se encargó de la organización y del ambiente, y nosotros solo tuvimos que llegar y disfrutar. ¡Un día lleno de risas del que todavía hablamos!', who: 'Shlomit, 24 · Caballos y paintball', stars: 5 },
+];
+const stepsEs = [
+  { title: 'Colombia auténtica', text: 'Los lugares, la gente y los sabores que vivo aquí todos los días, no lo que sale en todas las guías.' },
+  { title: 'Todo pasa por mí', text: 'Armo el viaje contigo, elijo quién te acompaña y sigo disponible todo el camino.' },
+  { title: 'Precios justos', text: 'Precios de local, sin agencias de por medio.' },
+];
+const steps = pick(lang, stepsHe, stepsEn, stepsEs);
+const reviews = pick(lang, reviewsHe, reviewsEn, reviewsEs);
+const LEs = {
+  title: 'Guía personal en Colombia: Yonatan, israelí en Medellín',
+  desc: 'Hola, soy Yonatan Milman, un israelí que vive en Colombia, con base en Medellín. Te muestro la Colombia auténtica, me encargo de cada detalle y estoy disponible durante todo tu viaje.',
+  pill: 'Sobre mí', h1a: 'Hola, soy Yonatan.', h1b: 'Un israelí que vive en Colombia.',
+  p1: 'Colombia es mi casa, y mi base está en Medellín. Los viajes que organizo llegan a todo el país: de las playas del Caribe a la selva del Amazonas. Quiero que la vivas como yo la vivo: local, real, con la gente y los lugares que conozco. Y estoy disponible para ti todo el camino.',
+  p2: 'Ya sean mochileros, una despedida de soltero o jubilados con ganas de aventura, te armo una experiencia increíble a tu medida.',
+  talk: 'Escríbeme por WhatsApp', meAlt: 'Yonatan Milman a caballo en las montañas de Antioquia', how: 'Cómo trabajo',
+  say: 'Lo que dicen los viajeros', note: 'Reseñas traducidas del hebreo', rating: (n: number) => `Calificación: ${n} de 5 estrellas`, prev: 'Reseña anterior', next: 'Reseña siguiente',
+};
+const L = lang === 'es' ? LEs : lang === 'en'
   ? {
       title: 'Your Personal Contact in Colombia: Yonatan in Medellín',
       desc: 'Hi, I’m Yonatan Milman, and I live in Colombia, based in Medellín. I show you authentic Colombia the way locals live it, take care of every detail and stay available throughout your trip.',
@@ -60,8 +81,8 @@ const L = en
       </div>
       <div class="mosaic">
         <img src={img('israeli-guide-medellin-yonatan')} alt={L?.meAlt ?? 'יונתן מילמן רוכב על סוס בהרי אנטיוקיה'} sizes="(max-width: 900px) 100vw, 40vw" style="grid-row:span 2;object-position:40% 50%" />
-        <img src={img('medellin-for-travelers-aburra-valley')} alt={en ? altEn('medellin-for-travelers-aburra-valley') : alt('medellin-for-travelers-aburra-valley')} sizes="(max-width: 900px) 100vw, 40vw" loading="lazy" />
-        <img src={img('private-tour-medellin-fishing')} alt={en ? altEn('private-tour-medellin-fishing') : alt('private-tour-medellin-fishing')} sizes="(max-width: 900px) 100vw, 40vw" loading="lazy" />
+        <img src={img('medellin-for-travelers-aburra-valley')} alt={photoAltFor(lang, 'medellin-for-travelers-aburra-valley')} sizes="(max-width: 900px) 100vw, 40vw" loading="lazy" />
+        <img src={img('private-tour-medellin-fishing')} alt={photoAltFor(lang, 'private-tour-medellin-fishing')} sizes="(max-width: 900px) 100vw, 40vw" loading="lazy" />
       </div>
     </div>
   </section>
@@ -92,19 +113,19 @@ const L = en
         ))}
       </div>
       {reviews.length > 1 && <div style="display:flex;gap:10px;align-items:center">
-        <button type="button" class="rv-btn" aria-label={L?.prev ?? 'ההמלצה הקודמת'} data-rv-prev>{en ? '‹' : '›'}</button>
+        <button type="button" class="rv-btn" aria-label={L?.prev ?? 'ההמלצה הקודמת'} data-rv-prev>{intl ? '‹' : '›'}</button>
         {reviews.map((_, i) => <span aria-hidden="true" class:list={['rv-dot', { 'is-active': i === 0 }]}></span>)}
-        <button type="button" class="rv-btn" aria-label={L?.next ?? 'ההמלצה הבאה'} data-rv-next>{en ? '›' : '‹'}</button>
+        <button type="button" class="rv-btn" aria-label={L?.next ?? 'ההמלצה הבאה'} data-rv-next>{intl ? '›' : '‹'}</button>
       </div>}
-      {en && <p style="margin:0;font-size:14px;color:var(--muted)">{L!.note}</p>}
+      {intl && <p style="margin:0;font-size:14px;color:var(--muted)">{L!.note}</p>}
     </div>
   </section>
 
   <section class="wrap section photo-grid">
-    <img src={img('jardin-waterfall-horses')} alt={en ? altEn('jardin-waterfall-horses') : alt('jardin-waterfall-horses')} sizes="(max-width: 900px) 100vw, 60vw" loading="lazy" style="grid-column:span 2;grid-row:span 2" />
-    <img src={img('cueva-del-esplendor-waterfall')} alt={en ? altEn('cueva-del-esplendor-waterfall') : alt('cueva-del-esplendor-waterfall')} sizes="(max-width: 900px) 100vw, 40vw" loading="lazy" />
-    <img src={img('medellin-restaurants-watermelon')} alt={en ? altEn('medellin-restaurants-watermelon') : alt('medellin-restaurants-watermelon')} sizes="(max-width: 900px) 100vw, 40vw" loading="lazy" style="grid-row:span 2" />
-    <img src={img('guatape-day-trip-umbrella-street')} alt={en ? altEn('guatape-day-trip-umbrella-street') : alt('guatape-day-trip-umbrella-street')} sizes="(max-width: 900px) 100vw, 40vw" loading="lazy" />
+    <img src={img('jardin-waterfall-horses')} alt={photoAltFor(lang, 'jardin-waterfall-horses')} sizes="(max-width: 900px) 100vw, 60vw" loading="lazy" style="grid-column:span 2;grid-row:span 2" />
+    <img src={img('cueva-del-esplendor-waterfall')} alt={photoAltFor(lang, 'cueva-del-esplendor-waterfall')} sizes="(max-width: 900px) 100vw, 40vw" loading="lazy" />
+    <img src={img('medellin-restaurants-watermelon')} alt={photoAltFor(lang, 'medellin-restaurants-watermelon')} sizes="(max-width: 900px) 100vw, 40vw" loading="lazy" style="grid-row:span 2" />
+    <img src={img('guatape-day-trip-umbrella-street')} alt={photoAltFor(lang, 'guatape-day-trip-umbrella-street')} sizes="(max-width: 900px) 100vw, 40vw" loading="lazy" />
   </section>
 </Base>
 

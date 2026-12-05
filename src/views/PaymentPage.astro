@@ -8,8 +8,15 @@ import { lp, type Lang } from '../i18n';
 
 interface Props { lang?: Lang }
 const { lang = 'he' } = Astro.props;
-const en = lang === 'en';
-const L = en
+const L = lang === 'es'
+  ? {
+      title: 'Pago del anticipo', desc: 'Estado del pago de tu anticipo en Medejoni.',
+      okT: '¡Gracias! Recibimos tu anticipo', okX: 'Tu fecha queda reservada. Yonatan te escribe por WhatsApp con todos los detalles antes del tour. El saldo se paga en Colombia, en efectivo o al guía.',
+      pendT: 'Pago en revisión', pendX: 'Bold todavía está confirmando el pago. Apenas se apruebe, Yonatan recibe el aviso y te escribe.',
+      badT: 'El pago no pasó', badX: 'No se te hizo ningún cobro. Puedes intentarlo de nuevo desde el enlace que recibiste, con otra tarjeta, o escribirle a Yonatan por WhatsApp y lo resolvemos.',
+      more: 'Más tours', wa: 'WhatsApp a Yonatan', waText: 'Hola Yonatan, pagué un anticipo en el sitio para un tour',
+    }
+  : lang === 'en'
   ? {
       title: 'Deposit payment', desc: 'Status of your Medejoni deposit payment.',
       okT: 'Thank you! Your deposit was received', okX: 'Your date is held. Yonatan will message you on WhatsApp with all the details before the tour. The balance is paid in Colombia, in cash or to the guide.',

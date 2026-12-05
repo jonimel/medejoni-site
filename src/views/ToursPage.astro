@@ -2,21 +2,31 @@
 import Base from '../layouts/Base.astro';
 import TourCard from '../components/TourCard.astro';
 import Icon from '../components/Icon.astro';
-import { tours as toursHe, kindLabel as kindLabelHe, fromPrice } from '../data/tours';
-import { toursEn, kindLabelEn } from '../data/tours.en';
-import { destNamesEn } from '../data/services.en';
+import { fromPrice } from '../data/tours';
+import { toursFor, kindLabelFor, destNameFor, pick } from '../data/lang';
 import { destinations } from '../data/destinations';
 import { ui, lp, type Lang } from '../i18n';
 
-// The tours list with filters, in Hebrew (/tours/) or English (/en/tours/).
+// The tours list with filters, in Hebrew (/tours/), English (/en/tours/) or Spanish (/es/tours/).
 interface Props { lang?: Lang }
 const { lang = 'he' } = Astro.props;
-const en = lang === 'en';
 const t = ui[lang];
-const tours = en ? toursEn : toursHe;
-const kindLabel = en ? kindLabelEn : kindLabelHe;
-const destName = (d: { slug: string; name: string }) => (en ? destNamesEn[d.slug] ?? d.name : d.name);
-const L = en
+const tours = toursFor(lang);
+const kindLabel = kindLabelFor(lang);
+const destName = (d: { slug: string; name: string }) => destNameFor(lang, d);
+const LEs = {
+  title: 'Tours en Colombia: Medellín, Cartagena y Amazonas',
+  desc: 'Todos los tours en Colombia: Medellín y Guatapé, Cartagena y sus islas, Tayrona y Minca, y el Amazonas. Tours privados, grupales y de noche, con precio por persona en COP.',
+  crumb: 'Tours', h1: 'Todos los tours en Colombia', sub: 'Tours privados, grupales y planes de noche. Todos los precios son por persona.',
+  filters: 'Filtros', search: 'Buscar', searchPh: 'Buscar tours', dest: 'Destino', kind: 'Tipo de tour', priceUpTo: 'Precio máximo:',
+  reset: 'Borrar filtros', count: 'tours', sort: 'Ordenar', rec: 'Recomendados', low: 'Precio: de menor a mayor', high: 'Precio: de mayor a menor',
+  list: 'Lista de tours', empty: 'Ningún tour coincide con estos filtros.',
+  kindH: '¿Grupal o privado?', kindSub: 'Viaja solo con tu gente o únete a un grupo, ¡como prefieras!',
+  groupH: 'Tours grupales', group: ['Salidas todos los días en horarios fijos', 'Yo me encargo de la inscripción y de reservar tus cupos, y estoy disponible para cualquier pregunta', 'Reserva al menos 36 horas antes'],
+  privH: 'Tours privados', priv: ['A tu medida: ruta, conductor y guía local, y yo disponible por WhatsApp todo el día', 'El precio por persona baja cuantos más sean', 'Mejor reservar al menos 48 horas antes'],
+  faqH: 'Preguntas frecuentes', itemList: 'Tours en Colombia',
+};
+const L = lang === 'es' ? LEs : lang === 'en'
   ? {
       title: 'Colombia Tours: Medellín, Cartagena & the Amazon',
       desc: 'All tours in Colombia: Medellín and Guatapé, Cartagena and the islands, Tayrona and Minca, and the Amazon. Private, group and evening experiences, per-person prices in COP.',
@@ -47,7 +57,14 @@ const faqEn = [
   { q: 'How far ahead should I book?', a: 'Group tours: at least 36 hours ahead. Private tours: we recommend at least 48 hours ahead.' },
   { q: 'Can I add activities?', a: 'On some tours you can add activities for an extra fee. They’re listed on each tour’s page.' },
 ];
-const faq = en ? faqEn : faqHe;
+const faqEs = [
+  { q: '¿Todos los precios son por persona?', a: 'Sí. Todos los precios del sitio son por persona, en pesos colombianos (COP).' },
+  { q: '¿Hay recogida en el hotel?', a: 'La mayoría de los tours incluyen recogida en tu hotel. Algunos tienen un punto de encuentro, y en la página de cada tour dice exactamente de dónde sale.' },
+  { q: '¿Hasta cuándo puedo cancelar?', a: 'Puedes cancelar hasta 12 horas antes del inicio del tour.' },
+  { q: '¿Con cuánta anticipación debo reservar?', a: 'Tours grupales: al menos 36 horas antes. Tours privados: recomendamos al menos 48 horas antes.' },
+  { q: '¿Puedo sumar actividades?', a: 'En algunos tours puedes sumar actividades con costo adicional. Aparecen en la página de cada tour.' },
+];
+const faq = pick(lang, faqHe, faqEn, faqEs);
 const ld = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
