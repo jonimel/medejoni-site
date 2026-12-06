@@ -20,7 +20,9 @@ const commonFaq = [
 ];
 const privateBoat = { q: 'Can we book a private boat?', a: 'Yes. Private boats for 16 to 38 people are available, and you choose the beaches. Price on request.' };
 const tayronaBring = ['Swimsuit and towel', 'Sunscreen and a hat', 'Water and food for the day (or cash to buy at the beach)', 'Cash'];
-const santaMartaBay = 'Meeting point: Santa Marta bay';
+const guideEnEs = 'English and Spanish-speaking guide';
+const tayronaMeet = 'Meeting point in Santa Marta (sent on WhatsApp after booking)';
+const tayronaMeetFaq = { q: 'Where do we meet?', a: 'In Santa Marta, at 9:30 AM. I send the exact location on WhatsApp after you book.' };
 
 const en: Record<string, TourText> = {
   'guatape-group': {
@@ -439,56 +441,87 @@ const en: Record<string, TourText> = {
   'tayrona-cabo-san-juan': {
     title: 'Tayrona – Cabo San Juan Boat Trip',
     place: 'Tayrona Park, Santa Marta',
-    short: 'A speedboat to the most famous beach in Tayrona, jungle trails and viewpoints.',
+    short: 'The most popular beach in Tayrona Park, with jungle trails to more beaches and viewpoints.',
     intro:
-      'A day at the most famous beach in Tayrona National Park. Meet at Santa Marta bay; the boat leaves at 9:30 AM and arrives after about an hour, straight to Cabo San Juan. From there you can walk the trails to more beaches and enjoy nature and amazing views. Return at 3:30 PM to Santa Marta bay.',
+      "A day at the most popular beach in Tayrona Park. Meet at 9:30 AM in Santa Marta, then one hour by boat straight to Cabo San Juan. Jungle trails lead from the beach to more beaches and beautiful viewpoints, so you can mix beach time with a bit of walking in nature. Back in Santa Marta at 5:00 PM.",
+    highlights: ['One hour by boat straight to the beach', 'Trails to more beaches and viewpoints', 'Full day, back at 5:00 PM'],
     includes: ['Round-trip boat ride', 'Travel insurance', 'Tayrona Park insurance'],
     excludes: ['Meals and drinks'],
-    pickup: santaMartaBay,
+    pickup: tayronaMeet,
     start: '9:30 AM',
-    end: '3:30 PM',
+    end: '5:00 PM',
+    guide: guideEnEs,
     bring: tayronaBring,
     duration: 'Full day',
-    tags: ['Boat ride', 'Leaves at 9:30 AM', 'Trails and viewpoints'],
+    tags: ['Most popular beach', 'Trails and viewpoints', '1 hour by boat'],
     faq: [
-      { q: 'Can I go one way only?', a: 'Yes. Outbound only: 159,000 COP per person. Return only: 119,000 COP per person.' },
-      { q: 'Where does it leave from?', a: 'From Santa Marta bay. The boat leaves at 9:30 AM and returns at 3:30 PM.' },
+      tayronaMeetFaq,
       privateBoat,
       ...commonFaq,
     ],
   },
   'super-tayrona': {
-    title: 'Super Tayrona – Bahía Cinto & Playa Cristal',
+    title: 'Super Tayrona: Bahía Cinto & Playa Cristal',
     place: 'Tayrona Park, Santa Marta',
-    short: 'Two exotic beaches in one day, Bahía Cinto and Playa Cristal, snorkel mask included.',
+    short: 'Two beaches in one day: quiet Bahía Cinto and crystal-clear Playa Cristal, snorkel mask included.',
     intro:
-      'The two most exotic beaches in Tayrona in one day. The boat leaves Santa Marta bay at 9:30 AM for Bahía Cinto, and at 12:30 PM continues to Playa Cristal and its crystal-clear water. Back in Santa Marta at 3:30 PM.',
-    includes: ['Round-trip boat ride', 'Snorkel mask', 'Travel insurance', 'Tayrona Park insurance'],
+      'Two Tayrona beaches in one day. Meet at 9:30 AM in Santa Marta and take the boat to Bahía Cinto, an untouched, quiet beach. At 12:30 PM move on to Playa Cristal, with its clear water and reef for snorkeling. Back in Santa Marta at 5:00 PM.',
+    highlights: ['2 beaches in one day', 'Snorkel mask included', 'Full day, back at 5:00 PM'],
+    includes: ['Boat ride all day', 'Snorkel mask', 'Travel insurance', 'Tayrona Park insurance'],
     excludes: ['Meals and drinks'],
-    pickup: santaMartaBay,
+    schedule: [
+      { title: '9:30 AM – Meet in Santa Marta and leave by boat' },
+      { title: 'Bahía Cinto', text: 'An untouched, quiet beach. Time to swim and relax.' },
+      { title: '12:30 PM – On to Playa Cristal', text: 'Clear water and a reef. Time to snorkel.' },
+      { title: '5:00 PM – Back in Santa Marta' },
+    ],
+    pickup: tayronaMeet,
     start: '9:30 AM',
-    end: '3:30 PM',
+    end: '5:00 PM',
+    guide: guideEnEs,
     bring: tayronaBring,
     duration: 'Full day',
-    tags: ['2 beaches', 'Snorkel included', 'Leaves at 9:30 AM'],
-    faq: [{ q: 'Where does it leave from?', a: 'From Santa Marta bay. The boat leaves at 9:30 AM and returns at 3:30 PM.' }, privateBoat, ...commonFaq],
+    tags: ['2 beaches in one day', 'Snorkel included', 'Best value'],
+    faq: [tayronaMeetFaq, privateBoat, ...commonFaq],
   },
-  'tayrona-bahia-concha': {
-    title: 'Tayrona – Bahía Concha Boat Trip',
+  'tayrona-bahia-cinto': {
+    title: 'Tayrona – Bahía Cinto Boat Trip',
     place: 'Tayrona Park, Santa Marta',
-    short: 'The closest beach in Tayrona: turquoise sea, golden sand and a trail to a viewpoint.',
+    short: 'An untouched, quiet beach in Tayrona, away from the crowds. Perfect for couples and families.',
     intro:
-      'The closest beach in Tayrona National Park, a tropical paradise with a turquoise sea, golden sand and trails leading to a beautiful viewpoint. Meet at Santa Marta bay; the boat leaves at 9:30 AM and arrives after about 20 minutes. Return at 4:00 PM.',
-    includes: ['Round-trip boat ride', 'Travel insurance', 'Tayrona Park insurance'],
+      "For those looking for peace and quiet. Bahía Cinto is an untouched, private beach in Tayrona, without the crowds of the famous beaches. Meet at 9:30 AM in Santa Marta, 50 minutes by boat, then a full day of sea, sand and green mountain views. Back at 4:00 PM.",
+    highlights: ['Untouched, quiet beach', '50 minutes by boat', 'Great for couples and families'],
+    includes: ['Round-trip boat ride', 'Travel insurance'],
     excludes: ['Meals and drinks'],
-    pickup: santaMartaBay,
+    pickup: tayronaMeet,
     start: '9:30 AM',
     end: '4:00 PM',
+    guide: guideEnEs,
+    ages: 'Great for couples and families',
     bring: tayronaBring,
     duration: 'Full day',
-    tags: ['20-minute boat ride', 'Leaves at 9:30 AM', 'Viewpoint'],
-    faq: [privateBoat, ...commonFaq],
+    tags: ['Couples and families', 'Quiet, untouched beach', '50 min by boat'],
+    faq: [tayronaMeetFaq, privateBoat, ...commonFaq],
   },
+  'tayrona-playa-cristal': {
+    title: 'Tayrona – Playa Cristal Snorkel Trip',
+    place: 'Tayrona Park, Santa Marta',
+    short: 'Crystal-clear water and a coral reef in Tayrona. The beach for snorkel and underwater lovers.',
+    intro:
+      'The beach for snorkel lovers. At Playa Cristal the water is see-through and there is a reef right off the beach, with colorful fish. Meet at 9:30 AM in Santa Marta, 45 minutes by boat, then a day of swimming and snorkeling. Back at 4:00 PM.',
+    highlights: ['Clear water and a reef', '45 minutes by boat', 'For snorkel lovers'],
+    includes: ['Round-trip boat ride', 'Travel insurance', 'Tayrona Park insurance'],
+    excludes: ['Meals and drinks'],
+    pickup: tayronaMeet,
+    start: '9:30 AM',
+    end: '4:00 PM',
+    guide: guideEnEs,
+    bring: tayronaBring,
+    duration: 'Full day',
+    tags: ['For snorkel lovers', 'Clear water and reef', '45 min by boat'],
+    faq: [tayronaMeetFaq, privateBoat, ...commonFaq],
+  },
+
   'minca-full-day-jeep-tour': {
     title: 'Minca Full Day 4x4 Jeep Tour',
     place: 'Minca, Sierra Nevada de Santa Marta',

@@ -33,6 +33,13 @@ const oldImageNames = JSON.parse(readFileSync(new URL('./src/lib/old-image-names
 const leadEmail = process.env.LEAD_EMAIL || 'yonimelmel@gmail.com';
 const mailFrom = process.env.MAIL_FROM || 'Medejoni <onboarding@resend.dev>';
 
+// Tours that were taken off the site: their old address sends people (and Google) to the closest tour.
+const movedPages = {
+  '/tours/tayrona-bahia-concha/': '/tours/tayrona-bahia-cinto/',
+  '/en/tours/tayrona-bahia-concha/': '/en/tours/tayrona-bahia-cinto/',
+  '/es/tours/tour-bahia-concha-tayrona/': '/es/tours/tour-bahia-cinto-tayrona/',
+};
+
 const types = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8',
@@ -381,6 +388,11 @@ createServer(async (req, res) => {
     const oldImg = req.method !== 'POST' && url.pathname.match(/^\/images\/(sm\/)?([a-z0-9-]+)\.(webp|jpg)$/);
     if (oldImg && oldImageNames[oldImg[2]]) {
       res.writeHead(301, { Location: `/images/${oldImg[1] || ''}${oldImageNames[oldImg[2]]}.${oldImg[3]}`, 'Cache-Control': 'public, max-age=2592000' }).end();
+      return;
+    }
+    const moved = req.method !== 'POST' && movedPages[url.pathname.endsWith('/') ? url.pathname : url.pathname + '/'];
+    if (moved) {
+      res.writeHead(301, { Location: moved + url.search }).end();
       return;
     }
     if (req.method === 'POST' && url.pathname === '/api/visit') {

@@ -22,7 +22,9 @@ const commonFaq = [
 ];
 const privateBoat = { q: '¿Podemos reservar una lancha privada?', a: 'Sí. Hay lanchas privadas para 16 a 38 personas, y ustedes eligen las playas. Precio a consultar.' };
 const tayronaBring = ['Traje de baño y toalla', 'Protector solar y gorra', 'Agua y comida para el día (o efectivo para comprar en la playa)', 'Efectivo'];
-const santaMartaBay = 'Punto de encuentro: bahía de Santa Marta';
+const guideEnEs = 'Guía en inglés y español';
+const tayronaMeet = 'Punto de encuentro en Santa Marta (te lo envío por WhatsApp después de reservar)';
+const tayronaMeetFaq = { q: '¿Dónde nos encontramos?', a: 'En Santa Marta, a las 9:30 a. m. Te envío la ubicación exacta por WhatsApp después de reservar.' };
 
 const es: Record<string, TourText> = {
   'guatape-group': {
@@ -441,20 +443,21 @@ const es: Record<string, TourText> = {
   'tayrona-cabo-san-juan': {
     title: 'Tour al Parque Tayrona: Cabo San Juan en lancha',
     place: 'Parque Tayrona, Santa Marta',
-    short: 'Una lancha rápida a la playa más famosa del Tayrona, senderos por la selva y miradores.',
+    short: 'La playa más popular del Parque Tayrona, con senderos por la selva a otras playas y miradores.',
     intro:
-      'Un día en la playa más famosa del Parque Nacional Tayrona. Te encuentras en la bahía de Santa Marta; la lancha sale a las 9:30 a. m. y llega en cerca de una hora, directo al Cabo San Juan. Desde ahí puedes caminar por los senderos a otras playas y disfrutar la naturaleza y unas vistas increíbles. Regreso a las 3:30 p. m. a la bahía de Santa Marta.',
+      'Un día en la playa más popular del Parque Tayrona. Nos encontramos a las 9:30 a. m. en Santa Marta y en una hora de lancha llegas directo al Cabo San Juan. Desde la playa salen senderos por la selva a otras playas y a miradores muy lindos, así que puedes combinar playa con un poco de caminata en la naturaleza. Regreso a Santa Marta a las 5:00 p. m.',
+    highlights: ['Una hora de lancha directo a la playa', 'Senderos a otras playas y miradores', 'Día completo, regreso 5:00 p. m.'],
     includes: ['Lancha ida y vuelta', 'Seguro de viaje', 'Seguro del Parque Tayrona'],
     excludes: ['Comidas y bebidas'],
-    pickup: santaMartaBay,
+    pickup: tayronaMeet,
     start: '9:30 a. m.',
-    end: '3:30 p. m.',
+    end: '5:00 p. m.',
+    guide: guideEnEs,
     bring: tayronaBring,
     duration: 'Día completo',
-    tags: ['Paseo en lancha', 'Salida 9:30 a. m.', 'Senderos y miradores'],
+    tags: ['La playa más popular', 'Senderos y miradores', '1 hora en lancha'],
     faq: [
-      { q: '¿Puedo ir solo de ida?', a: 'Sí. Solo ida: 159.000 COP por persona. Solo regreso: 119.000 COP por persona.' },
-      { q: '¿De dónde sale?', a: 'De la bahía de Santa Marta. La lancha sale a las 9:30 a. m. y regresa a las 3:30 p. m.' },
+      tayronaMeetFaq,
       privateBoat,
       ...commonFaq,
     ],
@@ -462,35 +465,65 @@ const es: Record<string, TourText> = {
   'super-tayrona': {
     title: 'Súper Tayrona: Bahía Cinto y Playa Cristal',
     place: 'Parque Tayrona, Santa Marta',
-    short: 'Dos playas exóticas en un día, Bahía Cinto y Playa Cristal, con careta de snorkel incluida.',
+    short: 'Dos playas en un día: la tranquila Bahía Cinto y Playa Cristal y su agua transparente, con careta de snorkel incluida.',
     intro:
-      'Las dos playas más exóticas del Tayrona en un solo día. La lancha sale de la bahía de Santa Marta a las 9:30 a. m. hacia Bahía Cinto, y a las 12:30 p. m. sigue a Playa Cristal y su agua transparente. Regreso a Santa Marta a las 3:30 p. m.',
-    includes: ['Lancha ida y vuelta', 'Careta de snorkel', 'Seguro de viaje', 'Seguro del Parque Tayrona'],
+      'Dos playas del Tayrona en un solo día. Nos encontramos a las 9:30 a. m. en Santa Marta y salimos en lancha a Bahía Cinto, una playa virgen y tranquila. A las 12:30 p. m. seguimos a Playa Cristal, con su agua transparente y su arrecife para hacer snorkel. Regreso a Santa Marta a las 5:00 p. m.',
+    highlights: ['2 playas en un día', 'Careta de snorkel incluida', 'Día completo, regreso 5:00 p. m.'],
+    includes: ['Lancha todo el día', 'Careta de snorkel', 'Seguro de viaje', 'Seguro del Parque Tayrona'],
     excludes: ['Comidas y bebidas'],
-    pickup: santaMartaBay,
+    schedule: [
+      { title: '9:30 a. m. – Encuentro en Santa Marta y salida en lancha' },
+      { title: 'Bahía Cinto', text: 'Playa virgen y tranquila. Tiempo para nadar y descansar.' },
+      { title: '12:30 p. m. – Paso a Playa Cristal', text: 'Agua transparente y arrecife. Hora del snorkel.' },
+      { title: '5:00 p. m. – Regreso a Santa Marta' },
+    ],
+    pickup: tayronaMeet,
     start: '9:30 a. m.',
-    end: '3:30 p. m.',
+    end: '5:00 p. m.',
+    guide: guideEnEs,
     bring: tayronaBring,
     duration: 'Día completo',
-    tags: ['2 playas', 'Snorkel incluido', 'Salida 9:30 a. m.'],
-    faq: [{ q: '¿De dónde sale?', a: 'De la bahía de Santa Marta. La lancha sale a las 9:30 a. m. y regresa a las 3:30 p. m.' }, privateBoat, ...commonFaq],
+    tags: ['2 playas en un día', 'Snorkel incluido', 'El más completo'],
+    faq: [tayronaMeetFaq, privateBoat, ...commonFaq],
   },
-  'tayrona-bahia-concha': {
-    title: 'Tour a Bahía Concha en lancha – Tayrona',
+  'tayrona-bahia-cinto': {
+    title: 'Tour a Bahía Cinto en el Parque Tayrona',
     place: 'Parque Tayrona, Santa Marta',
-    short: 'La playa más cercana del Tayrona: mar turquesa, arena dorada y un sendero a un mirador.',
+    short: 'Una playa virgen y tranquila en el Tayrona, lejos de las multitudes. Ideal para parejas y familias.',
     intro:
-      'La playa más cercana del Parque Nacional Tayrona, un paraíso tropical con mar turquesa, arena dorada y senderos que llevan a un mirador precioso. Te encuentras en la bahía de Santa Marta; la lancha sale a las 9:30 a. m. y llega en cerca de 20 minutos. Regreso a las 4:00 p. m.',
-    includes: ['Lancha ida y vuelta', 'Seguro de viaje', 'Seguro del Parque Tayrona'],
+      'Para quien busca tranquilidad. Bahía Cinto es una playa virgen y privada del Tayrona, sin las multitudes de las playas famosas. Nos encontramos a las 9:30 a. m. en Santa Marta, 50 minutos en lancha, y un día entero de mar, arena y montañas verdes. Regreso a las 4:00 p. m.',
+    highlights: ['Playa virgen y tranquila', '50 minutos en lancha', 'Ideal para parejas y familias'],
+    includes: ['Lancha ida y vuelta', 'Seguro de viaje'],
     excludes: ['Comidas y bebidas'],
-    pickup: santaMartaBay,
+    pickup: tayronaMeet,
     start: '9:30 a. m.',
     end: '4:00 p. m.',
+    guide: guideEnEs,
+    ages: 'Ideal para parejas y familias',
     bring: tayronaBring,
     duration: 'Día completo',
-    tags: ['20 minutos en lancha', 'Salida 9:30 a. m.', 'Mirador'],
-    faq: [privateBoat, ...commonFaq],
+    tags: ['Parejas y familias', 'Playa virgen y tranquila', '50 min en lancha'],
+    faq: [tayronaMeetFaq, privateBoat, ...commonFaq],
   },
+  'tayrona-playa-cristal': {
+    title: 'Tour a Playa Cristal en el Tayrona: snorkel',
+    place: 'Parque Tayrona, Santa Marta',
+    short: 'Agua cristalina y arrecife de coral en el Tayrona. La playa para los amantes del snorkel.',
+    intro:
+      'La playa para los amantes del snorkel. En Playa Cristal el agua es transparente y hay un arrecife a pocos metros de la orilla, con peces de colores. Nos encontramos a las 9:30 a. m. en Santa Marta, 45 minutos en lancha, y un día de nadar y hacer snorkel. Regreso a las 4:00 p. m.',
+    highlights: ['Agua cristalina y arrecife', '45 minutos en lancha', 'Para amantes del snorkel'],
+    includes: ['Lancha ida y vuelta', 'Seguro de viaje', 'Seguro del Parque Tayrona'],
+    excludes: ['Comidas y bebidas'],
+    pickup: tayronaMeet,
+    start: '9:30 a. m.',
+    end: '4:00 p. m.',
+    guide: guideEnEs,
+    bring: tayronaBring,
+    duration: 'Día completo',
+    tags: ['Para amantes del snorkel', 'Agua cristalina y arrecife', '45 min en lancha'],
+    faq: [tayronaMeetFaq, privateBoat, ...commonFaq],
+  },
+
   'minca-full-day-jeep-tour': {
     title: 'Tour en jeep por Minca: día completo',
     place: 'Minca, Sierra Nevada de Santa Marta',
