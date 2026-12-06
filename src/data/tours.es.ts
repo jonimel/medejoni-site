@@ -457,7 +457,6 @@ const es: Record<string, TourText> = {
     duration: 'Día completo',
     tags: ['La playa más popular', 'Senderos y miradores', '1 hora en lancha'],
     faq: [
-      { q: '¿Puedo ir solo de ida?', a: 'Sí. Solo ida: 159.000 COP por persona. Solo regreso: 119.000 COP por persona.' },
       tayronaMeetFaq,
       privateBoat,
       ...commonFaq,

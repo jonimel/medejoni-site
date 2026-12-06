@@ -455,7 +455,6 @@ const en: Record<string, TourText> = {
     duration: 'Full day',
     tags: ['Most popular beach', 'Trails and viewpoints', '1 hour by boat'],
     faq: [
-      { q: 'Can I go one way only?', a: 'Yes. Outbound only: 159,000 COP per person. Return only: 119,000 COP per person.' },
       tayronaMeetFaq,
       privateBoat,
       ...commonFaq,

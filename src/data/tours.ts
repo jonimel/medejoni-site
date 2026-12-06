@@ -770,7 +770,6 @@ const allTours: Tour[] = [
     tags: ['החוף הכי פופולרי', 'שבילים ותצפיות', 'שעה בסירה'],
     images: ['cabo-san-juan-tayrona-drone', 'cabo-san-juan-beach-hut-boat', 'cabo-san-juan-boulders-swim', 'tayrona-jungle-trail-boardwalk', 'arrecifes-beach-tayrona-park'],
     faq: [
-      { q: 'אפשר לנסוע רק בכיוון אחד?', a: 'כן. הלוך בלבד: 159,000 COP לאדם. חזור בלבד: 119,000 COP לאדם.' },
       tayronaMeetFaq,
       tayronaPrivateBoat,
       ...commonFaq,
