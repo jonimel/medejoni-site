@@ -163,7 +163,7 @@ export const guides: Guide[] = [
     tag: 'תכנון',
     description: "טיול לקולומביה בגיל 50 ומעלה: קבוצה מאורגנת או טיול פרטי בקצב שלכם? קצב, גובה, חיסונים, ביטוח ואילו טיולי יום ממדג'ין מתאימים.",
     markdown: true,
-    tours: ['guatape-private', 'caldas-river-farm-day-trip', 'medellin-viewpoints-tour', 'green-west-medellin-day-trip', 'colombian-for-a-day', 'tayrona-bahia-concha'],
+    tours: ['guatape-private', 'caldas-river-farm-day-trip', 'medellin-viewpoints-tour', 'green-west-medellin-day-trip', 'colombian-for-a-day', 'tayrona-bahia-cinto'],
     faq: [
       {
             "q": "האם קולומביה מתאימה לטיול בגיל 60 ומעלה?",
@@ -209,7 +209,7 @@ export const guides: Guide[] = [
     tag: 'תכנון',
     description: 'אילו חיסונים צריך לקולומביה? קדחת צהובה ותעודת החיסון בפארקים הלאומיים, מלריה באמזונס, גובה בבוגוטה וטיפים לגיל 60 ומעלה.',
     markdown: true,
-    tours: ['tayrona-bahia-concha', 'amazon-jungle-leticia-4-days'],
+    tours: ['tayrona-cabo-san-juan', 'amazon-jungle-leticia-4-days'],
     faq: [
       {
             "q": "אילו חיסונים צריך לקולומביה?",
