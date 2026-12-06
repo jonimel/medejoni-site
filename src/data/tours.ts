@@ -791,7 +791,7 @@ const allTours: Tour[] = [
     bookAheadHours: 24,
     duration: 'יום מלא',
     tags: ['2 חופים', 'כולל שנורקל', 'יציאה ב־9:30'],
-    images: ['super-tayrona-beach', 'tayrona-beach-sand', 'playa-cristal-boat', 'bahia-cinto-beach'],
+    images: ['playa-cristal-tayrona-turquoise-water', 'super-tayrona-bay-panorama', 'tayrona-bay-crystal-water-swim', 'playa-cristal-tayrona-boats-aerial', 'tayrona-white-sand-beach'],
     faq: [
       { q: 'מאיפה יוצאים?', a: 'ממפרץ סנטה מרתה. הסירה יוצאת ב־9:30 וחוזרת ב־15:30.' },
       { q: 'אפשר להזמין סירה פרטית?', a: 'כן. יש סירות פרטיות ל־16 עד 38 איש, ואתם בוחרים את החופים. המחיר בתיאום מולנו.' },
