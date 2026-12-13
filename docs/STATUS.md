@@ -11,7 +11,7 @@
 - #56/#57 Tours FAQ pickup answer and destinations subtitle made Colombia-wide (Hebrew + Spanish).
 
 ## Open (pull requests not merged)
-- Coffee Region: 3 private tours from Salento (Termales Santa Rosa, coffee farm + waterfall, Cocora + Salento + Filandia) + Salento destination page, HE/EN/ES. Waiting for Jonathan's photos and final prices (current prices are temporary: per couple ÷ 2).
+- Coffee Region: 3 private tours from Salento (Termales Santa Rosa, coffee farm + waterfall, Cocora + Salento + Filandia) + Salento destination page, HE/EN/ES. Photos in. Price ranges per person (request-only, no Bold): Termales 390k–490k, coffee farm 290k–390k, Cocora 350k–490k. Waiting for Jonathan OK to merge.
 - #61 Tour list for the WhatsApp bot (/tours.json).
 - #58 Super Tayrona: new photos, unique main image.
 - #50, #49 easyticket (one-page site, Duffel integration). Separate project, check before touching.

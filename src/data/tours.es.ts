@@ -460,6 +460,7 @@ const es: Record<string, TourText> = {
     faq: [
       { q: '¿La entrada a los termales está incluida?', a: 'Sí. La entrada a las piscinas está incluida.' },
       { q: '¿Dónde es la recogida?', a: 'En tu hotel en Salento, a la hora que elijas.' },
+      { q: '¿Por qué el precio es un rango?', a: 'El precio por persona depende del tamaño del grupo (de 2 a 4 personas). Después de reservar, te confirmo el precio final.' },
       ...commonFaq,
     ],
   },
@@ -489,6 +490,7 @@ const es: Record<string, TourText> = {
     faq: [
       { q: '¿El almuerzo está incluido?', a: 'No. Puedes comer en Salento antes o después, y con gusto te recomiendo un lugar.' },
       { q: '¿La caminata es difícil?', a: 'No. Unos 30 minutos por un sendero en la naturaleza, apta para la mayoría.' },
+      { q: '¿Por qué el precio es un rango?', a: 'El precio por persona depende del tamaño del grupo (de 2 a 4 personas). Después de reservar, te confirmo el precio final.' },
       ...commonFaq,
     ],
   },
@@ -519,6 +521,7 @@ const es: Record<string, TourText> = {
     faq: [
       { q: '¿La cabalgata está incluida?', a: 'No, tiene costo adicional. La caminata guiada en el valle sí está incluida.' },
       { q: '¿La comida está incluida?', a: 'Sí.' },
+      { q: '¿Por qué el precio es un rango?', a: 'El precio por persona depende del tamaño del grupo (de 2 a 4 personas). Después de reservar, te confirmo el precio final.' },
       ...commonFaq,
     ],
   },

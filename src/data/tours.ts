@@ -745,7 +745,7 @@ const allTours: Tour[] = [
     ],
   },
   // Coffee Region (Eje Cafetero) day trips from Salento, Dec 2026. Private, SUV up to 4, pickup in Salento only,
-  // times set by the customer. PRICES ARE TEMPORARY (per couple ÷ 2): Jonathan sets final prices at the end.
+  // times set by the customer. Price is a range per person (2–4 people); Jonathan confirms the final price after the request (no Bold).
   {
     slug: 'termales-santa-rosa-de-cabal',
     couples: true,
@@ -764,7 +764,8 @@ const allTours: Tour[] = [
     ages: 'מתאים לכל הגילאים',
     bring: ['בגד ים ומגבת', 'כפכפים', 'בגדים להחלפה', 'מזומן'],
     goodToKnow: ['השעות גמישות: אתם בוחרים מתי יוצאים מסלנטו.', 'קבוצה של יותר מ־4? כתבו לי בוואטסאפ ונתאם רכב גדול יותר.'],
-    tiers: [{ min: 1, price: 289000, label: 'לאדם' }],
+    tiers: [{ min: 1, price: 390000, label: 'לאדם' }],
+    priceTo: 490000,
     minPeople: 2,
     maxPeople: 4,
     addOns: [],
@@ -776,6 +777,7 @@ const allTours: Tour[] = [
     faq: [
       { q: 'הכניסה לטרמלס כלולה?', a: 'כן. הכניסה לבריכות כלולה במחיר.' },
       { q: 'מאיפה האיסוף?', a: 'מהמלון שלכם בסלנטו, בשעה שתבחרו.' },
+      { q: 'למה המחיר הוא טווח?', a: 'המחיר לאדם תלוי בגודל הקבוצה (2 עד 4 אנשים). אחרי ההזמנה אני חוזר אליכם עם המחיר הסופי.' },
       ...commonFaq,
     ],
   },
@@ -803,7 +805,8 @@ const allTours: Tour[] = [
     ages: 'מתאים לכל הגילאים',
     bring: ['נעלי הליכה', 'מעיל גשם קל', 'קרם הגנה ומים', 'מזומן'],
     goodToKnow: ['ההליכה למפל כחצי שעה לכל כיוון, בשביל שיכול להיות בוצי אחרי גשם.', 'קבוצה של יותר מ־4? כתבו לי בוואטסאפ ונתאם רכב גדול יותר.'],
-    tiers: [{ min: 1, price: 249000, label: 'לאדם' }],
+    tiers: [{ min: 1, price: 290000, label: 'לאדם' }],
+    priceTo: 390000,
     minPeople: 2,
     maxPeople: 4,
     addOns: [],
@@ -815,6 +818,7 @@ const allTours: Tour[] = [
     faq: [
       { q: 'ארוחת צהריים כלולה?', a: 'לא. אפשר לאכול בסלנטו לפני או אחרי, ואשמח להמליץ על מקום.' },
       { q: 'ההליכה קשה?', a: 'לא. כחצי שעה בשביל בטבע, מתאים לרוב האנשים.' },
+      { q: 'למה המחיר הוא טווח?', a: 'המחיר לאדם תלוי בגודל הקבוצה (2 עד 4 אנשים). אחרי ההזמנה אני חוזר אליכם עם המחיר הסופי.' },
       ...commonFaq,
     ],
   },
@@ -843,7 +847,8 @@ const allTours: Tour[] = [
     ages: 'מתאים לכל הגילאים',
     bring: ['נעלי הליכה', 'מעיל גשם קל ושכבה חמה', 'קרם הגנה ומים', 'מזומן'],
     goodToKnow: ['רכיבה על סוסים בעמק אפשרית בתוספת תשלום, משלמים במקום.', 'קבוצה של יותר מ־4? כתבו לי בוואטסאפ ונתאם רכב גדול יותר.'],
-    tiers: [{ min: 1, price: 309000, label: 'לאדם' }],
+    tiers: [{ min: 1, price: 350000, label: 'לאדם' }],
+    priceTo: 490000,
     minPeople: 2,
     maxPeople: 4,
     addOns: [],
@@ -855,6 +860,7 @@ const allTours: Tour[] = [
     faq: [
       { q: 'הרכיבה על סוסים כלולה?', a: 'לא, היא בתוספת תשלום. ההליכה המודרכת בעמק כלולה.' },
       { q: 'הארוחה כלולה?', a: 'כן.' },
+      { q: 'למה המחיר הוא טווח?', a: 'המחיר לאדם תלוי בגודל הקבוצה (2 עד 4 אנשים). אחרי ההזמנה אני חוזר אליכם עם המחיר הסופי.' },
       ...commonFaq,
     ],
   },

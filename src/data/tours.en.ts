@@ -458,6 +458,7 @@ const en: Record<string, TourText> = {
     faq: [
       { q: 'Is the hot springs entrance included?', a: 'Yes. Entrance to the pools is included.' },
       { q: 'Where is the pickup?', a: 'From your hotel in Salento, at a time you choose.' },
+      { q: 'Why is the price a range?', a: 'The price per person depends on the group size (2 to 4 people). After you book, I get back to you with the final price.' },
       ...commonFaq,
     ],
   },
@@ -487,6 +488,7 @@ const en: Record<string, TourText> = {
     faq: [
       { q: 'Is lunch included?', a: 'No. You can eat in Salento before or after, and I am happy to recommend a place.' },
       { q: 'Is the walk hard?', a: 'No. About 30 minutes on a nature trail, fine for most people.' },
+      { q: 'Why is the price a range?', a: 'The price per person depends on the group size (2 to 4 people). After you book, I get back to you with the final price.' },
       ...commonFaq,
     ],
   },
@@ -517,6 +519,7 @@ const en: Record<string, TourText> = {
     faq: [
       { q: 'Is horse riding included?', a: 'No, it costs extra. The guided walk in the valley is included.' },
       { q: 'Is the meal included?', a: 'Yes.' },
+      { q: 'Why is the price a range?', a: 'The price per person depends on the group size (2 to 4 people). After you book, I get back to you with the final price.' },
       ...commonFaq,
     ],
   },
