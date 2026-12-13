@@ -772,7 +772,7 @@ const allTours: Tour[] = [
     bookAheadHours: 24,
     duration: 'חצי יום',
     tags: ['מעיינות חמים', 'רכב פרטי', 'איסוף מסלנטו'],
-    images: ['coffee-valley-colombia-cocora'],
+    images: ['santa-rosa-de-cabal-hot-springs-waterfall', 'termales-santa-rosa-hot-spring-pool', 'termales-santa-rosa-waterfall-night'],
     faq: [
       { q: 'הכניסה לטרמלס כלולה?', a: 'כן. הכניסה לבריכות כלולה במחיר.' },
       { q: 'מאיפה האיסוף?', a: 'מהמלון שלכם בסלנטו, בשעה שתבחרו.' },
