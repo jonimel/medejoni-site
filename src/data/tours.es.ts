@@ -494,12 +494,12 @@ const es: Record<string, TourText> = {
       ...commonFaq,
     ],
   },
-  'cocora-valley-salento-filandia': {
-    title: 'Valle del Cocora, Salento y Filandia – Pasadía en el Eje Cafetero',
+  'cocora-valley-salento-day-trip': {
+    title: 'Valle del Cocora y Salento – Pasadía en el Eje Cafetero',
     place: 'Salento, Eje Cafetero',
-    short: 'Caminata entre las palmas de cera más altas del mundo en el Valle del Cocora, comida típica y los pueblos coloridos de Salento y Filandia.',
+    short: 'Caminata entre las palmas de cera más altas del mundo en el Valle del Cocora, comida típica y el colorido pueblo de Salento.',
     intro:
-      'El día clásico del Eje Cafetero: caminata guiada en el Valle del Cocora entre las palmas de cera más altas del mundo, comida típica, y los dos pueblos más coloridos de la zona, Salento y Filandia.',
+      'El día clásico del Eje Cafetero: caminata guiada en el Valle del Cocora entre las palmas de cera más altas del mundo, comida típica, y un paseo por el colorido pueblo de Salento.',
     includes: ['Recogida en Salento y regreso en camioneta privada', 'Caminata guiada en el Valle del Cocora', 'Comida', guideEs],
     excludes: ['Cabalgata (costo adicional)', 'Propinas'],
     schedule: [
@@ -507,9 +507,8 @@ const es: Record<string, TourText> = {
       { title: 'Valle del Cocora', text: 'Caminata guiada entre las palmas de cera, el árbol nacional de Colombia. Se puede añadir cabalgata.' },
       { title: 'Comida', text: 'Comida típica de la zona.' },
       { title: 'Salento', text: 'La colorida calle principal y el mirador sobre el valle.' },
-      { title: 'Filandia', text: 'Un pueblo pequeño y tranquilo con casas de colores y un mirador sobre el Eje Cafetero.' },
     ],
-    highlights: ['Palmas de cera del Valle del Cocora', 'Salento y Filandia en un día', 'Comida incluida', 'Carro privado, hasta 4 personas'],
+    highlights: ['Palmas de cera del Valle del Cocora', 'El colorido pueblo de Salento', 'Comida incluida', 'Carro privado, hasta 4 personas'],
     start: 'A la hora que elijas',
     guide: guideEs,
     ages: 'Para todas las edades',

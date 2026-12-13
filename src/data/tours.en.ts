@@ -492,12 +492,12 @@ const en: Record<string, TourText> = {
       ...commonFaq,
     ],
   },
-  'cocora-valley-salento-filandia': {
-    title: 'Cocora Valley, Salento & Filandia – Coffee Region Day Trip',
+  'cocora-valley-salento-day-trip': {
+    title: 'Cocora Valley & Salento – Coffee Region Day Trip',
     place: 'Salento, Coffee Region',
-    short: "A walk among the world's tallest wax palms in Cocora Valley, a local meal, and the colorful towns of Salento and Filandia.",
+    short: "A walk among the world's tallest wax palms in Cocora Valley, a local meal, and the colorful town of Salento.",
     intro:
-      "The classic Coffee Region day: a guided walk in Cocora Valley among the world's tallest wax palms, a local meal, and the two colorful towns of the region, Salento and Filandia.",
+      "The classic Coffee Region day: a guided walk in Cocora Valley among the world's tallest wax palms, a local meal, and a walk around the colorful town of Salento.",
     includes: ['Pickup in Salento and return by private SUV', 'Guided walk in Cocora Valley', 'A meal', guideEn],
     excludes: ['Horse riding (extra cost)', 'Tips'],
     schedule: [
@@ -505,9 +505,8 @@ const en: Record<string, TourText> = {
       { title: 'Cocora Valley', text: "A guided walk among the wax palms, Colombia's national tree. Horse riding can be added." },
       { title: 'Meal', text: 'A local meal in the area.' },
       { title: 'Salento', text: 'The colorful main street and the viewpoint over the valley.' },
-      { title: 'Filandia', text: 'A small, quiet town with colorful houses and a viewpoint over the Coffee Region.' },
     ],
-    highlights: ['Wax palms of Cocora Valley', 'Salento and Filandia in one day', 'Meal included', 'Private car, up to 4 people'],
+    highlights: ['Wax palms of Cocora Valley', 'The colorful town of Salento', 'Meal included', 'Private car, up to 4 people'],
     start: 'At a time you choose',
     guide: guideEn,
     ages: 'Suitable for all ages',
