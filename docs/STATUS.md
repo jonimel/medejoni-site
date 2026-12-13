@@ -11,6 +11,7 @@
 - #56/#57 Tours FAQ pickup answer and destinations subtitle made Colombia-wide (Hebrew + Spanish).
 
 ## Open (pull requests not merged)
+- Coffee Region: 3 private tours from Salento (Termales Santa Rosa, coffee farm + waterfall, Cocora + Salento + Filandia) + Salento destination page, HE/EN/ES. Waiting for Jonathan's photos and final prices (current prices are temporary: per couple ÷ 2).
 - #61 Tour list for the WhatsApp bot (/tours.json).
 - #58 Super Tayrona: new photos, unique main image.
 - #50, #49 easyticket (one-page site, Duffel integration). Separate project, check before touching.
@@ -27,6 +28,7 @@
 - Threads have no Railway access; Jonathan must click any Railway setting himself.
 
 ## Recent decisions (and why)
+- 2026-12-13: Coffee Region tours: private SUV max 4 (new `maxPeople` field), pickup Salento only, flexible times; Cocora includes guided walk + meal, horses extra; coffee farm no lunch, 30 min walk to waterfall; Termales entrance included.
 - 2026-12-11: Added CLAUDE.md + this file to cut token use in future sessions.
 - 2026-12-06: Bahía Concha removed from Santa Marta tours; new supplier prices.
 - 2026-12-05: Copy made Colombia-wide, not only Medellín (the business covers all of Colombia).

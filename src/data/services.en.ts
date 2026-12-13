@@ -61,7 +61,7 @@ export const destNamesEn: Record<string, string> = {
   guatape: 'Guatapé',
   jardin: 'Jardín',
   antioquia: 'Antioquia countryside',
-  salento: 'Salento',
+  salento: 'Coffee Region (Salento)',
   cartagena: 'Cartagena',
   'santa-marta': 'Santa Marta',
   amazonas: 'Amazon (Leticia)',
