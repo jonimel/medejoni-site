@@ -851,7 +851,7 @@ const allTours: Tour[] = [
     bookAheadHours: 24,
     duration: 'יום מלא',
     tags: ['עמק קוקורה', 'ארוחה כלולה', 'איסוף מסלנטו'],
-    images: ['coffee-valley-colombia-cocora', 'salento-colombia-wax-palm'],
+    images: ['cocora-valley-wax-palms-trail', 'cocora-valley-horse-riding', 'cocora-valley-wings-viewpoint', 'cocora-valley-wax-palm-hillside', 'cocora-valley-green-mountains-flower'],
     faq: [
       { q: 'הרכיבה על סוסים כלולה?', a: 'לא, היא בתוספת תשלום. ההליכה המודרכת בעמק כלולה.' },
       { q: 'הארוחה כלולה?', a: 'כן.' },
