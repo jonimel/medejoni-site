@@ -82,7 +82,7 @@ export const destinations: Destination[] = [
       { title: 'חוות קפה', text: 'רואים איך הקפה הקולומביאני נולד, מהשיח ועד הכוס, וטועמים במקום.' },
       { title: 'טרמלס סנטה רוסה', text: 'בריכות מים חמים מהר הגעש, בתוך עמק ירוק ליד מפל גבוה.' },
     ],
-    gallery: ['coffee-valley-colombia-cocora', 'santa-rosa-de-cabal-hot-springs-waterfall', 'salento-colombia-wax-palm', 'termales-santa-rosa-hot-spring-pool'],
+    gallery: ['coffee-valley-colombia-cocora', 'santa-rosa-de-cabal-hot-springs-waterfall', 'salento-colombia-wax-palm', 'coffee-tasting-cups-salento-valley-view', 'termales-santa-rosa-hot-spring-pool'],
   },
   {
     slug: 'cartagena',

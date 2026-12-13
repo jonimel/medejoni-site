@@ -811,7 +811,7 @@ const allTours: Tour[] = [
     bookAheadHours: 24,
     duration: 'חצי יום',
     tags: ['חוות קפה', 'מפל', 'איסוף מסלנטו'],
-    images: ['salento-colombia-wax-palm'],
+    images: ['coffee-tasting-cups-salento-valley-view', 'coffee-cherries-plant-coffee-region', 'coffee-farm-tour-salento-jonathan', 'washed-coffee-beans-drying-farm', 'coffee-depulping-machine-farm'],
     faq: [
       { q: 'ארוחת צהריים כלולה?', a: 'לא. אפשר לאכול בסלנטו לפני או אחרי, ואשמח להמליץ על מקום.' },
       { q: 'ההליכה קשה?', a: 'לא. כחצי שעה בשביל בטבע, מתאים לרוב האנשים.' },
