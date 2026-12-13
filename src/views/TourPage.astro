@@ -30,7 +30,7 @@ const LEs = {
   tiers: 'Precios según el tamaño del grupo', upTitle: '¿Quieren Guatapé solo para ustedes?', upText: 'En el tour privado tienen su propio conductor y guía, y pueden sumar motos de agua, wakeboard y esquí acuático.', upGo: 'Ver el tour privado →',
   faqOf: (x: string) => `Preguntas frecuentes: ${x}`, more: 'Más tours en', moreLabel: 'Más sobre el destino:',
   book: 'Reserva', date: 'Fecha', ppl: 'Personas', fewer: 'Menos personas', more1: 'Más personas', minPpl: (n: number) => `Mínimo ${n} personas`,
-  big: '¿Más de 8 personas?', bigWa: (x: string) => `Hola Yonatan, somos un grupo de más de 8 para "${x}"`, talk: 'Escríbeme por WhatsApp',
+  big: (n: number) => `¿Más de ${n} personas?`, bigWa: (x: string, n: number) => `Hola Yonatan, somos un grupo de más de ${n} para "${x}"`, talk: 'Escríbeme por WhatsApp',
   extras: 'Adicionales', agreed: 'A convenir', total: 'Total', bookBtn: 'Reservar', ask: 'Pregúntale a Yonatan', askWa: (x: string) => `Hola Yonatan, tengo una pregunta sobre "${x}"`,
   freeCancel: 'Cancelación gratis hasta 12 horas antes', similar: 'Otros tours que te pueden gustar', similarLabel: 'Tours similares', home: 'Inicio', tours: 'Tours',
   waText: (x: string) => `Hola Yonatan, quiero información sobre "${x}"`,
@@ -47,7 +47,7 @@ const L = lang === 'es' ? LEs : lang === 'en'
       tiers: 'Prices by group size', upTitle: 'Want Guatapé all to yourselves?', upText: 'The private trip has your own driver and guide, and you can add jet skis, wakeboarding and water skiing.', upGo: 'See the private trip →',
       faqOf: (x: string) => `FAQ: ${x}`, more: 'More tours in', moreLabel: 'More about the destination:',
       book: 'Booking', date: 'Date', ppl: 'People', fewer: 'Fewer people', more1: 'More people', minPpl: (n: number) => `Minimum ${n} people`,
-      big: 'More than 8 people?', bigWa: (x: string) => `Hi Yonatan, we are a group of more than 8 for "${x}"`, talk: 'Message me on WhatsApp',
+      big: (n: number) => `More than ${n} people?`, bigWa: (x: string, n: number) => `Hi Yonatan, we are a group of more than ${n} for "${x}"`, talk: 'Message me on WhatsApp',
       extras: 'Add-ons', agreed: 'On request', total: 'Total', bookBtn: 'Book now', ask: 'Ask Yonatan', askWa: (x: string) => `Hi Yonatan, I have a question about "${x}"`,
       freeCancel: 'Free cancellation up to 12 hours before', similar: 'More tours you might love', similarLabel: 'Similar tours', home: 'Home', tours: 'Tours',
       waText: (x: string) => `Hi Yonatan, I’d like details about "${x}"`,
@@ -63,7 +63,7 @@ const L = lang === 'es' ? LEs : lang === 'en'
       tiers: 'מחירים לפי גודל הקבוצה', upTitle: 'רוצים את גואטפה רק לעצמכם?', upText: 'בטיול הפרטי יש נהג ומדריך צמוד, ואפשר להוסיף אופנועי ים, ווייקבורד וסקי מים.', upGo: 'לטיול הפרטי ←',
       faqOf: (x: string) => `שאלות נפוצות על ${x}`, more: 'טיולים ב', moreLabel: 'עוד על היעד:',
       book: 'הזמנה', date: 'תאריך', ppl: 'משתתפים', fewer: 'פחות משתתפים', more1: 'יותר משתתפים', minPpl: (n: number) => `מינימום ${n} משתתפים`,
-      big: 'קבוצה של יותר מ־8?', bigWa: (x: string) => `היי יונתן, אנחנו קבוצה של יותר מ־8 ל"${x}"`, talk: 'דברו איתי בוואטסאפ',
+      big: (n: number) => `קבוצה של יותר מ־${n}?`, bigWa: (x: string, n: number) => `היי יונתן, אנחנו קבוצה של יותר מ־${n} ל"${x}"`, talk: 'דברו איתי בוואטסאפ',
       extras: 'תוספות', agreed: 'בתיאום', total: 'סה״כ', bookBtn: 'להזמנה', ask: 'שאלה ליונתן', askWa: (x: string) => `היי יונתן, יש לי שאלה על "${x}"`,
       freeCancel: 'ביטול חינם עד 12 שעות לפני', similar: 'טיולים נוספים שאולי תאהבו', similarLabel: 'טיולים דומים', home: 'דף הבית', tours: 'טיולים',
       waText: (x: string) => `היי יונתן, אשמח לפרטים על "${x}"`,
@@ -142,7 +142,7 @@ if (tour.video) {
     inLanguage,
   } as any);
 }
-const maxPeople = hasTiers(tour) ? 8 : 20;
+const maxPeople = tour.maxPeople ?? (hasTiers(tour) ? 8 : 20);
 const booking = JSON.stringify({
   slug: tour.slug,
   max: maxPeople,
@@ -302,7 +302,7 @@ const booking = JSON.stringify({
               <button type="button" aria-label={L.more1} data-inc>+</button>
             </div>
             {tour.minPeople > 1 && <small style="color:var(--muted)">{L.minPpl(tour.minPeople)}</small>}
-            {maxPeople === 8 && <small style="color:var(--muted)">{L.big} <a href={waLink(L.bigWa(tour.title))} target="_blank" rel="noopener">{L.talk}</a></small>}
+            {maxPeople <= 8 && <small style="color:var(--muted)">{L.big(maxPeople)} <a href={waLink(L.bigWa(tour.title, maxPeople))} target="_blank" rel="noopener">{L.talk}</a></small>}
           </div>
           {tour.addOns.length > 0 && (
             <fieldset class="field addons">

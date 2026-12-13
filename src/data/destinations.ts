@@ -67,7 +67,22 @@ export const destinations: Destination[] = [
     hero: 'paragliding-medellin',
     intro: 'טבע, נופים, חוות ואטרקציות אדרנלין, במרחק נסיעה קצרה מהעיר.',
   },
-  { slug: 'salento', name: 'סלנטו', latin: 'Salento', image: 'salento-colombia-wax-palm', hero: 'coffee-valley-colombia-cocora', intro: '', comingSoon: true, link: '/services/#transfers', linkLabel: "מעבר ממדג'ין" },
+  {
+    slug: 'salento',
+    name: 'סלנטו ואזור הקפה',
+    latin: 'Salento',
+    image: 'salento-colombia-wax-palm',
+    hero: 'coffee-valley-colombia-cocora',
+    intro: 'הרים ירוקים, חוות קפה, עמק קוקורה עם דקלי השעווה הגבוהים בעולם, ומעיינות חמים מתחת למפל.',
+    bestTime: 'נעים כל השנה, בערך 15–25 מעלות. יורד גשם כמעט כל יום אחר הצהריים, אז כדאי לצאת מוקדם ולהביא מעיל קל.',
+    highlights: [
+      { title: 'עמק קוקורה', text: 'עמק ירוק עם דקלי השעווה, העץ הלאומי של קולומביה, שמגיעים לגובה של עשרות מטרים.' },
+      { title: 'סלנטו', text: 'כפר הררי צבעוני, עם רחוב ראשי מלא חנויות קטנות ומצפה מעל העמק.' },
+      { title: 'חוות קפה', text: 'רואים איך הקפה הקולומביאני נולד, מהשיח ועד הכוס, וטועמים במקום.' },
+      { title: 'טרמלס סנטה רוסה', text: 'בריכות מים חמים מהר הגעש, בתוך עמק ירוק ליד מפל גבוה.' },
+    ],
+    gallery: ['cocora-valley-wax-palms-trail', 'santa-rosa-de-cabal-hot-springs-waterfall', 'cocora-valley-horse-riding', 'coffee-tasting-cups-salento-valley-view', 'termales-santa-rosa-hot-spring-pool'],
+  },
   {
     slug: 'cartagena',
     name: 'קרטחנה',
