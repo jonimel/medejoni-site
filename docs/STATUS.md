@@ -1,4 +1,4 @@
-# Status (updated 2026-12-11)
+# Status (updated 2026-12-14)
 
 ## Current state
 - Site is live at https://medejoni.com, auto-deploying from `main` on Railway.
@@ -11,6 +11,7 @@
 - #56/#57 Tours FAQ pickup answer and destinations subtitle made Colombia-wide (Hebrew + Spanish).
 
 ## Open (pull requests not merged)
+- Caldas overnight river camping tour (slug caldas-river-overnight-camping), HE/EN/ES, prices 449/399/379k (3/4/5+), request-only (new `requestOnly` field: no Bold), no group limit (counter up to 20), video. Waiting for Jonathan OK; illustration (Canva, labeled "להמחשה") pending his approval + full-size file.
 - Coffee Region: 3 private tours from Salento (Termales Santa Rosa, coffee farm + waterfall, Cocora + Salento; Filandia removed by Jonathan) + Salento destination page, HE/EN/ES. Photos in. Price ranges per person (request-only, no Bold): Termales 390k–490k, coffee farm 290k–390k, Cocora 350k–490k. Waiting for Jonathan OK to merge.
 - #61 Tour list for the WhatsApp bot (/tours.json).
 - #58 Super Tayrona: new photos, unique main image.
@@ -28,6 +29,7 @@
 - Threads have no Railway access; Jonathan must click any Railway setting himself.
 
 ## Recent decisions (and why)
+- 2026-12-14: Camping tour: prices rounded down to end in 9,000; request-only; includes tent, mattress, day-1 lunch, English guide; goes on in rain; bus ~1h with guide, meeting point by customer location; horses on request; no link to Paseo al Rio (Jonathan).
 - 2026-12-13: Coffee Region tours: private SUV max 4 (new `maxPeople` field), pickup Salento only, flexible times; Cocora includes guided walk + meal, horses extra; coffee farm no lunch, 30 min walk to waterfall; Termales entrance included.
 - 2026-12-11: Added CLAUDE.md + this file to cut token use in future sessions.
 - 2026-12-06: Bahía Concha removed from Santa Marta tours; new supplier prices.
