@@ -370,7 +370,7 @@ const en: Record<string, TourText> = {
     short: '24 hours by a river near Medellín: a one-hour forest hike, a campfire at night, sleeping in a tent on the riverbank and waking up by the water.',
     intro:
       'A 24-hour trip to the river in Caldas, in the south of the Aburrá Valley, with a night in a tent right by the water. I take care of all the logistics, you come to enjoy. You ride the bus for about an hour together with the guide, hike about an hour through the forest to the river, sleep on the riverbank in the most authentic setting there is, sit by a campfire at night and wake up by the river in the morning. Great for groups of friends and couples.',
-    includes: ['Tent and mattress', 'Lunch on the first day', guideEn],
+    includes: ['Bus ticket both ways', 'Tent and mattress', 'Lunch on the first day', guideEn],
     excludes: ['Horse riding (on request)'],
     schedule: [
       { title: 'Setting off', text: 'The meeting point depends on where you are staying. About an hour by bus, with the guide all the way.' },
@@ -398,7 +398,7 @@ const en: Record<string, TourText> = {
     tags: ['Night in a tent', 'Campfire', 'River'],
     videoTitle: 'The river in Caldas where we camp – video',
     faq: [
-      { q: 'What is included and what should I bring?', a: 'Tent, mattress, lunch on the first day and an English-speaking guide are included. You bring a 40-liter waterproof backpack (required), warm clothes for the night and a headlamp if you have one.' },
+      { q: 'What is included and what should I bring?', a: 'The bus ticket, tent, mattress, lunch on the first day and an English-speaking guide are included. You bring a 40-liter waterproof backpack (required), warm clothes for the night and a headlamp if you have one.' },
       { q: 'What if it rains?', a: 'We go on. The trip suits the dry seasons, but it can rain even then, so come prepared.' },
       { q: 'Do I need to be fit?', a: 'It is easy. There is about an hour of hiking with your backpack on.' },
       { q: 'How do I pay?', a: 'Send a request through the site, and I get back to you to confirm the date and arrange payment. Nothing is charged on the site.' },

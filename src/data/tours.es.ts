@@ -372,7 +372,7 @@ const es: Record<string, TourText> = {
     short: '24 horas en un río cerca de Medellín: una hora de caminata por el bosque, fogata en la noche, dormir en carpa a la orilla y despertar junto al agua.',
     intro:
       'Un plan de 24 horas al río en Caldas, en el sur del Valle de Aburrá, con una noche en carpa a la orilla del agua. Yo me encargo de toda la logística, tú vienes a disfrutar. Viajas cerca de una hora en bus junto con el guía, caminas una hora por el bosque hasta el río, duermes en la orilla en el ambiente más auténtico que hay, prendemos una fogata en la noche y en la mañana te despiertas junto al río. Ideal para grupos de amigos y parejas.',
-    includes: ['Carpa y colchoneta', 'Almuerzo del primer día', guideEs],
+    includes: ['Pasaje de bus ida y vuelta', 'Carpa y colchoneta', 'Almuerzo del primer día', guideEs],
     excludes: ['Cabalgata (a convenir)'],
     schedule: [
       { title: 'Salida', text: 'El punto de encuentro depende de dónde te quedas. Cerca de una hora en bus, con el guía todo el camino.' },
@@ -400,7 +400,7 @@ const es: Record<string, TourText> = {
     tags: ['Noche en carpa', 'Fogata', 'Río'],
     videoTitle: 'El río en Caldas donde acampamos – video',
     faq: [
-      { q: '¿Qué está incluido y qué debo llevar?', a: 'Están incluidos la carpa, la colchoneta, el almuerzo del primer día y un guía. Tú llevas una mochila de 40 litros impermeable (obligatoria), ropa abrigada para la noche y una linterna de cabeza si tienes.' },
+      { q: '¿Qué está incluido y qué debo llevar?', a: 'Están incluidos el pasaje de bus, la carpa, la colchoneta, el almuerzo del primer día y un guía. Tú llevas una mochila de 40 litros impermeable (obligatoria), ropa abrigada para la noche y una linterna de cabeza si tienes.' },
       { q: '¿Qué pasa si llueve?', a: 'Seguimos. El plan es ideal en temporada seca, pero aun así puede llover, así que ven preparado.' },
       { q: '¿Necesito estar en forma?', a: 'Es fácil. Hay cerca de una hora de caminata con la mochila al hombro.' },
       { q: '¿Cómo pago?', a: 'Envías una solicitud por la página, y yo te escribo para confirmar la fecha y coordinar el pago. No se cobra nada en la página.' },
