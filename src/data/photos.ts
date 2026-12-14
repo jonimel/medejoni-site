@@ -4,6 +4,15 @@
  * New photo: add a line here with a name that says what is in the photo.
  */
 export const photoAlt: Record<string, string> = {
+  'caldas-river-camping-medellin': "קמפינג לילה בנהר בקלדס ליד מדג'ין – נהר הרים צלול בין סלעים",
+  'caldas-river-clear-water-forest': "נהר צלול ביער בקלדס, אנטיוקיה – טיול קמפינג ממדג'ין",
+  'caldas-river-eucalyptus-forest': "נהר רחב בין עצי אקליפטוס בקלדס, אנטיוקיה",
+  'caldas-hiking-trail-river-valley': "שביל ההליכה בעמק הנהר בקלדס בטיול קמפינג לילה",
+  'caldas-river-waterfall-swimming': "רחצה במפל קטן בנהר בקלדס ליד מדג'ין",
+  'caldas-green-hills-blue-sky': "גבעות ירוקות ויער אורנים בקלדס, דרום עמק אבורה",
+  'caldas-mountain-forest-trees': "יער הרים ירוק בקלדס, אנטיוקיה",
+  'andes-purple-flower-caldas': "פרח סגול בהרי האנדים בקלדס, אנטיוקיה",
+  'caldas-river-stream-forest-video': "נהר זורם ביער בקלדס – וידאו מטיול הקמפינג",
   'medellin-colombia': "מדג'ין קולומביה – נוף פנורמי של העיר ועמק אבורה ביום",
   'israeloco-medellin-barrio-street-party': "סיור שכונות במדג'ין – מסיבת רחוב בבאריו בהרי העיר",
   'israeloco-el-picacho-viewpoint-medellin-night': "מצפה אל פיקאצו – הנוף הכי גבוה על מדג'ין בלילה",

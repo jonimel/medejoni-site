@@ -1,4 +1,4 @@
-# Status (updated 2026-12-11)
+# Status (updated 2026-12-14)
 
 ## Current state
 - Site is live at https://medejoni.com, auto-deploying from `main` on Railway.
@@ -6,6 +6,7 @@
 - Forms email leads via Resend; referral tracking via Supabase; BOLD deposit links for fixed-price tours.
 
 ## Done recently (last commits on main)
+- #64 Caldas overnight river camping tour (caldas-river-overnight-camping), HE/EN/ES, 449/399/379k, request-only (`requestOnly` field, no Bold), bus ticket included. No illustration (Jonathan dropped it).
 - #60 Privacy page: mentions the WhatsApp AI assistant and Meta/Anthropic as providers.
 - #59 Santa Marta Tayrona tours: new prices (Cabo 239k, Super 249k, Cinto 229k, Cristal 219k), Bahía Concha removed.
 - #56/#57 Tours FAQ pickup answer and destinations subtitle made Colombia-wide (Hebrew + Spanish).
@@ -28,6 +29,7 @@
 - Threads have no Railway access; Jonathan must click any Railway setting himself.
 
 ## Recent decisions (and why)
+- 2026-12-14: Camping tour: prices rounded down to end in 9,000; request-only; includes tent, mattress, day-1 lunch, English guide; goes on in rain; bus ~1h with guide, meeting point by customer location; horses on request; no link to Paseo al Rio (Jonathan).
 - 2026-12-13: Coffee Region tours: private SUV max 4 (new `maxPeople` field), pickup Salento only, flexible times; Cocora includes guided walk + meal, horses extra; coffee farm no lunch, 30 min walk to waterfall; Termales entrance included.
 - 2026-12-11: Added CLAUDE.md + this file to cut token use in future sessions.
 - 2026-12-06: Bahía Concha removed from Santa Marta tours; new supplier prices.

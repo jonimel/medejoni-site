@@ -70,6 +70,8 @@ export interface Tour {
   /** Top of a price range (per person). When set, the price shows as "from–to" (e.g. it depends on the season),
    *  the final price is confirmed by Jonathan, and there is no online Bold payment for this tour. */
   priceTo?: number;
+  /** Fixed prices, but booked by request only (no online Bold payment). Jonathan confirms and arranges payment. */
+  requestOnly?: boolean;
   /** Cancellation terms, when they differ from the usual "up to 12 hours before". */
   cancel?: string;
   /** Dark "before you book" box with strict rules (for edgier tours). */
@@ -628,6 +630,63 @@ const allTours: Tour[] = [
       ...commonFaq,
     ],
     featured: true,
+  },
+  {
+    slug: 'caldas-river-overnight-camping',
+    couples: true,
+    title: 'קמפינג לילה בקלדס',
+    badge: 'חדש!',
+    badgeTone: 'yellow',
+    kind: 'private',
+    destination: 'antioquia',
+    place: 'קלדס, אנטיוקיה',
+    short: '24 שעות בנהר ליד מדג׳ין: הליכה של שעה ביער, מדורה בערב, שינה באוהל על שפת הנהר וקימה מול המים.',
+    intro:
+      'טיול של 24 שעות לנהר בקלדס, בדרום עמק אבורה, עם לילה באוהל על שפת המים. אני דואג לכל הלוגיסטיקה, אתם באים ליהנות. נוסעים כשעה באוטובוס יחד עם המדריך, הולכים כשעה ביער עד הנהר, ישנים על הגדה באווירה הכי אותנטית שיש, עושים מדורה בערב וקמים בבוקר על שפת הנהר. מתאים מאוד לקבוצות חברים ולזוגות.',
+    includes: ['כרטיס אוטובוס הלוך וחזור', 'אוהל ומזרן', 'ארוחת צהריים ביום הראשון', english],
+    excludes: ['רכיבה על סוסים (בתיאום)'],
+    schedule: [
+      { title: 'יוצאים לדרך', text: 'נקודת המפגש נקבעת לפי המיקום שלכם. נוסעים כשעה באוטובוס, והמדריך איתכם כל הדרך.' },
+      { title: 'הליכה של כשעה', text: 'ביער, עם התיק על הגב, עד שפת הנהר.' },
+      { title: 'ארוחת צהריים והקמת המחנה', text: 'על הגדה, ליד המים.' },
+      { title: 'זמן בנהר ובטבע', text: 'ומי שרוצה מצטרף לרכיבה על סוסים (בתיאום).' },
+      { title: 'מדורה בערב', text: 'ולילה באוהל לקול הנהר.' },
+      { title: 'בוקר על שפת הנהר', text: 'וחזרה למדג׳ין.' },
+    ],
+    highlights: ['24 שעות בטבע', 'שינה באוהל על שפת הנהר', 'מדורה בערב', 'הליכה של שעה ביער'],
+    start: 'שעות גמישות',
+    end: 'כ־24 שעות אחרי היציאה',
+    guide: english,
+    ages: 'רמת כושר קלה, אבל יש הליכה של כשעה עם משקל על הגב',
+    bring: ['תיק גב 40 ליטר עמיד במים (חובה)', 'ביגוד חם ללילה', 'פנס ראש, אם יש'],
+    goodToKnow: [
+      'הטיול מתאים לעונות היבשות, אבל גם אז יכול לרדת גשם. כדאי לקחת את זה בחשבון: ממשיכים גם בגשם.',
+      'השעות גמישות ונקבעות איתכם.',
+      'אין הגבלה על גודל הקבוצה.',
+    ],
+    tiers: [
+      { min: 3, price: 449000, label: '3 משתתפים' },
+      { min: 4, price: 399000, label: '4 משתתפים' },
+      { min: 5, price: 379000, label: '5 משתתפים ומעלה' },
+    ],
+    minPeople: 3,
+    maxPeople: 20,
+    requestOnly: true,
+    addOns: [{ id: 'horses', name: 'רכיבה על סוסים' }],
+    addOnsNote: 'מחיר הרכיבה בתיאום מראש.',
+    pickup: 'נקודת מפגש לפי המיקום שלכם (נשלחת בוואטסאפ)',
+    bookAheadHours: 48,
+    duration: '24 שעות (לילה אחד)',
+    tags: ['לילה באוהל', 'מדורה', 'נהר'],
+    images: ['caldas-river-camping-medellin', 'caldas-river-clear-water-forest', 'caldas-river-eucalyptus-forest', 'caldas-hiking-trail-river-valley', 'caldas-river-waterfall-swimming', 'caldas-green-hills-blue-sky', 'caldas-mountain-forest-trees', 'andes-purple-flower-caldas'],
+    video: { name: 'caldas-river-camping-video', poster: 'caldas-river-stream-forest-video', title: 'הנהר בקלדס, איפה שישנים בטיול הקמפינג – וידאו' },
+    faq: [
+      { q: 'מה כלול ומה צריך להביא?', a: 'כלולים כרטיס האוטובוס, אוהל, מזרן, ארוחת צהריים ביום הראשון ומדריך דובר אנגלית. אתם מביאים תיק גב של 40 ליטר עמיד במים (חובה), ביגוד חם ללילה ופנס ראש אם יש.' },
+      { q: 'מה קורה אם יורד גשם?', a: 'ממשיכים. הטיול מתאים לעונות היבשות, אבל גם אז יכול לרדת גשם, אז כדאי לבוא מוכנים.' },
+      { q: 'צריך כושר?', a: 'רמת קושי קלה. יש הליכה של כשעה עם התיק על הגב.' },
+      { q: 'איך משלמים?', a: 'שולחים בקשה דרך האתר, ואני חוזר אליכם לאישור התאריך ולתיאום התשלום. לא מחויב כלום באתר.' },
+      ...commonFaq,
+    ],
   },
   {
     slug: 'green-west-medellin-day-trip',
