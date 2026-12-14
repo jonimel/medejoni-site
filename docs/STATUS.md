@@ -6,12 +6,12 @@
 - Forms email leads via Resend; referral tracking via Supabase; BOLD deposit links for fixed-price tours.
 
 ## Done recently (last commits on main)
+- #64 Caldas overnight river camping tour (caldas-river-overnight-camping), HE/EN/ES, 449/399/379k, request-only (`requestOnly` field, no Bold), bus ticket included. No illustration (Jonathan dropped it).
 - #60 Privacy page: mentions the WhatsApp AI assistant and Meta/Anthropic as providers.
 - #59 Santa Marta Tayrona tours: new prices (Cabo 239k, Super 249k, Cinto 229k, Cristal 219k), Bahía Concha removed.
 - #56/#57 Tours FAQ pickup answer and destinations subtitle made Colombia-wide (Hebrew + Spanish).
 
 ## Open (pull requests not merged)
-- Caldas overnight river camping tour (slug caldas-river-overnight-camping), HE/EN/ES, prices 449/399/379k (3/4/5+), request-only (new `requestOnly` field: no Bold), no group limit (counter up to 20), video. Waiting for Jonathan OK; illustration (Canva, labeled "להמחשה") pending his approval + full-size file.
 - Coffee Region: 3 private tours from Salento (Termales Santa Rosa, coffee farm + waterfall, Cocora + Salento; Filandia removed by Jonathan) + Salento destination page, HE/EN/ES. Photos in. Price ranges per person (request-only, no Bold): Termales 390k–490k, coffee farm 290k–390k, Cocora 350k–490k. Waiting for Jonathan OK to merge.
 - #61 Tour list for the WhatsApp bot (/tours.json).
 - #58 Super Tayrona: new photos, unique main image.
