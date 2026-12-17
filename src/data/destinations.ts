@@ -9,6 +9,8 @@ export interface Destination {
   intro: string;
   /** Destinations without tours yet show as "בקרוב" and get no page. */
   comingSoon?: boolean;
+  /** Heading for the tours list when "טיולים ב{name}" reads badly, e.g. a category name. */
+  toursTitle?: string;
   /** For destinations without a page yet: where the card links, and its caption. */
   link?: string;
   linkLabel?: string;
@@ -51,21 +53,13 @@ export const destinations: Destination[] = [
     ],
   },
   {
-    slug: 'jardin',
-    name: 'חרדין',
-    latin: 'Jardín',
-    image: 'jardin-mountains',
-    hero: 'jardin-antioquia-colombia',
-    intro: 'כפר קולוניאלי קסום בדרום אנטיוקיה, מוקף הרים, מפלים ומטעי קפה.',
-    bestTime: 'כל השנה. בעונת הגשמים (אפריל–מאי, אוקטובר–נובמבר) כדאי להצטייד במעיל.',
-  },
-  {
     slug: 'antioquia',
-    name: 'כפרי אנטיוקיה',
+    name: "עד 3 שעות ממדג'ין",
     latin: 'Antioquia',
     image: 'antioquia-countryside-colombia',
     hero: 'paragliding-medellin',
-    intro: 'טבע, נופים, חוות ואטרקציות אדרנלין, במרחק נסיעה קצרה מהעיר.',
+    toursTitle: "טיולים עד 3 שעות ממדג'ין",
+    intro: 'כפרים, טבע, נופים, חוות ואטרקציות אדרנלין באנטיוקיה, כולל העיירה הקסומה חרדין. הכל במרחק של עד 3 שעות נסיעה מהעיר.',
   },
   {
     slug: 'salento',

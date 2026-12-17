@@ -67,7 +67,7 @@ const ld = [
   </nav>
 
   <section id="tours" class="wrap section">
-    <h2 class="section-title">טיולים ב{dest.name}</h2>
+    <h2 class="section-title">{dest.toursTitle ?? `טיולים ב${dest.name}`}</h2>
     {list.length > 0 ? (
       <div class="tour-grid swipe-row">{list.map((t) => <TourCard tour={t} />)}</div>
     ) : (
@@ -121,7 +121,7 @@ const ld = [
   {related.length > 0 && (
     <section id="guides" class="bg-cream">
       <div class="wrap section">
-        <h2 class="section-title">מאמרים על {dest.name}</h2>
+        <h2 class="section-title">{dest.toursTitle ? 'מאמרים שיעזרו לבחור' : `מאמרים על ${dest.name}`}</h2>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px">
           {related.map((g) => (
             <a href={`/guides/${g.slug}/`} class="card" style="display:flex;gap:16px;align-items:center;background:#fff;border-radius:16px;padding:12px;text-decoration:none;color:inherit">

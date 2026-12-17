@@ -59,8 +59,7 @@ export const servicesEs: Service[] = services.map((s) => ({ ...s, ...es[s.id] })
 export const destNamesEs: Record<string, string> = {
   medellin: 'Medellín',
   guatape: 'Guatapé',
-  jardin: 'Jardín',
-  antioquia: 'Pueblos de Antioquia',
+  antioquia: 'A menos de 3 horas de Medellín',
   salento: 'Eje Cafetero (Salento)',
   cartagena: 'Cartagena',
   'santa-marta': 'Santa Marta',

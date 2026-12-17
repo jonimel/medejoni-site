@@ -38,6 +38,8 @@ const movedPages = {
   '/tours/tayrona-bahia-concha/': '/tours/tayrona-bahia-cinto/',
   '/en/tours/tayrona-bahia-concha/': '/en/tours/tayrona-bahia-cinto/',
   '/es/tours/tour-bahia-concha-tayrona/': '/es/tours/tour-bahia-cinto-tayrona/',
+  // Jardín became part of the "עד 3 שעות ממדג'ין" destination (Dec 2026).
+  '/destinations/jardin/': '/destinations/antioquia/',
 };
 
 const types = {
