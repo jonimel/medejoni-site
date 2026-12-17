@@ -33,6 +33,7 @@
 - Threads have no Railway access; Jonathan must click any Railway setting himself.
 
 ## Recent decisions (and why)
+- 2026-12-17: Category "עד 3 שעות ממדג'ין" renamed "מסביב למדג'ין" (EN "Around Medellín", ES "Alrededor de Medellín"), slug `antioquia` kept (Jonathan).
 - 2026-12-17: Río Claro tour: price range raised by 100k from Jonathan's 1.9M–2.9M (his words "תעלה ב100 אלף"); price goes down as the group grows (shown in notes + FAQ).
 - 2026-12-17: Jardín is no longer its own destination; it sits in the "עד 3 שעות ממדג'ין" category (Jonathan). Guatapé stays separate.
 - 2026-12-17: Price raise; 5+ people now one price on most Medellín private tours. Every price rounded to the NEAREST X9,000 (Jonathan), paragliding 230k stays.
