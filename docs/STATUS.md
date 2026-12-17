@@ -12,6 +12,7 @@
 - #56/#57 Tours FAQ pickup answer and destinations subtitle made Colombia-wide (Hebrew + Spanish).
 
 ## Open (pull requests not merged)
+- Price raise (Dec 17, Jonathan's numbers): Guatapé group 159, Nacional 229, Pablo 5+ 149, C13 139/129/119, Pablo+C13 5+ 169, Colombian 5+ 179, Paseo 5+ 169, Green West/IsraeLoco 179/159/149, Miradores 179/159/139, Minca fixed so group total never drops (jeep 389/269/209/169, cacao 239/169/129/109), all remaining prices rounded to nearest X9,000 (Cartagena, Coffee Region ranges, Amazon 2,499k–3,499k). Waiting for Jonathan OK to merge.
 - SEO fixes + new guide "Comuna 13 complete guide" (comuna-13-medellin-guide): priceValidUntil on tour offers, datePublished/dateModified + "עודכן" line on guides (new `published`/`updated` fields in guides.ts, keep `updated` current), 7 shorter tour titles with Latin names, Santa Marta description without Bahía Concha, spelling variants (מדיין). Draft PR, waiting for Jonathan.
 - Coffee Region: 3 private tours from Salento (Termales Santa Rosa, coffee farm + waterfall, Cocora + Salento; Filandia removed by Jonathan) + Salento destination page, HE/EN/ES. Photos in. Price ranges per person (request-only, no Bold): Termales 390k–490k, coffee farm 290k–390k, Cocora 350k–490k. Waiting for Jonathan OK to merge.
 - #61 Tour list for the WhatsApp bot (/tours.json).
@@ -30,6 +31,7 @@
 - Threads have no Railway access; Jonathan must click any Railway setting himself.
 
 ## Recent decisions (and why)
+- 2026-12-17: Price raise; 5+ people now one price on most Medellín private tours. Every price rounded to the NEAREST X9,000 (Jonathan), paragliding 230k stays.
 - 2026-12-17: SEO audit (report in project): tech base strong (PageSpeed 99/SEO 100); main lever = longer guides + new guides (plan: Comuna 13, Tayrona, after-army, Salento, Santa Marta...). One new guide per week.
 - 2026-12-14: Camping tour: prices rounded down to end in 9,000; request-only; includes tent, mattress, day-1 lunch, English guide; goes on in rain; bus ~1h with guide, meeting point by customer location; horses on request; no link to Paseo al Rio (Jonathan).
 - 2026-12-13: Coffee Region tours: private SUV max 4 (new `maxPeople` field), pickup Salento only, flexible times; Cocora includes guided walk + meal, horses extra; coffee farm no lunch, 30 min walk to waterfall; Termales entrance included.
