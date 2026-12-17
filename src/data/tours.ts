@@ -507,7 +507,7 @@ const allTours: Tour[] = [
     couples: true,
     title: 'יום קסום בחרדין',
     kind: 'private',
-    destination: 'jardin',
+    destination: 'antioquia',
     place: 'חרדין, אנטיוקיה',
     short: 'ג׳יפים, מערה ומפל, ורכיבה על סוסים בשקיעה, באחת העיירות היפות באנטיוקיה.',
     intro:

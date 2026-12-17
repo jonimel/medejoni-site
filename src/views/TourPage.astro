@@ -28,7 +28,7 @@ const LEs = {
   howGuide: 'Yo planeo y me encargo de cada detalle, y en el terreno te acompaña un guía local de mi confianza. Estoy disponible para ti por WhatsApp todo el día.',
   howNoGuide: 'Yo me encargo de la reserva y de cada detalle, y estoy disponible para ti por WhatsApp todo el día.',
   tiers: 'Precios según el tamaño del grupo', upTitle: '¿Quieren Guatapé solo para ustedes?', upText: 'En el tour privado tienen su propio conductor y guía, y pueden sumar motos de agua, wakeboard y esquí acuático.', upGo: 'Ver el tour privado →',
-  faqOf: (x: string) => `Preguntas frecuentes: ${x}`, more: 'Más tours en', moreLabel: 'Más sobre el destino:',
+  faqOf: (x: string) => `Preguntas frecuentes: ${x}`, more: 'Más tours:', moreLabel: 'Más sobre el destino:',
   book: 'Reserva', date: 'Fecha', ppl: 'Personas', fewer: 'Menos personas', more1: 'Más personas', minPpl: (n: number) => `Mínimo ${n} personas`,
   big: (n: number) => `¿Más de ${n} personas?`, bigWa: (x: string, n: number) => `Hola Yonatan, somos un grupo de más de ${n} para "${x}"`, talk: 'Escríbeme por WhatsApp',
   extras: 'Adicionales', agreed: 'A convenir', total: 'Total', bookBtn: 'Reservar', ask: 'Pregúntale a Yonatan', askWa: (x: string) => `Hola Yonatan, tengo una pregunta sobre "${x}"`,
@@ -45,7 +45,7 @@ const L = lang === 'es' ? LEs : lang === 'en'
       howGuide: 'I plan and take care of every detail, and in the field a local guide I trust is with you. I’m available to you on WhatsApp all day.',
       howNoGuide: 'I take care of the booking and every detail, and I’m available to you on WhatsApp all day.',
       tiers: 'Prices by group size', upTitle: 'Want Guatapé all to yourselves?', upText: 'The private trip has your own driver and guide, and you can add jet skis, wakeboarding and water skiing.', upGo: 'See the private trip →',
-      faqOf: (x: string) => `FAQ: ${x}`, more: 'More tours in', moreLabel: 'More about the destination:',
+      faqOf: (x: string) => `FAQ: ${x}`, more: 'More tours:', moreLabel: 'More about the destination:',
       book: 'Booking', date: 'Date', ppl: 'People', fewer: 'Fewer people', more1: 'More people', minPpl: (n: number) => `Minimum ${n} people`,
       big: (n: number) => `More than ${n} people?`, bigWa: (x: string, n: number) => `Hi Yonatan, we are a group of more than ${n} for "${x}"`, talk: 'Message me on WhatsApp',
       extras: 'Add-ons', agreed: 'On request', total: 'Total', bookBtn: 'Book now', ask: 'Ask Yonatan', askWa: (x: string) => `Hi Yonatan, I have a question about "${x}"`,
@@ -283,7 +283,7 @@ const booking = JSON.stringify({
         </div>
 
         <p class="more-links">
-          {L.moreLabel} <a href={intl ? lp(lang, `/tours/?dest=${dest.slug}`) : `/destinations/${dest.slug}/`}>{L.more}{intl ? ' ' : ''}{destName}</a>
+          {L.moreLabel} <a href={intl ? lp(lang, `/tours/?dest=${dest.slug}`) : `/destinations/${dest.slug}/`}>{intl ? `${L.more} ${destName}` : (dest.toursTitle ?? `${L.more}${destName}`)}</a>
           {relatedGuides.map((g) => <> · <a href={`/guides/${g.slug}/`}>{g.seoTitle ?? g.title}</a></>)}
         </p>
       </article>
