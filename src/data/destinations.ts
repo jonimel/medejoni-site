@@ -54,11 +54,11 @@ export const destinations: Destination[] = [
   },
   {
     slug: 'antioquia',
-    name: "עד 3 שעות ממדג'ין",
+    name: "מסביב למדג'ין",
     latin: 'Antioquia',
     image: 'antioquia-countryside-colombia',
     hero: 'paragliding-medellin',
-    toursTitle: "טיולים עד 3 שעות ממדג'ין",
+    toursTitle: "טיולים מסביב למדג'ין",
     intro: 'כפרים, טבע, נופים, חוות ואטרקציות אדרנלין באנטיוקיה, כולל העיירה הקסומה חרדין. הכל במרחק של עד 3 שעות נסיעה מהעיר.',
   },
   {
