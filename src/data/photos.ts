@@ -4,6 +4,12 @@
  * New photo: add a line here with a name that says what is in the photo.
  */
 export const photoAlt: Record<string, string> = {
+  'rio-claro-crystal-clear-river-rapids': "המים הצלולים של ריו קלארו, אנטיוקיה – הנהר השקוף בין הסלעים",
+  'rio-claro-marble-rocks-river': "סלעי השיש הלבנים לאורך ריו קלארו בג'ונגל של אנטיוקיה",
+  'rio-claro-green-river-jungle-antioquia': "נהר ירוק וצלול בג'ונגל בריו קלארו, 3 שעות ממדג'ין",
+  'rio-claro-nature-reserve-river-trees': "ריו קלארו בין עצי הג'ונגל – טיול 2 לילות ממדג'ין",
+  'rio-claro-river-day-trip-medellin': "הנהר בריו קלארו, אנטיוקיה – טיול זוגות ממדג'ין",
+  'rio-claro-river-video': "וידאו של הנהר השקוף בריו קלארו",
   'caldas-river-camping-medellin': "קמפינג לילה בנהר בקלדס ליד מדג'ין – נהר הרים צלול בין סלעים",
   'caldas-river-clear-water-forest': "נהר צלול ביער בקלדס, אנטיוקיה – טיול קמפינג ממדג'ין",
   'caldas-river-eucalyptus-forest': "נהר רחב בין עצי אקליפטוס בקלדס, אנטיוקיה",

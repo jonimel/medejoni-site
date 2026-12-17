@@ -17,6 +17,7 @@ export const esSlugs: Record<string, string> = {
   'chiva-rumbera': 'chiva-rumbera-medellin',
   'caldas-river-farm-day-trip': 'paseo-de-rio-caldas-antioquia',
   'caldas-river-overnight-camping': 'camping-de-una-noche-en-el-rio-caldas',
+  'rio-claro-2-nights-antioquia': 'rio-claro-antioquia-2-noches',
   'green-west-medellin-day-trip': 'tour-montanas-occidente-medellin',
   'amazon-jungle-leticia-4-days': 'tour-amazonas-leticia-4-dias',
   'termales-santa-rosa-de-cabal': 'termales-santa-rosa-de-cabal-desde-salento',

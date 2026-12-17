@@ -12,6 +12,7 @@
 - #56/#57 Tours FAQ pickup answer and destinations subtitle made Colombia-wide (Hebrew + Spanish).
 
 ## Open (pull requests not merged)
+- Río Claro tour (rio-claro-2-nights-antioquia, ES rio-claro-antioquia-2-noches), HE/EN/ES, in "עד 3 שעות ממדג'ין": 3 days / 2 nights, private, min 2, 1,999k–2,999k pp range (season + group size, request-only, no Bold), hotel + transport + English guide included; rafting, zipline, full board extra; badge "מומלץ לזוגות"; 5 photos + video from Jonathan. Cancellation "בתיאום מראש". Waiting for Jonathan OK to merge.
 - Jardín moved under the Antioquia destination, renamed "עד 3 שעות ממדג'ין" (EN "Up to 3 hours from Medellín", ES "A menos de 3 horas de Medellín"); /destinations/jardin/ page removed, 301 to /destinations/antioquia/ (server.mjs). URL slug `antioquia` kept for SEO. Waiting for Jonathan OK to merge.
 - Price raise (Dec 17, Jonathan's numbers): Guatapé group 159, Nacional 229, Pablo 5+ 149, C13 139/129/119, Pablo+C13 5+ 169, Colombian 5+ 179, Paseo 5+ 169, Green West/IsraeLoco 179/159/149, Miradores 179/159/139, Minca fixed so group total never drops (jeep 389/269/209/169, cacao 239/169/129/109), all remaining prices rounded to nearest X9,000 (Cartagena, Coffee Region ranges, Amazon 2,499k–3,499k). Waiting for Jonathan OK to merge.
 - SEO fixes + new guide "Comuna 13 complete guide" (comuna-13-medellin-guide): priceValidUntil on tour offers, datePublished/dateModified + "עודכן" line on guides (new `published`/`updated` fields in guides.ts, keep `updated` current), 7 shorter tour titles with Latin names, Santa Marta description without Bahía Concha, spelling variants (מדיין). Draft PR, waiting for Jonathan.
@@ -32,6 +33,7 @@
 - Threads have no Railway access; Jonathan must click any Railway setting himself.
 
 ## Recent decisions (and why)
+- 2026-12-17: Río Claro tour: price range raised by 100k from Jonathan's 1.9M–2.9M (his words "תעלה ב100 אלף"); price goes down as the group grows (shown in notes + FAQ).
 - 2026-12-17: Jardín is no longer its own destination; it sits in the "עד 3 שעות ממדג'ין" category (Jonathan). Guatapé stays separate.
 - 2026-12-17: Price raise; 5+ people now one price on most Medellín private tours. Every price rounded to the NEAREST X9,000 (Jonathan), paragliding 230k stays.
 - 2026-12-17: SEO audit (report in project): tech base strong (PageSpeed 99/SEO 100); main lever = longer guides + new guides (plan: Comuna 13, Tayrona, after-army, Salento, Santa Marta...). One new guide per week.
