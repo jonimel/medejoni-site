@@ -1,4 +1,4 @@
-# Status (updated 2026-12-14)
+# Status (updated 2026-12-17)
 
 ## Current state
 - Site is live at https://medejoni.com, auto-deploying from `main` on Railway.
@@ -12,6 +12,7 @@
 - #56/#57 Tours FAQ pickup answer and destinations subtitle made Colombia-wide (Hebrew + Spanish).
 
 ## Open (pull requests not merged)
+- SEO fixes + new guide "Comuna 13 complete guide" (comuna-13-medellin-guide): priceValidUntil on tour offers, datePublished/dateModified + "עודכן" line on guides (new `published`/`updated` fields in guides.ts, keep `updated` current), 7 shorter tour titles with Latin names, Santa Marta description without Bahía Concha, spelling variants (מדיין). Draft PR, waiting for Jonathan.
 - Coffee Region: 3 private tours from Salento (Termales Santa Rosa, coffee farm + waterfall, Cocora + Salento; Filandia removed by Jonathan) + Salento destination page, HE/EN/ES. Photos in. Price ranges per person (request-only, no Bold): Termales 390k–490k, coffee farm 290k–390k, Cocora 350k–490k. Waiting for Jonathan OK to merge.
 - #61 Tour list for the WhatsApp bot (/tours.json).
 - #58 Super Tayrona: new photos, unique main image.
@@ -29,6 +30,7 @@
 - Threads have no Railway access; Jonathan must click any Railway setting himself.
 
 ## Recent decisions (and why)
+- 2026-12-17: SEO audit (report in project): tech base strong (PageSpeed 99/SEO 100); main lever = longer guides + new guides (plan: Comuna 13, Tayrona, after-army, Salento, Santa Marta...). One new guide per week.
 - 2026-12-14: Camping tour: prices rounded down to end in 9,000; request-only; includes tent, mattress, day-1 lunch, English guide; goes on in rain; bus ~1h with guide, meeting point by customer location; horses on request; no link to Paseo al Rio (Jonathan).
 - 2026-12-13: Coffee Region tours: private SUV max 4 (new `maxPeople` field), pickup Salento only, flexible times; Cocora includes guided walk + meal, horses extra; coffee farm no lunch, 30 min walk to waterfall; Termales entrance included.
 - 2026-12-11: Added CLAUDE.md + this file to cut token use in future sessions.

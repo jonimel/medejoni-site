@@ -85,7 +85,9 @@ const startPrice = [...tour.tiers].sort((a, b) => b.min - a.min).find((x) => sta
 const startTxt = hasTiers(tour) && !tour.priceTo && startPrice !== price
   ? ({ he: `ל־${startN} משתתפים: ${formatCOP(startPrice)} לאדם`, en: `For ${startN} people: ${formatCOP(startPrice)} per person`, es: `Para ${startN} personas: ${formatCOP(startPrice)} por persona` }[lang])
   : '';
-const offerBase = { priceCurrency: 'COP', availability: 'https://schema.org/InStock', url: pageUrl, seller: org };
+// priceValidUntil: Google asks for it in Product snippets. One year from the build date (every deploy refreshes it).
+const priceValidUntil = new Date(Date.now() + 365 * 864e5).toISOString().slice(0, 10);
+const offerBase = { priceCurrency: 'COP', availability: 'https://schema.org/InStock', url: pageUrl, seller: org, priceValidUntil };
 // Guides that mention this tour (only finished ones), for internal links.
 const relatedGuides = intl ? [] : guides.filter((g) => !isDraft(g) && (g.tours?.includes(tour.slug) || g.sections.some((s) => s.tours?.includes(tour.slug))));
 const ld = [
