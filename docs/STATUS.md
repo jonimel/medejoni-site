@@ -12,6 +12,7 @@
 - #56/#57 Tours FAQ pickup answer and destinations subtitle made Colombia-wide (Hebrew + Spanish).
 
 ## Open (pull requests not merged)
+- New guide tayrona-park-guide (closures, land vs boat, beaches, which boat tour). Waiting for Jonathan's OK. Articles flow: one new guide a week, PR each, merge only after Jonathan approves.
 - SEO fixes + new guide "Comuna 13 complete guide" (comuna-13-medellin-guide): priceValidUntil on tour offers, datePublished/dateModified + "עודכן" line on guides (new `published`/`updated` fields in guides.ts, keep `updated` current), 7 shorter tour titles with Latin names, Santa Marta description without Bahía Concha, spelling variants (מדיין). Draft PR, waiting for Jonathan.
 - Coffee Region: 3 private tours from Salento (Termales Santa Rosa, coffee farm + waterfall, Cocora + Salento; Filandia removed by Jonathan) + Salento destination page, HE/EN/ES. Photos in. Price ranges per person (request-only, no Bold): Termales 390k–490k, coffee farm 290k–390k, Cocora 350k–490k. Waiting for Jonathan OK to merge.
 - #61 Tour list for the WhatsApp bot (/tours.json).
