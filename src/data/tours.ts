@@ -710,8 +710,8 @@ const allTours: Tour[] = [
       'רפטינג, אומגה ופנסיון מלא בתוספת תשלום. אפשר לסגור אותם מראש.',
       'השעות גמישות ונקבעות איתכם.',
     ],
-    tiers: [{ min: 1, price: 1999000, label: 'לאדם' }],
-    priceTo: 2999000,
+    tiers: [{ min: 1, price: 1499000, label: 'לאדם' }],
+    priceTo: 2499000,
     cancel: 'בתיאום מראש',
     minPeople: 2,
     addOns: [
