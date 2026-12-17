@@ -13,6 +13,9 @@ export interface Guide {
   markdown?: boolean;
   /** Tours this guide talks about (shown as cards at the end, and links the guide from those tours/destinations). */
   tours?: string[];
+  /** First published / last real content update (YYYY-MM-DD). Shown on the page and sent to Google. Update `updated` when the article changes. */
+  published?: string;
+  updated?: string;
   /** Questions shown at the end of the article and sent to Google as FAQPage. */
   faq?: { q: string; a: string }[];
   sections: { id: string; title: string; paragraphs: string[]; image?: string; tip?: string; tours?: string[] }[];
@@ -21,6 +24,8 @@ export interface Guide {
 export const guides: Guide[] = [
   {
     slug: 'colombia-two-week-itinerary',
+    published: '2026-11-02',
+    updated: '2026-12-02',
     title: 'מסלול טיול בקולומביה לשבועיים: ערים, קפה וחופים בלי לרוץ בין יעדים',
     seoTitle: "מסלול טיול לקולומביה לשבועיים: מדג'ין, קפה וחופים",
     sub: "מדג׳ין, גואטפה, אזור הקפה והקריביים",
@@ -38,6 +43,8 @@ export const guides: Guide[] = [
   },
   {
     slug: 'colombia-weather-best-time',
+    published: '2026-11-02',
+    updated: '2026-12-02',
     title: 'מתי הכי טוב לטוס לקולומביה? מזג אוויר וטמפרטורות לפי אזור',
     seoTitle: "מתי הכי טוב לטוס לקולומביה? מזג אוויר לפי חודשים",
     sub: 'עונות הגשם, חודש אחרי חודש, לפי אזור',
@@ -56,6 +63,8 @@ export const guides: Guide[] = [
   },
   {
     slug: 'colombia-money-budget',
+    published: '2026-11-02',
+    updated: '2026-12-02',
     title: 'כסף בקולומביה: איך משלמים וכמה כסף צריך לטיול?',
     seoTitle: "כמה כסף צריך לטיול בקולומביה? תקציב, מזומן ואשראי",
     sub: 'פזו, אשראי, כספומטים ובניית תקציב',
@@ -74,6 +83,8 @@ export const guides: Guide[] = [
   },
   {
     slug: 'guatape-group-or-private',
+    published: '2026-11-02',
+    updated: '2026-11-04',
     title: 'טיול לגואטפה: קבוצתי או פרטי, ומה לא לפספס',
     seoTitle: "טיול לגואטפה ממדג'ין: קבוצתי או פרטי?",
     sub: 'מה ההבדל, כמה זה עולה ומה כדאי לכם',
@@ -92,6 +103,8 @@ export const guides: Guide[] = [
   },
   {
     slug: 'things-to-do-in-medellin',
+    published: '2026-11-02',
+    updated: '2026-11-17',
     title: "מה עושים במדג'ין: המדריך המלא",
     seoTitle: "מה עושים במדג'ין: אטרקציות, שכונות וטיפים",
     sub: 'שכונות, תצפיות, כדורגל וחיי לילה',
@@ -103,7 +116,30 @@ export const guides: Guide[] = [
     sections: [],
   },
   {
+    slug: 'comuna-13-medellin-guide',
+    published: '2026-12-17',
+    updated: '2026-12-17',
+    title: "קומונה 13 במדג'ין: המדריך המלא לפני שמגיעים",
+    seoTitle: "קומונה 13 במדג'ין: היסטוריה, הגעה וטיפים",
+    sub: 'הסיפור, איך מגיעים, מתי, ביטחון, ועם מדריך או לבד',
+    image: 'comuna-13-medellin-view',
+    tag: 'מדריך עיר',
+    description: "קומונה 13 (Comuna 13) במדג'ין: הסיפור של השכונה, הגרפיטי והמדרגות הנעות, איך מגיעים, מתי כדאי, האם בטוח, ואם לבוא עם מדריך או לבד.",
+    markdown: true,
+    tours: ['comuna-13-tour', 'pablo-escobar-comuna-13', 'medellin-viewpoints-tour'],
+    faq: [
+      { q: 'האם קומונה 13 בטוחה לתיירים?', a: 'כן, באזור התיירותי ובשעות היום. הבעיה העיקרית היא כייסות, אז שומרים על הטלפון ולא נכנסים לסמטאות רחוק מאזור הגרפיטי.' },
+      { q: 'איך מגיעים לקומונה 13?', a: 'במטרו לתחנת סן חבייר (San Javier) ומשם אוטובוס קטן או מונית קצרה, במונית או אובר מאל פובלדו ולאורלס, או בסיור עם איסוף מהמלון.' },
+      { q: 'כמה זמן צריך בקומונה 13?', a: 'הסיבוב עצמו לוקח שעתיים עד שלוש. עם הנסיעות, אוכל וצילומים זה כמעט חצי יום.' },
+      { q: 'מתי הכי טוב לבקר בקומונה 13?', a: 'בבוקר ובאמצע השבוע. בסופי שבוע ובחגים יש הרבה אנשים ותורים במדרגות הנעות.' },
+      { q: 'צריך מדריך בקומונה 13?', a: 'לא חובה, אבל עם מדריך מקומי מבינים את הסיפור של השכונה ואת המשמעות של הגרפיטי, וגם לא צריך לדאוג לדרך.' },
+    ],
+    sections: [],
+  },
+  {
     slug: 'nature-near-medellin',
+    published: '2026-11-02',
+    updated: '2026-12-04',
     title: "מפלים, מערות וטבע ליד מדג'ין",
     sub: 'הטבע הכי יפה במרחק נסיעה מהעיר',
     image: 'cueva-del-esplendor-waterfall',
@@ -115,6 +151,8 @@ export const guides: Guide[] = [
   },
   {
     slug: 'colombia-safety-israelis',
+    published: '2026-11-02',
+    updated: '2026-12-02',
     title: 'האם בטוח לטייל בקולומביה? המדריך לישראלים',
     seoTitle: "האם בטוח בקולומביה? טיפים מישראלי שגר במדג'ין",
     sub: 'מה באמת צריך לדעת לפני שנוסעים',
@@ -134,6 +172,8 @@ export const guides: Guide[] = [
   },
   {
     slug: 'medellin-airport-transfer',
+    published: '2026-11-02',
+    updated: '2026-11-04',
     title: "משדה התעופה למדג'ין: הסעה, מונית או אוטובוס?",
     seoTitle: "משדה התעופה ריונגרו למדג'ין: הסעה או מונית",
     sub: 'שדה התעופה חוסה מריה קורדובה (MDE) בריונגרו',
@@ -145,6 +185,8 @@ export const guides: Guide[] = [
   },
   {
     slug: 'where-to-stay-medellin',
+    published: '2026-11-02',
+    updated: '2026-11-04',
     title: "איפה לישון במדג'ין: אל פובלדו, לאורלס או אנביגאדו?",
     seoTitle: "איפה לישון במדג'ין: פובלדו או לאורלס?",
     sub: 'השכונות הכי טובות לפי סוג המטייל',
@@ -156,6 +198,8 @@ export const guides: Guide[] = [
   },
   {
     slug: 'colombia-trip-over-50',
+    published: '2026-12-02',
+    updated: '2026-12-06',
     title: 'טיול לקולומביה בגיל 50 ומעלה: המדריך לטיול נוח, בטוח ובקצב שלכם',
     seoTitle: 'טיול לקולומביה בגיל 50+: מאורגן או פרטי?',
     sub: 'טיול מאורגן או פרטי, קצב, גובה, חיסונים וביטוח',
@@ -202,6 +246,8 @@ export const guides: Guide[] = [
   },
   {
     slug: 'colombia-vaccines-health',
+    published: '2026-12-02',
+    updated: '2026-12-02',
     title: 'חיסונים לקולומביה: קדחת צהובה, מלריה ומה לשאול במרפאת מטיילים',
     seoTitle: 'חיסונים לקולומביה וקדחת צהובה: המדריך',
     sub: 'מה השתנה ב־2025, ומה חשוב בגיל 60+',

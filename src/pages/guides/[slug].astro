@@ -13,6 +13,9 @@ const { guide } = Astro.props;
 const articles = import.meta.glob<{ Content: any; getHeadings: () => { depth: number; slug: string; text: string }[] }>('../../articles/*.md', { eager: true });
 const article = guide.markdown ? articles[`../../articles/${guide.slug}.md`] : undefined;
 const Content = article?.Content;
+// "Updated December 2026" under the author line (Google and readers both like a fresh date).
+const lastDate = guide.updated ?? guide.published;
+const updatedTxt = lastDate ? new Date(lastDate + 'T12:00:00Z').toLocaleDateString('he-IL', { month: 'long', year: 'numeric', timeZone: 'UTC' }) : '';
 const toc = article
   ? article.getHeadings().filter((h) => h.depth === 2).map((h) => ({ id: h.slug, title: h.text }))
   : guide.sections.map((s) => ({ id: s.id, title: s.title }));
@@ -31,6 +34,8 @@ const ld = [
     author: { '@type': 'Person', '@id': abs('/#yonatan'), name: 'Yonatan Milman', url: abs('/about/') },
     publisher: { '@id': abs('/#org') },
     inLanguage: 'he',
+    ...(guide.published ? { datePublished: guide.published } : {}),
+    ...(guide.updated ?? guide.published ? { dateModified: guide.updated ?? guide.published } : {}),
   },
   {
     '@context': 'https://schema.org',
@@ -59,7 +64,7 @@ if (guide.faq?.length) {
       <p style="font-size:20px;line-height:1.6;color:var(--text)">{guide.description}</p>
       <div style="display:flex;align-items:center;gap:12px">
         <img src={thumb('israeli-guide-medellin-yonatan')} alt="" style="width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:38% 45%" />
-        <span style="font-size:15px">נכתב על ידי <strong>{site.owner}</strong></span>
+        <span style="font-size:15px">נכתב על ידי <strong>{site.owner}</strong>{updatedTxt && <> · <time datetime={guide.updated ?? guide.published}>עודכן {updatedTxt}</time></>}</span>
       </div>
     </div>
     <div class="wrap" style="max-width:1100px;margin-top:24px">
