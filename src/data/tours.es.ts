@@ -807,6 +807,40 @@ const es: Record<string, TourText> = {
       ...commonFaq,
     ],
   },
+  'cartagena-sunset-cruise': {
+    title: 'Paseo en barco al atardecer en Cartagena',
+    badge: 'Ideal para parejas',
+    place: 'Bahía de Cartagena',
+    short: 'Dos horas en catamarán por la bahía de Cartagena, con el atardecer frente a los edificios, barra libre y un pasabocas.',
+    intro:
+      'La forma más bonita de cerrar un día en Cartagena. Subes al catamarán en el muelle de La Bodeguita, junto a la Ciudad Amurallada, y navegas dos horas por la bahía mientras el sol se esconde en el mar. A bordo hay barra libre con cocteles y bebidas sin alcohol y un pasabocas, y la vista cambia del atardecer a las luces de Bocagrande de noche. Un plan romántico, ideal para parejas.',
+    includes: ['Dos horas de recorrido por la bahía de Cartagena', 'Barra libre: kaypiguaro, vodka tonic, whisky', 'Bebidas sin alcohol: gaseosa, agua y soda', 'Un pasabocas por persona'],
+    excludes: ['Tasa portuaria de 18.000 COP por persona (se paga en el muelle)', 'Llegada al muelle'],
+    schedule: [
+      { title: 'Llegada al muelle La Bodeguita a las 4:10 p. m.', text: 'Puerta 4, junto a la Ciudad Amurallada.' },
+      { title: 'Embarque a las 5:10 p. m.' },
+      { title: 'Dos horas navegando por la bahía', text: 'Atardecer en el mar, barra libre y un pasabocas.' },
+      { title: 'Regreso al muelle a las 7:00 p. m.', text: 'Con las luces de la ciudad de noche.' },
+    ],
+    pickup: 'Punto de encuentro: muelle La Bodeguita, puerta 4 (llegas por tu cuenta)',
+    start: '4:10 p. m.',
+    end: '7:00 p. m.',
+    duration: 'Unas 3 horas (2 horas navegando)',
+    tags: ['Atardecer', 'Barra libre', 'Catamarán'],
+    highlights: ['Atardecer en el mar', 'Barra libre con cocteles', 'Vista a los edificios de Bocagrande', 'Sale todos los días'],
+    ages: 'Ideal para parejas y amigos',
+    bring: ['18.000 COP en efectivo para la tasa portuaria', 'Pasaporte o una copia', 'Una prenda ligera para la noche'],
+    goodToKnow: ['Sale todos los días.', 'No se permite fumar en el barco.', 'La tasa portuaria no está incluida y se paga en el muelle.'],
+    cancel: 'Hasta 24 horas antes',
+    faq: [
+      { q: '¿De dónde salimos?', a: 'Del muelle La Bodeguita, puerta 4, junto a la Ciudad Amurallada. Llega al muelle a las 4:10 p. m.' },
+      { q: '¿Qué incluye?', a: 'Dos horas de recorrido, barra libre con cocteles y bebidas sin alcohol, y un pasabocas por persona.' },
+      { q: '¿Qué no incluye?', a: 'La tasa portuaria de 18.000 COP por persona, que se paga en el muelle, y la llegada al muelle.' },
+      { q: '¿Qué días sale?', a: 'Todos los días.' },
+      { q: '¿Hasta cuándo puedo cancelar?', a: 'Puedes cancelar hasta 24 horas antes del paseo.' },
+      commonFaq[1],
+    ],
+  },
 };
 
 /** Spanish price-tier labels, built from the group sizes ("3 personas", "5–8 personas", "por persona"). */

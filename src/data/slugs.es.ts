@@ -31,6 +31,7 @@ export const esSlugs: Record<string, string> = {
   'minca-cacao-waterfall-tour': 'tour-cacao-minca-cascadas-marinka',
   'cartagena-cooking-class': 'clase-de-cocina-cartagena',
   'cartagena-isla-mangata-day-trip': 'pasadia-isla-mangata-cartagena',
+  'cartagena-sunset-cruise': 'paseo-atardecer-cartagena',
 };
 
 /** Hebrew section path → Spanish section path. */
