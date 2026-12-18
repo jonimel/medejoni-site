@@ -839,6 +839,42 @@ const en: Record<string, TourText> = {
       commonFaq[1],
     ],
   },
+  'islas-del-rosario-eco-hotel-day-trip': {
+    title: 'Islas del Rosario Eco-Hotel – Day Trip from Cartagena',
+    badge: 'For beach lovers',
+    place: 'Islas del Rosario, Cartagena',
+    short: 'A speedboat from Cartagena to an eco-hotel in the Rosario Islands: island-hopping views, lunch, a quiet beach and sun loungers.',
+    intro:
+      'A full day at an eco-hotel on an island in the Rosario archipelago, about 45 minutes by boat from Cartagena. Leave in the morning by speedboat, cruise past the islands and arrive at the hotel: white sand, calm turquoise water, sun loungers in the shade and a welcome drink. For lunch you pick one of 4 dishes (local fried fish, chicken, vegetarian or pizza), then relax, swim, play beach volleyball or visit the oceanarium. Back in Cartagena in the afternoon.',
+    includes: ['Round-trip speedboat', 'Welcome drink', 'Panoramic tour of the archipelago', 'Lunch (4 dishes to choose from) + soft drink', 'Sun loungers, towels, showers and restrooms', 'Transport to the oceanarium', 'Beach volleyball court and games area'],
+    excludes: ['Port tax 37,000 COP per person (paid at the dock)', 'Oceanarium entrance'],
+    schedule: [
+      { title: 'Meet at the dock in Cartagena at 7:30 AM', text: 'Check-in and port tax payment.' },
+      { title: 'Speedboat leaves around 8:10 AM', text: 'About 45 minutes, with a panoramic tour of the islands.' },
+      { title: 'A day at the eco-hotel', text: 'Welcome drink, beach, sun loungers, showers and towels.' },
+      { title: 'Lunch', text: 'Pick one of 4 dishes: fried mojarra fish, grilled chicken, vegetarian or pizza.' },
+      { title: 'Free time', text: 'Swimming, beach volleyball, games area or the oceanarium (entrance extra).' },
+      { title: 'Back in Cartagena around 3:00 PM' },
+    ],
+    pickup: 'Meeting point: a dock in Cartagena (sent with your booking)',
+    start: '7:30 AM',
+    end: 'around 3:00 PM',
+    duration: 'Full day',
+    tags: ['Speedboat', 'Lunch included', 'Eco-hotel beach'],
+    highlights: ['Eco-hotel on an island', 'Panoramic archipelago tour', 'Lunch of your choice', 'Beach and sun loungers'],
+    ages: 'Suitable for all ages',
+    bring: ['Swimsuit', 'Sunscreen and a hat', 'Passport or a copy', 'Cash for the port tax (37,000 COP per person)'],
+    goodToKnow: ['Times depend on the weather and sea conditions.', 'The port tax (37,000 COP per person) is paid at the dock and is not included.'],
+    faq: [
+      { q: 'What is included?', a: 'Round-trip boat, welcome drink, island tour, lunch with a soft drink, sun loungers, towels, showers and transport to the oceanarium.' },
+      { q: 'What is not included?', a: 'A port tax of 37,000 COP per person, paid at the dock, and the oceanarium entrance.' },
+      { q: 'Where do we leave from?', a: 'A dock in Cartagena. Arrive at 7:30 AM for check-in; the boat leaves around 8:10. I’ll send the exact spot with your booking.' },
+      { q: 'When do we get back?', a: 'Around 3:00 PM, depending on the weather and the sea.' },
+      { q: 'What is for lunch?', a: 'One of 4 dishes: a typical plate with fried mojarra fish, grilled chicken breast, vegetarian (rice with sautéed vegetables or pasta primavera) or pizza. With a soft drink.' },
+      { q: 'How do I pay?', a: 'Send a request through the site and I’ll get back to you to confirm the date and arrange payment. Nothing is charged on the site.' },
+      ...commonFaq,
+    ],
+  },
 };
 
 /** English price-tier labels, built from the group sizes ("3 people", "5–8 people", "per person"). */

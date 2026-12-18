@@ -116,6 +116,10 @@ export const tourSeo: Record<string, { title: string; description: string }> = {
     title: 'איסלה מנגטה – יום באי ליד קרטחנה',
     description: 'יום כיף באי ליד קרטחנה (קרטגנה): סירה מהירה לבייץ׳ קלאב איסלה מנגטה (Isla Mangata), ארוחת צהריים, די־ג׳יי, קיאק ושנורקל. 7:30 עד 16:00.',
   },
+  'islas-del-rosario-eco-hotel-day-trip': {
+    title: 'איי רוסריו – יום במלון אקולוגי מקרטחנה',
+    description: 'יום באיי רוסריו (Islas del Rosario) מקרטחנה: סירה מהירה, סיור בין האיים, ארוחת צהריים וחוף במלון אקולוגי. 7:30 עד 15:00.',
+  },
 };
 
 export const destinationSeo: Record<string, { title: string; description: string; h1Sub: string }> = {

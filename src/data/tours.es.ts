@@ -841,6 +841,42 @@ const es: Record<string, TourText> = {
       commonFaq[1],
     ],
   },
+  'islas-del-rosario-eco-hotel-day-trip': {
+    title: 'Ecohotel en Islas del Rosario – Pasadía desde Cartagena',
+    badge: 'Para amantes de la playa',
+    place: 'Islas del Rosario, Cartagena',
+    short: 'Lancha rápida desde Cartagena a un ecohotel en las Islas del Rosario: recorrido panorámico, almuerzo, playa tranquila y asoleadoras.',
+    intro:
+      'Un día completo en un ecohotel en una isla del archipiélago del Rosario, a unos 45 minutos en lancha desde Cartagena. Sales en la mañana en lancha rápida, haces un recorrido panorámico por las islas y llegas al hotel: arena blanca, agua turquesa y tranquila, asoleadoras a la sombra y una bebida de bienvenida. Al almuerzo eliges uno de 4 platos (mojarra frita, pollo, vegetariano o pizza), y luego descansas, nadas, juegas voley playa o vas al oceanario. Regreso a Cartagena en la tarde.',
+    includes: ['Lancha rápida ida y vuelta', 'Bebida de bienvenida', 'Recorrido panorámico por el archipiélago', 'Almuerzo (4 opciones) + bebida no alcohólica', 'Asoleadoras, toallas, duchas y baños', 'Transporte al oceanario', 'Cancha de voley playa y zona de juegos'],
+    excludes: ['Tasa portuaria de 37.000 COP por persona (se paga en el muelle)', 'Entrada al oceanario'],
+    schedule: [
+      { title: 'Encuentro en el muelle de Cartagena a las 7:30 a. m.', text: 'Registro y pago de la tasa portuaria.' },
+      { title: 'Salida en lancha rápida hacia las 8:10 a. m.', text: 'Unos 45 minutos, con recorrido panorámico por las islas.' },
+      { title: 'Un día en el ecohotel', text: 'Bebida de bienvenida, playa, asoleadoras, duchas y toallas.' },
+      { title: 'Almuerzo', text: 'Eliges uno de 4 platos: mojarra frita, pechuga a la plancha, vegetariano o pizza.' },
+      { title: 'Tiempo libre', text: 'Nadar, voley playa, zona de juegos u oceanario (entrada aparte).' },
+      { title: 'Regreso a Cartagena hacia las 3:00 p. m.' },
+    ],
+    pickup: 'Punto de encuentro: un muelle de Cartagena (te lo envío con la reserva)',
+    start: '7:30 a. m.',
+    end: 'hacia las 3:00 p. m.',
+    duration: 'Día completo',
+    tags: ['Lancha rápida', 'Almuerzo incluido', 'Playa en ecohotel'],
+    highlights: ['Ecohotel en una isla', 'Recorrido panorámico por el archipiélago', 'Almuerzo a elección', 'Playa y asoleadoras'],
+    ages: 'Para todas las edades',
+    bring: ['Traje de baño', 'Protector solar y gorra', 'Pasaporte o una copia', 'Efectivo para la tasa portuaria (37.000 COP por persona)'],
+    goodToKnow: ['Los horarios dependen del clima y del estado del mar.', 'La tasa portuaria (37.000 COP por persona) se paga en el muelle y no está incluida.'],
+    faq: [
+      { q: '¿Qué incluye?', a: 'Lancha ida y vuelta, bebida de bienvenida, recorrido por las islas, almuerzo con bebida no alcohólica, asoleadoras, toallas, duchas y transporte al oceanario.' },
+      { q: '¿Qué no incluye?', a: 'La tasa portuaria de 37.000 COP por persona, que se paga en el muelle, y la entrada al oceanario.' },
+      { q: '¿De dónde salimos?', a: 'De un muelle en Cartagena. Llegas a las 7:30 a. m. para el registro; la lancha sale hacia las 8:10. Te envío el lugar exacto con tu reserva.' },
+      { q: '¿A qué hora volvemos?', a: 'Hacia las 3:00 p. m., según el clima y el mar.' },
+      { q: '¿Qué hay de almuerzo?', a: 'Uno de 4 platos: bandeja típica con mojarra frita, pechuga a la plancha, vegetariano (arroz con vegetales salteados o pasta primavera) o pizza. Con bebida no alcohólica.' },
+      { q: '¿Cómo pago?', a: 'Envías una solicitud por la web y te respondo para confirmar la fecha y coordinar el pago. No se cobra nada en la web.' },
+      ...commonFaq,
+    ],
+  },
 };
 
 /** Spanish price-tier labels, built from the group sizes ("3 personas", "5–8 personas", "por persona"). */

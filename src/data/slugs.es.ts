@@ -32,6 +32,7 @@ export const esSlugs: Record<string, string> = {
   'cartagena-cooking-class': 'clase-de-cocina-cartagena',
   'cartagena-isla-mangata-day-trip': 'pasadia-isla-mangata-cartagena',
   'cartagena-sunset-cruise': 'paseo-atardecer-cartagena',
+  'islas-del-rosario-eco-hotel-day-trip': 'pasadia-islas-del-rosario-ecohotel',
 };
 
 /** Hebrew section path → Spanish section path. */
