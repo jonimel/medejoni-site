@@ -6,6 +6,7 @@
 - Forms email leads via Resend; referral tracking via Supabase; BOLD deposit links for fixed-price tours.
 
 ## Done recently (last commits on main)
+- #85 Islas del Rosario eco-hotel day trip (islas-del-rosario-eco-hotel-day-trip, ES pasadia-islas-del-rosario-ecohotel), HE/EN/ES, Cartagena, group, min 1, 489k pp (Jonathan raised from 479k), request-only, 48h ahead, badge "לאוהבי החופים", no kids price, port tax 37k not included, hotel/supplier not named, 7 photos from Jonathan. LIVE.
 - Río Claro tour (rio-claro-2-nights-antioquia, ES rio-claro-antioquia-2-noches), HE/EN/ES, in "עד 3 שעות ממדג'ין": 3 days / 2 nights, private, min 2, 1,499k–2,499k pp range (lowered by Jonathan after merge) (season + group size, request-only, no Bold), hotel + transport + English guide included; rafting, zipline, full board extra; badge "מומלץ לזוגות"; 5 photos + video from Jonathan. Cancellation "בתיאום מראש". LIVE (#81 + price fix).
 - #64 Caldas overnight river camping tour (caldas-river-overnight-camping), HE/EN/ES, 449/399/379k, request-only (`requestOnly` field, no Bold), bus ticket included. No illustration (Jonathan dropped it).
 - #60 Privacy page: mentions the WhatsApp AI assistant and Meta/Anthropic as providers.
@@ -13,7 +14,6 @@
 - #56/#57 Tours FAQ pickup answer and destinations subtitle made Colombia-wide (Hebrew + Spanish).
 
 ## Open (pull requests not merged)
-- Islas del Rosario eco-hotel day trip (islas-del-rosario-eco-hotel-day-trip, ES pasadia-islas-del-rosario-ecohotel), HE/EN/ES, Cartagena, group, min 1, 479k pp (supplier 430k +10%), request-only, 48h ahead, badge "לאוהבי החופים", no kids price, port tax 37k not included, hotel/supplier not named, 7 photos from Jonathan. Jonathan said do NOT publish yet: waiting for his OK to merge.
 - Jardín moved under the Antioquia destination, renamed "עד 3 שעות ממדג'ין" (EN "Up to 3 hours from Medellín", ES "A menos de 3 horas de Medellín"); /destinations/jardin/ page removed, 301 to /destinations/antioquia/ (server.mjs). URL slug `antioquia` kept for SEO. Waiting for Jonathan OK to merge.
 - Price raise (Dec 17, Jonathan's numbers): Guatapé group 159, Nacional 229, Pablo 5+ 149, C13 139/129/119, Pablo+C13 5+ 169, Colombian 5+ 179, Paseo 5+ 169, Green West/IsraeLoco 179/159/149, Miradores 179/159/139, Minca fixed so group total never drops (jeep 389/269/209/169, cacao 239/169/129/109), all remaining prices rounded to nearest X9,000 (Cartagena, Coffee Region ranges, Amazon 2,499k–3,499k). Waiting for Jonathan OK to merge.
 - SEO fixes + new guide "Comuna 13 complete guide" (comuna-13-medellin-guide): priceValidUntil on tour offers, datePublished/dateModified + "עודכן" line on guides (new `published`/`updated` fields in guides.ts, keep `updated` current), 7 shorter tour titles with Latin names, Santa Marta description without Bahía Concha, spelling variants (מדיין). Draft PR, waiting for Jonathan.
