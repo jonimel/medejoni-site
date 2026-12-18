@@ -1,4 +1,4 @@
-# Status (updated 2026-12-17)
+# Status (updated 2026-12-18)
 
 ## Current state
 - Site is live at https://medejoni.com, auto-deploying from `main` on Railway.
@@ -13,6 +13,7 @@
 - #56/#57 Tours FAQ pickup answer and destinations subtitle made Colombia-wide (Hebrew + Spanish).
 
 ## Open (pull requests not merged)
+- Islas del Rosario eco-hotel day trip (islas-del-rosario-eco-hotel-day-trip, ES pasadia-islas-del-rosario-ecohotel), HE/EN/ES, Cartagena, group, min 1, 479k pp (supplier 430k +10%), request-only, 48h ahead, badge "לאוהבי החופים", no kids price, port tax 37k not included, hotel/supplier not named, 7 photos from Jonathan. Jonathan said do NOT publish yet: waiting for his OK to merge.
 - Jardín moved under the Antioquia destination, renamed "עד 3 שעות ממדג'ין" (EN "Up to 3 hours from Medellín", ES "A menos de 3 horas de Medellín"); /destinations/jardin/ page removed, 301 to /destinations/antioquia/ (server.mjs). URL slug `antioquia` kept for SEO. Waiting for Jonathan OK to merge.
 - Price raise (Dec 17, Jonathan's numbers): Guatapé group 159, Nacional 229, Pablo 5+ 149, C13 139/129/119, Pablo+C13 5+ 169, Colombian 5+ 179, Paseo 5+ 169, Green West/IsraeLoco 179/159/149, Miradores 179/159/139, Minca fixed so group total never drops (jeep 389/269/209/169, cacao 239/169/129/109), all remaining prices rounded to nearest X9,000 (Cartagena, Coffee Region ranges, Amazon 2,499k–3,499k). Waiting for Jonathan OK to merge.
 - SEO fixes + new guide "Comuna 13 complete guide" (comuna-13-medellin-guide): priceValidUntil on tour offers, datePublished/dateModified + "עודכן" line on guides (new `published`/`updated` fields in guides.ts, keep `updated` current), 7 shorter tour titles with Latin names, Santa Marta description without Bahía Concha, spelling variants (מדיין). Draft PR, waiting for Jonathan.
