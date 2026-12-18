@@ -1,4 +1,4 @@
-# Status (updated 2026-12-17)
+# Status (updated 2026-12-18)
 
 ## Current state
 - Site is live at https://medejoni.com, auto-deploying from `main` on Railway.
@@ -6,6 +6,7 @@
 - Forms email leads via Resend; referral tracking via Supabase; BOLD deposit links for fixed-price tours.
 
 ## Done recently (last commits on main)
+- #85 Islas del Rosario eco-hotel day trip (islas-del-rosario-eco-hotel-day-trip, ES pasadia-islas-del-rosario-ecohotel), HE/EN/ES, Cartagena, group, min 1, 489k pp (Jonathan raised from 479k), request-only, 48h ahead, badge "לאוהבי החופים", no kids price, port tax 37k not included, hotel/supplier not named, 7 photos from Jonathan. LIVE.
 - Río Claro tour (rio-claro-2-nights-antioquia, ES rio-claro-antioquia-2-noches), HE/EN/ES, in "עד 3 שעות ממדג'ין": 3 days / 2 nights, private, min 2, 1,499k–2,499k pp range (lowered by Jonathan after merge) (season + group size, request-only, no Bold), hotel + transport + English guide included; rafting, zipline, full board extra; badge "מומלץ לזוגות"; 5 photos + video from Jonathan. Cancellation "בתיאום מראש". LIVE (#81 + price fix).
 - #64 Caldas overnight river camping tour (caldas-river-overnight-camping), HE/EN/ES, 449/399/379k, request-only (`requestOnly` field, no Bold), bus ticket included. No illustration (Jonathan dropped it).
 - #60 Privacy page: mentions the WhatsApp AI assistant and Meta/Anthropic as providers.
