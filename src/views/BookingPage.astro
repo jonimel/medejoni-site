@@ -28,7 +28,7 @@ const L = lang === 'es'
       hotel: 'Nombre del hotel o dirección de recogida', notes: 'Notas', confirm: 'Confirmar y enviar',
       howT: '¿Cómo funciona?', howX: 'Después de enviar, pagas con tarjeta de crédito en la página de pago segura de Bold: un anticipo del 40% (el resto en Colombia, en efectivo o al guía) o el valor total. A lo que pagas con tarjeta se le suma una comisión del 5%. Yonatan te escribe para confirmar disponibilidad, casi siempre el mismo día.',
       payOpt: '¿Cómo quieres pagar?', optDep: 'Anticipo del 40% ahora y el resto en efectivo en Colombia', optFull: 'Valor total ahora',
-      agree1: 'Leí y acepto los ', terms: 'términos de reserva y cancelación', and: ' y la ', privacy: 'política de privacidad', agree2: '. Cancelación hasta 12 horas antes del tour.',
+      agree1: 'Leí y acepto los ', terms: 'términos de reserva y cancelación', and: ' y la ', privacy: 'política de privacidad', agree2: '. Cancelación hasta 24 horas antes del tour.',
       send: 'Enviar reserva', doneT: '¡Reserva recibida!', thanks: 'Gracias', doneX: '. Yonatan te escribe muy pronto para confirmar la reserva.',
       payT: 'Para reservar tu fecha, paga el anticipo:', payTFull: 'Para reservar tu fecha, paga ahora:', payDep: 'Anticipo (40%)', payFull: 'Precio del tour', payFee: 'Comisión de tarjeta (5%)', payNow: 'A pagar ahora', payRest: 'Saldo en Colombia (efectivo o al guía)',
       payBtn: 'Pagar el anticipo con tarjeta', payBtnFull: 'Pagar con tarjeta', payNote: 'El pago se hace en la página segura de Bold. El cobro es en pesos colombianos y tu banco hace la conversión.',
@@ -38,6 +38,7 @@ const L = lang === 'es'
       rangeNote: 'Estimado en pesos colombianos (COP). Yonatan confirma el precio final después de reservar.',
       reqHow: 'Este viaje se reserva por solicitud. Después de enviar, Yonatan te escribe para confirmar la fecha y coordinar el pago. No se cobra nada ahora.',
       reqNote: 'Precios en pesos colombianos (COP). El pago se coordina con Yonatan después de reservar.',
+      quoteTotal: 'Cotización', sendQuote: 'Pedir cotización', doneQ: '¡Solicitud recibida!', doneXQ: '. Yonatan te escribe muy pronto con la cotización.',
     }
   : lang === 'en'
   ? {
@@ -48,7 +49,7 @@ const L = lang === 'es'
       hotel: 'Hotel name or pickup address', notes: 'Notes', confirm: 'Confirm and send',
       howT: 'How does it work?', howX: 'After sending, you pay by credit card on Bold’s secure payment page: a 40% deposit (the rest in Colombia, in cash or to the guide) or the full amount. A 5% card fee is added to what you pay by card. Yonatan gets back to you to confirm availability, usually the same day.',
       payOpt: 'How would you like to pay?', optDep: 'Deposit of 40% now, the rest in cash in Colombia', optFull: 'Full amount now',
-      agree1: 'I have read and agree to the ', terms: 'booking and cancellation terms', and: ' and the ', privacy: 'privacy policy', agree2: '. Cancellation up to 12 hours before the tour.',
+      agree1: 'I have read and agree to the ', terms: 'booking and cancellation terms', and: ' and the ', privacy: 'privacy policy', agree2: '. Cancellation up to 24 hours before the tour.',
       send: 'Send booking', doneT: 'Booking received!', thanks: 'Thank you', doneX: '. Yonatan will get back to you soon to confirm the booking.',
       payT: 'To hold your date, pay the deposit:', payTFull: 'To hold your date, pay now:', payDep: 'Deposit (40%)', payFull: 'Trip price', payFee: 'Card fee (5%)', payNow: 'To pay now', payRest: 'Balance in Colombia (cash or to the guide)',
       payBtn: 'Pay the deposit by card', payBtnFull: 'Pay by card', payNote: 'Payment is made on Bold’s secure page. You are charged in Colombian pesos and your bank converts the amount.',
@@ -58,6 +59,7 @@ const L = lang === 'es'
       rangeNote: 'Estimate in Colombian pesos (COP). Yonatan confirms the final price after you book.',
       reqHow: 'This trip is booked by request. After you send, Yonatan gets back to you to confirm the date and arrange payment. Nothing is charged now.',
       reqNote: 'Prices in Colombian pesos (COP). Payment is arranged with Yonatan after you book.',
+      quoteTotal: 'Price quote', sendQuote: 'Request a price quote', doneQ: 'Request received!', doneXQ: '. Yonatan will get back to you soon with a price quote.',
     }
   : {
       title: 'הזמנת טיול', desc: 'השלמת הזמנה לטיול בקולומביה עם Medejoni.', h1: 'השלמת הזמנה', steps: 'שלבי ההזמנה',
@@ -67,7 +69,7 @@ const L = lang === 'es'
       hotel: 'שם המלון או כתובת לאיסוף', notes: 'הערות', confirm: 'אישור ושליחה',
       howT: 'איך זה עובד?', howX: 'אחרי השליחה משלמים בכרטיס אשראי, בדף התשלום המאובטח של Bold: מקדמה של 40% (את היתרה משלמים בקולומביה, במזומן או למדריך) או את כל הסכום. על מה שמשולם באשראי נוספת עמלה של 5%. יונתן חוזר אליכם לאישור זמינות, בדרך כלל באותו יום.',
       payOpt: 'איך תרצו לשלם?', optDep: 'מקדמה של 40% עכשיו, והיתרה במזומן בקולומביה', optFull: 'תשלום מלא עכשיו',
-      agree1: 'קראתי ואני מסכים/ה ל', terms: 'תנאי ההזמנה והביטול', and: ' ול', privacy: 'מדיניות הפרטיות', agree2: '. ביטול עד 12 שעות לפני הטיול.',
+      agree1: 'קראתי ואני מסכים/ה ל', terms: 'תנאי ההזמנה והביטול', and: ' ול', privacy: 'מדיניות הפרטיות', agree2: '. ביטול עד 24 שעות לפני הטיול.',
       send: 'שליחת ההזמנה', doneT: 'ההזמנה התקבלה!', thanks: 'תודה', doneX: '. יונתן יחזור אליכם בהקדם לאישור ההזמנה.',
       payT: 'כדי לשריין את התאריך, משלמים מקדמה:', payTFull: 'כדי לשריין את התאריך, משלמים עכשיו:', payDep: 'מקדמה (40%)', payFull: 'מחיר הטיול', payFee: 'עמלת אשראי (5%)', payNow: 'לתשלום עכשיו', payRest: 'יתרה בקולומביה (מזומן או למדריך)',
       payBtn: 'לתשלום המקדמה באשראי', payBtnFull: 'לתשלום באשראי', payNote: 'התשלום מתבצע בדף המאובטח של Bold. החיוב בפסו קולומביאני, והבנק שלכם ימיר לשקלים.',
@@ -77,6 +79,7 @@ const L = lang === 'es'
       rangeNote: 'הערכה בפסו (COP). יונתן מאשר את המחיר הסופי אחרי ההזמנה.',
       reqHow: 'את הטיול הזה מזמינים בבקשה. אחרי השליחה יונתן חוזר אליכם לאישור התאריך ולתיאום התשלום. שום דבר לא מחויב עכשיו.',
       reqNote: 'המחירים בפסו (COP). התשלום מתואם מול יונתן אחרי ההזמנה.',
+      quoteTotal: 'הצעת מחיר', sendQuote: 'שליחת בקשה להצעת מחיר', doneQ: 'הבקשה התקבלה!', doneXQ: '. יונתן יחזור אליכם בהקדם עם הצעת מחיר.',
     };
 ---
 <Base lang={lang} title={L.title} description={L.desc} noindex bodyClass="no-wa-float">
@@ -144,15 +147,15 @@ const L = lang === 'es'
           <label class="check"><input type="checkbox" required data-terms /><span>{L.agree1}<a href={lp(lang, '/terms/')} target="_blank" rel="noopener">{L.terms}</a>{L.and}<a href={lp(lang, '/privacy/')} target="_blank" rel="noopener">{L.privacy}</a>{L.agree2}</span></label>
           <div class="nav-row">
             <button type="button" class="btn btn-outline" data-back>{L.back}</button>
-            <button type="submit" class="btn btn-yellow" data-submit>{L.send}</button>
+            <button type="submit" class="btn btn-yellow" data-submit data-q data-t-std={L.send} data-t-q={L.sendQuote}>{L.send}</button>
           </div>
           <p class="err" data-err role="alert" hidden></p>
         </fieldset>
 
         <div class="done" data-done hidden tabindex="-1">
           <span class="done-icon" aria-hidden="true">✓</span>
-          <h2>{L.doneT}</h2>
-          <p>{L.thanks} <span data-done-name></span>{L.doneX}</p>
+          <h2 data-q data-t-std={L.doneT} data-t-q={L.doneQ}>{L.doneT}</h2>
+          <p>{L.thanks} <span data-done-name></span><span data-q data-t-std={L.doneX} data-t-q={L.doneXQ}>{L.doneX}</span></p>
           <div class="pay" data-pay hidden>
             <strong data-pay-title data-t-dep={L.payT} data-t-full={L.payTFull}>{L.payT}</strong>
             <dl class="pay-lines">
@@ -174,10 +177,10 @@ const L = lang === 'es'
       <aside class="summary" aria-label={L.summary}>
         <img data-s-img alt="" />
         <div class="s-body">
-          <strong data-s-title style="font-size:19px"></strong>
+          <strong data-s-title style="font-size:20px"></strong>
           <span data-s-meta style="color:var(--muted)"></span>
           <ul data-s-lines></ul>
-          <div class="s-total" aria-live="polite"><span>{L.totalPay}</span><strong class="ltr" data-s-total></strong></div>
+          <div class="s-total" aria-live="polite"><span data-q data-t-std={L.totalPay} data-t-q={L.quoteTotal}>{L.totalPay}</span><strong class="ltr" data-s-total></strong></div>
           <small class="s-note" style="color:var(--muted)" data-s-note data-t-std={L.copNote} data-t-range={L.rangeNote} data-t-req={L.reqNote}>{L.copNote}</small>
           <button type="button" class="s-edit" data-s-edit hidden>{L.edit}</button>
         </div>
@@ -187,7 +190,8 @@ const L = lang === 'es'
 </Base>
 
 <style>
-  .summary.is-range [data-s-total] { font-size: 19px; white-space: nowrap; }
+  .summary.is-range [data-s-total] { font-size: 17px; white-space: nowrap; }
+  .summary.is-range .s-total { flex-direction: column; align-items: flex-start; gap: 2px; }
   .pay { display: flex; flex-direction: column; gap: 12px; border: 2px solid var(--yellow); border-radius: 16px; padding: 18px; margin: 8px auto 4px; max-width: 460px; text-align: start; }
   .pay[hidden] { display: none; }
   .b-form fieldset.pay-opt { border: 0; padding: 0; gap: 4px; animation: none; }
@@ -198,7 +202,7 @@ const L = lang === 'es'
   .pay-lines { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 0; }
   .pay-lines dd { margin: 0; text-align: end; }
   .pay-btn { justify-content: center; }
-  .pay-ils { display: block; color: var(--muted); font-size: 14px; }
+  .pay-ils { display: block; color: var(--muted); font-size: 15px; }
   .pay-ils:empty { display: none; }
   .pay small { color: var(--muted); }
   .b-wrap { padding-top: 32px; padding-bottom: 72px; }
@@ -213,7 +217,7 @@ const L = lang === 'es'
   .b-layout { display: grid; grid-template-columns: 1fr 360px; gap: 40px; align-items: start; }
   .b-form fieldset { min-width: 0; border: 1px solid var(--line); border-radius: 20px; padding: 24px; margin: 0; display: flex; flex-direction: column; gap: 16px; animation: fade 300ms ease; }
   .b-form fieldset[hidden] { display: none; }
-  .b-form legend { font-size: 22px; font-weight: 700; padding: 0 6px; }
+  .b-form legend { font-size: 24px; font-weight: 700; padding: 0 6px; }
   @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
   :global(.f) { display: flex; flex-direction: column; gap: 6px; font-weight: 600; flex: 1; min-width: 0; }
   :global(.f input), :global(.f select), :global(.f textarea) { min-height: 48px; border: 1px solid var(--line-strong); border-radius: 12px; padding: 10px 12px; font: inherit; font-weight: 400; background: #fff; }
@@ -222,17 +226,17 @@ const L = lang === 'es'
   .row { display: flex; gap: 16px; flex-wrap: wrap; }
   .row .f { flex: 1 1 200px; }
   .nav-row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-  .check { display: flex; gap: 10px; align-items: flex-start; min-height: 48px; font-size: 16px; cursor: pointer; }
+  .check { display: flex; gap: 10px; align-items: flex-start; min-height: 48px; font-size: 17px; cursor: pointer; }
   .check input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--yellow-dark); flex: 0 0 auto; }
   .note { background: var(--cream); border-inline-start: 5px solid var(--yellow); border-radius: 12px; padding: 14px 18px; display: flex; flex-direction: column; gap: 4px; line-height: 1.6; }
-  .review { display: grid; grid-template-columns: auto 1fr; gap: 8px 20px; margin: 0; font-size: 16px; }
+  .review { display: grid; grid-template-columns: auto 1fr; gap: 8px 20px; margin: 0; font-size: 17px; }
   .review :global(dt) { color: var(--muted); }
   .review :global(dd) { margin: 0; font-weight: 600; }
   .err { color: var(--red); font-weight: 600; }
   .done { border: 1px solid var(--line); border-radius: 20px; padding: 40px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; animation: fade 300ms ease; }
   .done[hidden] { display: none; }
-  .done h2 { font-size: 30px; }
-  .done p { font-size: 18px; line-height: 1.6; color: var(--text); max-width: 460px; }
+  .done h2 { font-size: 28px; }
+  .done p { font-size: 17px; line-height: 1.6; color: var(--text); max-width: 460px; }
   .done-icon { width: 72px; height: 72px; border-radius: 50%; background: var(--ok-bg); color: var(--ok); font-size: 36px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
   :global(.addon-list) { display: flex; flex-direction: column; gap: 4px; }
   :global(.addon-list label) { display: flex; align-items: center; gap: 10px; min-height: 48px; cursor: pointer; }
@@ -257,7 +261,7 @@ const L = lang === 'es'
     .s-body { padding: 12px 14px; gap: 2px; flex: 1; min-width: 0; }
     .s-body ul, .s-note { display: none; }
     .s-total { margin-top: 4px; padding-top: 6px; }
-    .s-total strong { font-size: 19px; }
+    .s-total strong { font-size: 20px; }
     .b-form fieldset { padding: 18px 16px; }
     .stepper li { font-size: 13px; padding: 8px; gap: 6px; }
     .stepper li span { width: 24px; height: 24px; }
@@ -328,7 +332,7 @@ const L = lang === 'es'
         });
         l.append(cb, ` ${a.name} `);
         const s = document.createElement('span');
-        s.style.cssText = 'margin-inline-start:auto;color:var(--muted);font-size:14px';
+        s.style.cssText = 'margin-inline-start:auto;color:var(--muted);font-size:15px';
         s.textContent = a.price ? `+${a.price.toLocaleString('en-US')} ${tr('לאדם', 'per person', 'por persona')}` : tr('מחיר בתיאום', 'Price on request', 'Precio a convenir');
         l.append(s);
         fs.append(l);
@@ -359,6 +363,8 @@ const L = lang === 'es'
     const po = form.querySelector<HTMLFieldSetElement>('.pay-opt')!;
     po.hidden = on || req;
     root.querySelector('.summary')!.classList.toggle('is-range', on);
+    // Range-priced and request-only trips are a price quote, not a payment.
+    root.querySelectorAll<HTMLElement>('[data-q]').forEach((el) => (el.textContent = ((on || req) ? el.dataset.tQ : el.dataset.tStd) ?? ''));
     // Disabled radios are not sent, so the lead email shows no payment choice.
     po.querySelectorAll<HTMLInputElement>('input').forEach((i) => (i.disabled = on || req));
   }
@@ -410,9 +416,9 @@ const L = lang === 'es'
     const { t, n, extras, total, totalTo } = totals();
     const fd = new FormData(form);
     const k = tr(
-      ['טיול', 'תאריך', 'משתתפים', 'תוספות', 'ללא', 'שם', 'טלפון', 'סה״כ', 'מקדמה עכשיו (40% + 5% עמלה)', 'יתרה בקולומביה', 'לתשלום עכשיו (כולל 5% עמלה)'],
-      ['Tour', 'Date', 'People', 'Add-ons', 'None', 'Name', 'Phone', 'Total', 'Deposit now (40% + 5% fee)', 'Balance in Colombia', 'To pay now (incl. 5% fee)'],
-      ['Tour', 'Fecha', 'Personas', 'Adicionales', 'Ninguno', 'Nombre', 'Teléfono', 'Total', 'Anticipo ahora (40% + 5% de comisión)', 'Saldo en Colombia', 'A pagar ahora (incl. 5% de comisión)'],
+      ['טיול', 'תאריך', 'משתתפים', 'תוספות', 'ללא', 'שם', 'טלפון', t.to || t.req ? 'הצעת מחיר' : 'סה״כ', 'מקדמה עכשיו (40% + 5% עמלה)', 'יתרה בקולומביה', 'לתשלום עכשיו (כולל 5% עמלה)'],
+      ['Tour', 'Date', 'People', 'Add-ons', 'None', 'Name', 'Phone', t.to || t.req ? 'Price quote' : 'Total', 'Deposit now (40% + 5% fee)', 'Balance in Colombia', 'To pay now (incl. 5% fee)'],
+      ['Tour', 'Fecha', 'Personas', 'Adicionales', 'Ninguno', 'Nombre', 'Teléfono', t.to || t.req ? 'Cotización' : 'Total', 'Anticipo ahora (40% + 5% de comisión)', 'Saldo en Colombia', 'A pagar ahora (incl. 5% de comisión)'],
     );
     const rows: [string, string][] = [
       [k[0], t.title], [k[1], dateWords()], [k[2], String(n)],
@@ -436,7 +442,8 @@ const L = lang === 'es'
       const dt = document.createElement('dt'); dt.textContent = key;
       const dd = document.createElement('dd');
       // Phone numbers stay left-to-right, so "+972..." doesn't show as "972...+" in Hebrew.
-      if (key === k[6]) { const b = document.createElement('bdi'); b.dir = 'ltr'; b.textContent = v; dd.append(b); } else dd.textContent = v;
+      // Phone numbers and prices too (a price range would otherwise show reversed).
+      if (key === k[6] || /\d.*COP/.test(v)) { const b = document.createElement('bdi'); b.dir = 'ltr'; b.textContent = v; dd.append(b); } else dd.textContent = v;
       dl.append(dt, dd);
     });
   }
@@ -539,7 +546,7 @@ const L = lang === 'es'
       err.hidden = false;
     } finally {
       btn.disabled = false;
-      btn.textContent = tr('שליחת ההזמנה', 'Send booking', 'Enviar reserva');
+      btn.textContent = (t.to || t.req ? btn.dataset.tQ : btn.dataset.tStd) ?? '';
     }
   });
 

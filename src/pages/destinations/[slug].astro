@@ -110,7 +110,7 @@ const ld = [
       <div class="when">
         <div>
           <h2 style="font-size:32px;margin-bottom:12px">מתי לטוס ל{dest.name}?</h2>
-          <p style="font-size:18px;line-height:1.7;color:var(--text)">{dest.bestTime}</p>
+          <p style="font-size:17px;line-height:1.7;color:var(--text)">{dest.bestTime}</p>
           <a href={waLink(`היי יונתן, אני מתכנן טיול ל${dest.name}`)} class="btn btn-yellow" style="margin-top:20px" target="_blank" rel="noopener">תכננו איתי את הטיול</a>
         </div>
         <img src={img(dest.image)} alt={alt(dest.image)} loading="lazy" sizes="(max-width: 900px) 100vw, 50vw" />
@@ -126,7 +126,7 @@ const ld = [
           {related.map((g) => (
             <a href={`/guides/${g.slug}/`} class="card" style="display:flex;gap:16px;align-items:center;background:#fff;border-radius:16px;padding:12px;text-decoration:none;color:inherit">
               <img src={thumb(g.image)} alt="" loading="lazy" style="flex:none;width:110px;height:90px;object-fit:cover;border-radius:12px" />
-              <span style="display:flex;flex-direction:column;gap:4px"><strong style="font-size:18px">{g.title}</strong><span style="color:var(--link);font-weight:600">לקריאה ←</span></span>
+              <span style="display:flex;flex-direction:column;gap:4px"><strong style="font-size:17px">{g.title}</strong><span style="color:var(--link);font-weight:600">לקריאה ←</span></span>
             </a>
           ))}
         </div>
@@ -161,7 +161,7 @@ const ld = [
   .hl .num { font-size: 40px; font-weight: 800; color: var(--yellow); -webkit-text-stroke: 1px var(--ink); }
   .hl strong { font-size: 20px; }
   .hl span:last-child { color: var(--muted); }
-  .soon { background: var(--cream); border-radius: 20px; padding: 32px 24px; text-align: center; display: flex; flex-direction: column; gap: 18px; font-size: 18px; line-height: 1.6; }
+  .soon { background: var(--cream); border-radius: 20px; padding: 32px 24px; text-align: center; display: flex; flex-direction: column; gap: 18px; font-size: 17px; line-height: 1.6; }
   .gal { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 220px; gap: 12px; }
   .gal img { width: 100%; height: 100%; object-fit: cover; border-radius: 18px; border: 5px solid #fff; box-shadow: 0 6px 18px rgba(20, 27, 45, 0.12); }
   .gal img:nth-child(1) { grid-row: span 2; }

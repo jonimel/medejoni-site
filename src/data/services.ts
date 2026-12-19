@@ -49,7 +49,7 @@ export const services: Service[] = [
     intro:
       'עוברים עיר? נסיעה פרטית מדלת לדלת, עם נהג מקומי שמכיר את הדרך. אפשר לעצור בדרך לנוף, לאוכל או לאטרקציה.',
     points: ['מדלת לדלת, מהמלון למלון', 'עצירות בדרך לפי בקשה', 'מחיר סגור מראש', 'תיאום אישי מול יונתן'],
-    image: 'coffee-valley-colombia-cocora',
+    image: 'san-pedro-de-los-milagros-green-valley',
     icon: 'swap',
     formTitle: 'הזמנת מעבר בין ערים',
     routes: [{ from: "מדג'ין", to: 'סלנטו', image: 'salento-colombia-wax-palm', note: 'עמק קוקורה ודקלי השעווה, כ־6–7 שעות נסיעה' }],

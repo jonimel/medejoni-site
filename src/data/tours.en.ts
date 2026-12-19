@@ -15,7 +15,7 @@ export const kindLabelEn: Record<TourKind, string> = { group: 'Group', private: 
 const hotel = 'Hotel pickup';
 const guideEn = 'Local English-speaking guide';
 const commonFaq = [
-  { q: 'How late can I cancel?', a: 'You can cancel up to 12 hours before the tour starts.' },
+  { q: 'How late can I cancel?', a: 'You can cancel up to 24 hours before the tour starts.' },
   { q: 'Is the price per person?', a: 'Yes. All prices on the site are per person, in Colombian pesos (COP).' },
 ];
 const privateBoat = { q: 'Can we book a private boat?', a: 'Yes. Private boats for 16 to 38 people are available, and you choose the beaches. Price on request.' };
@@ -429,7 +429,6 @@ const en: Record<string, TourText> = {
       'Rafting, zipline and full board cost extra. You can arrange them in advance.',
       'Times are flexible and set with you.',
     ],
-    cancel: 'Arranged in advance',
     addOns: { rafting: 'Rafting', zipline: 'Zipline', fullboard: 'Full board' },
     addOnsNote: 'Prices for the extras are arranged in advance.',
     pickup: 'Pickup in Medellín',
@@ -509,7 +508,6 @@ const en: Record<string, TourText> = {
       'The order of activities changes with the weather and the water level.',
     ],
     pickup: 'Leticia airport',
-    cancel: 'By arrangement',
     duration: '4 days, 3 nights',
     tags: ['4 days / 3 nights', 'Lodging & meals', 'Jungle & river'],
     faq: [
@@ -829,7 +827,6 @@ const en: Record<string, TourText> = {
     ages: 'Great for couples and friends',
     bring: ['18,000 COP in cash for the port tax', 'Passport or a copy', 'A light layer for the evening'],
     goodToKnow: ['Runs every day.', 'No smoking on the boat.', 'The port tax is not included and is paid at the pier.'],
-    cancel: 'Up to 24 hours before',
     faq: [
       { q: 'Where do we leave from?', a: 'La Bodeguita pier, gate 4, next to the Old City. Be at the pier at 4:10 PM.' },
       { q: 'What is included?', a: 'A two-hour cruise, an open bar with cocktails and soft drinks, and a small snack per person.' },

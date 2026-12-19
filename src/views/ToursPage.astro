@@ -46,21 +46,21 @@ const maxPrice = Math.max(...tours.map(fromPrice));
 const faqHe = [
   { q: 'כל המחירים לאדם?', a: 'כן. כל המחירים באתר הם לאדם, בפסו קולומביאני (COP).' },
   { q: 'יש איסוף מהמלון?', a: 'ברוב הטיולים יש איסוף מהמלון. בחלק מהטיולים יש נקודת מפגש, ובכל עמוד טיול כתוב בדיוק מאיפה יוצאים.' },
-  { q: 'עד מתי אפשר לבטל?', a: 'אפשר לבטל עד 12 שעות לפני תחילת הטיול.' },
+  { q: 'עד מתי אפשר לבטל?', a: 'אפשר לבטל עד 24 שעות לפני תחילת הטיול.' },
   { q: 'כמה זמן מראש צריך להזמין?', a: 'טיול קבוצתי: לפחות 36 שעות מראש. טיול פרטי: מומלץ לפחות 48 שעות מראש.' },
   { q: 'אפשר להוסיף אטרקציות?', a: 'בחלק מהטיולים אפשר להוסיף אטרקציות בתוספת תשלום. הן מופיעות בדף של כל טיול.' },
 ];
 const faqEn = [
   { q: 'Are all prices per person?', a: 'Yes. All prices on the site are per person, in Colombian pesos (COP).' },
   { q: 'Is there hotel pickup?', a: 'Most tours include hotel pickup. Some have a meeting point instead, and each tour’s page says exactly where it starts.' },
-  { q: 'How late can I cancel?', a: 'You can cancel up to 12 hours before the tour starts.' },
+  { q: 'How late can I cancel?', a: 'You can cancel up to 24 hours before the tour starts.' },
   { q: 'How far ahead should I book?', a: 'Group tours: at least 36 hours ahead. Private tours: we recommend at least 48 hours ahead.' },
   { q: 'Can I add activities?', a: 'On some tours you can add activities for an extra fee. They’re listed on each tour’s page.' },
 ];
 const faqEs = [
   { q: '¿Todos los precios son por persona?', a: 'Sí. Todos los precios del sitio son por persona, en pesos colombianos (COP).' },
   { q: '¿Hay recogida en el hotel?', a: 'La mayoría de los tours incluyen recogida en tu hotel. Algunos tienen un punto de encuentro, y en la página de cada tour dice exactamente de dónde sale.' },
-  { q: '¿Hasta cuándo puedo cancelar?', a: 'Puedes cancelar hasta 12 horas antes del inicio del tour.' },
+  { q: '¿Hasta cuándo puedo cancelar?', a: 'Puedes cancelar hasta 24 horas antes del inicio del tour.' },
   { q: '¿Con cuánta anticipación debo reservar?', a: 'Tours grupales: al menos 36 horas antes. Tours privados: recomendamos al menos 48 horas antes.' },
   { q: '¿Puedo sumar actividades?', a: 'En algunos tours puedes sumar actividades con costo adicional. Aparecen en la página de cada tour.' },
 ];
@@ -82,7 +82,7 @@ const itemList = {
     <div class="wrap tours-top" style="padding-top:40px;padding-bottom:40px">
       <nav class="crumbs" aria-label={t.crumbs} style="padding-top:0;color:var(--ink)"><a href={lp(lang, '/')} style="color:var(--ink)">{t.nav.home}</a> › {L?.crumb ?? 'טיולים'}</nav>
       <h1 style="font-size:clamp(34px,5vw,52px);font-weight:800">{L?.h1 ?? 'כל הטיולים בקולומביה'}</h1>
-      <p style="font-size:19px;margin-top:10px">{L?.sub ?? 'פרטיים, קבוצתיים וחוויות ערב. כל המחירים לאדם.'}</p>
+      <p style="font-size:20px;margin-top:10px">{L?.sub ?? 'פרטיים, קבוצתיים וחוויות ערב. כל המחירים לאדם.'}</p>
     </div>
   </section>
 
@@ -126,17 +126,17 @@ const itemList = {
         </label>
       </div>
       <h2 class="sr-only">{L?.list ?? 'רשימת הטיולים'}</h2>
-      <div class="tour-grid" data-grid>
+      <div class="tour-grid tours-compact" data-grid>
         {tours.map((x) => <TourCard tour={x} lang={lang} />)}
       </div>
-      <p data-empty hidden style="text-align:center;padding:48px 0;font-size:18px;color:var(--muted)">{L?.empty ?? 'לא מצאנו טיול שמתאים לסינון.'} <a href="#" data-reset>{L?.reset ?? 'ניקוי סינון'}</a></p>
+      <p data-empty hidden style="text-align:center;padding:48px 0;font-size:17px;color:var(--muted)">{L?.empty ?? 'לא מצאנו טיול שמתאים לסינון.'} <a href="#" data-reset>{L?.reset ?? 'ניקוי סינון'}</a></p>
     </div>
   </div>
 
   <section class="bg-cream">
     <div class="wrap section">
       <h2 class="section-title" style="margin-bottom:8px">{L?.kindH ?? 'קבוצתי או פרטי?'}</h2>
-      <p style="margin:0 0 24px;text-align:center;font-size:18px;color:var(--text)">{L?.kindSub ?? 'אפשר לטייל לבד, או להצטרף לקבוצה קיימת – בהתאם לסוג המטיילים שאתם!'}</p>
+      <p style="margin:0 0 24px;text-align:center;font-size:17px;color:var(--text)">{L?.kindSub ?? 'אפשר לטייל לבד, או להצטרף לקבוצה קיימת – בהתאם לסוג המטיילים שאתם!'}</p>
       <div class="kind-grid">
         <div class="kind-card">
           <h3>{L?.groupH ?? 'טיולים קבוצתיים'}</h3>
@@ -171,7 +171,7 @@ const itemList = {
 <style>
   .kind-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
   .kind-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px; }
-  .kind-card h3 { font-size: 22px; margin-bottom: 10px; }
+  .kind-card h3 { font-size: 24px; margin-bottom: 10px; }
   .kind-card ul { margin: 0; padding-inline-start: 20px; font-size: 17px; line-height: 1.8; color: var(--text); }
   @media (max-width: 560px) { .kind-grid { grid-template-columns: minmax(0, 1fr); } }
   .tours-layout { display: grid; grid-template-columns: 280px 1fr; gap: 32px; align-items: start; }
@@ -179,10 +179,10 @@ const itemList = {
   .filter-box { border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin: 0; display: flex; flex-direction: column; gap: 6px; }
   .filter-box legend { font-weight: 700; padding: 0 4px; }
   .chip-row { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-  .check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 16px; cursor: pointer; }
+  .check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 17px; cursor: pointer; }
   .check input { width: 18px; height: 18px; accent-color: var(--yellow-dark); }
   .search-mini { display: flex; align-items: center; gap: 8px; color: var(--muted); }
-  .search-mini input { border: 0; outline: none; font: inherit; font-size: 16px; min-height: 40px; flex: 1; min-width: 0; color: var(--ink); }
+  .search-mini input { border: 0; outline: none; font: inherit; font-size: 17px; min-height: 40px; flex: 1; min-width: 0; color: var(--ink); }
   @media (max-width: 900px) {
     .tours-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
     /* Phones: the filters become compact rows of chips that scroll sideways, so the tours start on the first screen. */
@@ -200,7 +200,22 @@ const itemList = {
     .price-box label { margin-bottom: 2px !important; font-size: 15px; }
     .filters > [data-reset] { display: none; }
     .tours-top { padding-top: 20px !important; padding-bottom: 20px !important; }
-    .tours-top p { font-size: 16px !important; margin-top: 6px !important; }
+    .tours-top p { font-size: 17px !important; margin-top: 6px !important; }
+  }
+  /* Phones: compact cards (photo on the side, name, price), about 3 per screen instead of 1. */
+  @media (max-width: 700px) {
+    .tours-compact { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .tours-compact :global(.tour-card) { flex-direction: row; min-height: 132px; }
+    .tours-compact :global(.tour-card .media) { flex: 0 0 38%; aspect-ratio: auto; }
+    .tours-compact :global(.tour-card .media .pill:not(.reco)) { display: none; }
+    .tours-compact :global(.tour-card .media .pill.reco) { top: 8px; left: 8px; right: 8px; max-width: none; font-size: 13px; padding: 2px 8px; }
+    .tours-compact :global(.tour-card .body) { padding: 10px 12px; gap: 4px; }
+    .tours-compact :global(.tour-card .place) { font-size: 13px; }
+    .tours-compact :global(.tour-card h3) { font-size: 17px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .tours-compact :global(.tour-card .desc), .tours-compact :global(.tour-card .tags) { display: none; }
+    .tours-compact :global(.tour-card .foot) { padding-top: 6px; }
+    .tours-compact :global(.tour-card .price-line) { font-size: 15px; white-space: normal; }
+    .tours-compact :global(.tour-card .price-line small) { font-size: 13px; }
   }
 </style>
 
@@ -219,7 +234,21 @@ const itemList = {
 
   const params = new URLSearchParams(location.search);
   if (params.get('q')) q.value = params.get('q')!;
-  if (params.get('dest')) dests.forEach((d) => (d.checked = d.value === params.get('dest')));
+  const pDest = (params.get('dest') ?? '').split(',').filter(Boolean);
+  const pKind = (params.get('kind') ?? '').split(',').filter(Boolean);
+  if (pDest.length) dests.forEach((d) => (d.checked = pDest.includes(d.value)));
+  if (pKind.length) kinds.forEach((k) => (k.checked = pKind.includes(k.value)));
+  if (params.get('sort') && [...sort.options].some((o) => o.value === params.get('sort'))) sort.value = params.get('sort')!;
+  // Keep the filters in the address, so "back" from a tour page returns to the same filtered list.
+  function saveUrl(ds: string[], ks: string[]) {
+    const u = new URLSearchParams();
+    if (q.value.trim()) u.set('q', q.value.trim());
+    if (ds.length) u.set('dest', ds.join(','));
+    if (ks.length) u.set('kind', ks.join(','));
+    if (sort.value !== 'rec') u.set('sort', sort.value);
+    const str = u.toString();
+    history.replaceState(history.state, '', location.pathname + (str ? `?${str}` : '') + location.hash);
+  }
 
   function apply() {
     const term = q.value.trim().replace(/['׳"]/g, '');
@@ -243,6 +272,7 @@ const itemList = {
     if (sort.value === 'low') sorted.sort((a, b) => Number(a.dataset.price) - Number(b.dataset.price));
     if (sort.value === 'high') sorted.sort((a, b) => Number(b.dataset.price) - Number(a.dataset.price));
     sorted.forEach((c) => grid.appendChild(c));
+    saveUrl(ds, ks);
   }
   [q, price, sort, ...dests, ...kinds].forEach((el) => el.addEventListener('input', apply));
   root.ownerDocument.querySelectorAll('[data-reset]').forEach((b) => b.addEventListener('click', (e) => {

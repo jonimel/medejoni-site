@@ -13,7 +13,7 @@ export const site = {
   googleReview: 'https://g.page/r/Cb8UUo1JtLKTEBM/review',
   email: 'yonimelmel@gmail.com',
   currency: 'COP',
-  cancelHours: 12,
+  cancelHours: 24,
   // COP per 1 ILS, for the "≈ ₪..." hint on the Hebrew booking page. Only a fallback: the page uses the live
   // market rate from /api/rate (server.mjs). Market rate on 2026-11-09 was about 1,036.
   ilsRate: 1036,
@@ -35,7 +35,7 @@ export const site = {
     text: 'מצנח רחיפה, כפר הררי, דגים את ארוחת הצהריים בעצמכם ושקיעה מעל מדג׳ין.',
     image: 'paragliding-medellin-tandem-flight',
     button: 'לפרטים והזמנה',
-    delaySeconds: 15, // or once the visitor scrolled half the page, whichever comes first
+    delaySeconds: 15, // not used since 2026-12-19: the card shows only after half a page of scrolling
     hideDays: 7, // after it was shown, don't show it again to the same visitor for this many days
   },
   gscVerification: 'nDcN8UFi78rtWutRJ-orbP2TN-MdSRLeYE2bxJkod-o',

@@ -17,7 +17,7 @@ export const kindLabelEs: Record<TourKind, string> = { group: 'Grupal', private:
 const hotel = 'Recogida en tu hotel';
 const guideEs = 'Guía local';
 const commonFaq = [
-  { q: '¿Hasta cuándo puedo cancelar?', a: 'Puedes cancelar hasta 12 horas antes del inicio del tour.' },
+  { q: '¿Hasta cuándo puedo cancelar?', a: 'Puedes cancelar hasta 24 horas antes del inicio del tour.' },
   { q: '¿El precio es por persona?', a: 'Sí. Todos los precios del sitio son por persona, en pesos colombianos (COP).' },
 ];
 const privateBoat = { q: '¿Podemos reservar una lancha privada?', a: 'Sí. Hay lanchas privadas para 16 a 38 personas, y ustedes eligen las playas. Precio a consultar.' };
@@ -431,7 +431,6 @@ const es: Record<string, TourText> = {
       'El rafting, el canopy y la pensión completa tienen costo adicional. Se pueden coordinar antes.',
       'El horario es flexible y se acuerda contigo.',
     ],
-    cancel: 'A convenir',
     addOns: { rafting: 'Rafting', zipline: 'Canopy', fullboard: 'Pensión completa' },
     addOnsNote: 'El precio de los extras se acuerda antes.',
     pickup: 'Recogida en Medellín',
@@ -511,7 +510,6 @@ const es: Record<string, TourText> = {
       'El orden de las actividades cambia según el clima y el nivel del agua.',
     ],
     pickup: 'Aeropuerto de Leticia',
-    cancel: 'A convenir',
     duration: '4 días, 3 noches',
     tags: ['4 días / 3 noches', 'Alojamiento y comidas', 'Selva y río'],
     faq: [
@@ -831,7 +829,6 @@ const es: Record<string, TourText> = {
     ages: 'Ideal para parejas y amigos',
     bring: ['18.000 COP en efectivo para la tasa portuaria', 'Pasaporte o una copia', 'Una prenda ligera para la noche'],
     goodToKnow: ['Sale todos los días.', 'No se permite fumar en el barco.', 'La tasa portuaria no está incluida y se paga en el muelle.'],
-    cancel: 'Hasta 24 horas antes',
     faq: [
       { q: '¿De dónde salimos?', a: 'Del muelle La Bodeguita, puerta 4, junto a la Ciudad Amurallada. Llega al muelle a las 4:10 p. m.' },
       { q: '¿Qué incluye?', a: 'Dos horas de recorrido, barra libre con cocteles y bebidas sin alcohol, y un pasabocas por persona.' },

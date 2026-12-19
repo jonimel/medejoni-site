@@ -25,6 +25,7 @@ const photoAltEs: Record<string, string> = {
   'cueva-del-esplendor-waterfall': 'La Cueva del Esplendor, cascada dentro de una cueva en Jardín',
   'medellin-restaurants-watermelon': 'Sandía decorada con una cara sonriente frente a las luces de Medellín',
   'guatape-day-trip-umbrella-street': 'La calle de las sombrillas en Guatapé',
+  'jardin-cave-waterfall-yonatan': 'Yonatan junto a la cascada de la Cueva del Esplendor, Jardín',
   'guatape-wakeboard-el-penol': 'Wakeboard en la represa de Guatapé frente a la Piedra del Peñol',
   'chiva-rumbera-party-bus': 'Fiesta dentro de una chiva rumbera en Medellín',
   'antioquia-farm-cow': 'Una vaca en una finca de Antioquia',

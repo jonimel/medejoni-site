@@ -44,7 +44,7 @@ const ld = services.map((s) => ({
     <div class="wrap" style="padding-top:40px;padding-bottom:40px">
       <nav class="crumbs" aria-label={t.crumbs} style="padding-top:0;color:var(--ink)"><a href={lp(lang, '/')} style="color:var(--ink)">{t.nav.home}</a> › {L?.crumb ?? 'הסעות וטיסות'}</nav>
       <h1 style="font-size:clamp(34px,5vw,52px);font-weight:800">{L?.h1 ?? 'הסעות, טיסות ותכנון טיולים בקולומביה'}</h1>
-      <p style="font-size:19px;margin-top:10px">{L?.sub ?? 'מהנחיתה ועד הטיסה הבאה, אני דואג לכם. ממלאים טופס קצר ומקבלים ממני הצעת מחיר.'}</p>
+      <p style="font-size:20px;margin-top:10px">{L?.sub ?? 'מהנחיתה ועד הטיסה הבאה, אני דואג לכם. ממלאים טופס קצר ומקבלים ממני הצעת מחיר.'}</p>
       <div class="chips" style="justify-content:flex-start;margin:20px 0 0">
         {services.map((s) => <a href={`#${s.id}`} class="chip">{s.title}</a>)}
       </div>
@@ -57,7 +57,7 @@ const ld = services.map((s) => ({
         <div class="svc-text">
           <span class="ico-circle" aria-hidden="true"><Icon name={s.icon} size={24} /></span>
           <h2 style="font-size:clamp(28px,4vw,36px)">{s.title}</h2>
-          <p style="font-size:18px;line-height:1.7;color:var(--text)">{s.intro}</p>
+          <p style="font-size:17px;line-height:1.7;color:var(--text)">{s.intro}</p>
           <ul class="svc-points">{s.points.map((p) => <li>{p}</li>)}</ul>
           {s.routes && (
             <div class="routes">
@@ -87,12 +87,12 @@ const ld = services.map((s) => ({
   .svc-text img { width: 100%; height: 240px; object-fit: cover; border-radius: 20px; margin-top: 8px; }
   .svc-points { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; font-size: 17px; }
   .svc-points li { display: flex; gap: 10px; align-items: center; }
-  .svc-points li::before { content: '✓'; flex: 0 0 24px; height: 24px; border-radius: 50%; background: var(--yellow-soft); color: var(--ink); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; }
+  .svc-points li::before { content: '✓'; flex: 0 0 24px; height: 24px; border-radius: 50%; background: var(--yellow-soft); color: var(--ink); display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; }
   .routes { display: flex; flex-direction: column; gap: 10px; }
   .route { display: flex; gap: 14px; align-items: center; text-align: start; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 10px; cursor: pointer; font: inherit; color: inherit; }
   .route img { width: 96px; height: 96px; object-fit: cover; border-radius: 12px; flex: 0 0 auto; margin: 0; }
   .route span { display: flex; flex-direction: column; gap: 4px; }
-  .route strong { font-size: 18px; }
+  .route strong { font-size: 17px; }
   .route small { color: var(--muted); font-size: 15px; }
   .route em { font-style: normal; color: var(--link); font-weight: 600; }
   @media (max-width: 900px) {
