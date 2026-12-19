@@ -76,7 +76,7 @@ const L = lang === 'es' ? LEs : lang === 'en'
         <span class="pill" style="align-self:flex-start">{L?.pill ?? 'מי אני'}</span>
         <h1 style="font-size:clamp(40px,6vw,56px);line-height:1.1;font-weight:800">{L?.h1a ?? 'היי, אני יונתן.'}<br />{L?.h1b ?? 'ישראלי שחי בקולומביה.'}</h1>
         <p style="font-size:20px;line-height:1.7;max-width:560px">{L?.p1 ?? "קולומביה היא הבית שלי, והבסיס שלי במדג'ין. הטיולים שאני מארגן מגיעים לכל הארץ: מהחופים של הקריביים ועד הג'ונגל באמזונס. אני רוצה שתחוו אותה כמו שאני חי אותה: מקומית, אמיתית, עם האנשים והמקומות שאני מכיר. ואני זמין לכם לאורך כל הדרך."}</p>
-        <p style="font-size:18px;line-height:1.7;max-width:560px">{L?.p2 ?? "גם אם אתם מוצ'ילרים אחרי צבא, במסיבת רווקים או פנסיונרים שיוצאים לחוות, אני אתכנן בשבילכם חוויה נעימה שמתאימה בדיוק לכם."}</p>
+        <p style="font-size:17px;line-height:1.7;max-width:560px">{L?.p2 ?? "גם אם אתם מוצ'ילרים אחרי צבא, במסיבת רווקים או פנסיונרים שיוצאים לחוות, אני אתכנן בשבילכם חוויה נעימה שמתאימה בדיוק לכם."}</p>
         <a href={waLink(t.waDefault)} class="btn btn-yellow" style="align-self:flex-start" target="_blank" rel="noopener">{L?.talk ?? 'דברו איתי בוואטסאפ'}</a>
       </div>
       <div class="mosaic">
@@ -93,7 +93,7 @@ const L = lang === 'es' ? LEs : lang === 'en'
       {steps.map((s, i) => (
         <div style="border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)">
           <span class="deco-num" aria-hidden="true" data-n={`0${i + 1}`} style="font-size:44px"></span>
-          <strong style="font-size:21px">{s.title}</strong>
+          <strong style="font-size:20px">{s.title}</strong>
           <span style="font-size:17px;line-height:1.6;color:var(--text)">{s.text}</span>
         </div>
       ))}
@@ -117,7 +117,7 @@ const L = lang === 'es' ? LEs : lang === 'en'
         {reviews.map((_, i) => <span aria-hidden="true" class:list={['rv-dot', { 'is-active': i === 0 }]}></span>)}
         <button type="button" class="rv-btn" aria-label={L?.next ?? 'ההמלצה הבאה'} data-rv-next>{intl ? '›' : '‹'}</button>
       </div>}
-      {intl && <p style="margin:0;font-size:14px;color:var(--muted)">{L!.note}</p>}
+      {intl && <p style="margin:0;font-size:15px;color:var(--muted)">{L!.note}</p>}
     </div>
   </section>
 
@@ -136,7 +136,7 @@ const L = lang === 'es' ? LEs : lang === 'en'
   .rv-track { display: grid; width: 100%; overflow: hidden; }
   .rv { grid-area: 1 / 1; margin: 0; opacity: 0; transform: translateX(-20px); transition: opacity 500ms ease, transform 500ms ease; }
   .rv.is-active { opacity: 1; transform: none; }
-  .rv blockquote { margin: 0; font-size: 21px; line-height: 1.6; font-weight: 500; }
+  .rv blockquote { margin: 0; font-size: 20px; line-height: 1.6; font-weight: 600; }
   .stars { color: var(--yellow); -webkit-text-stroke: 1px var(--ink); font-size: 24px; letter-spacing: 4px; margin-bottom: 10px; }
   .rv figcaption { margin-top: 12px; color: var(--text); }
   .rv-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-strong); background: #fff; cursor: pointer; font-size: 20px; }

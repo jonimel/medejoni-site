@@ -10,21 +10,21 @@ const he = {
   sub: 'שאלה על טיול, הסעה או טיסה? אני עונה אישית, בדרך כלל באותו יום.',
   options: ['טיול', 'הסעה משדה התעופה', 'מעבר בין ערים', 'סגירת טיסות', 'תכנון טיול שלם', 'אחר'],
   name: 'שם מלא', phone: 'טלפון (וואטסאפ)', interest: 'במה אפשר לעזור?', dates: 'מתי אתם בקולומביה?',
-  datesPh: 'תאריכים משוערים, למשל 10–20 בדצמבר', message: 'הודעה', send: 'שליחה',
+  datesPh: 'תאריכים משוערים, למשל 10–20 בדצמבר', from: 'מתאריך', to: 'עד תאריך', message: 'הודעה', send: 'שליחה',
 };
 const en = {
   title: 'Leave your details, and Yonatan will get back to you',
   sub: 'A question about a tour, a transfer or a flight? I answer personally, usually the same day.',
   options: ['A tour', 'Airport transfer', 'City-to-city transfer', 'Flight booking', 'Planning a whole trip', 'Other'],
   name: 'Full name', phone: 'Phone (WhatsApp)', interest: 'How can I help?', dates: 'When are you in Colombia?',
-  datesPh: 'Approximate dates, e.g. Dec 10–20', message: 'Message', send: 'Send',
+  datesPh: 'Approximate dates, e.g. Dec 10–20', from: 'From', to: 'To', message: 'Message', send: 'Send',
 };
 const es = {
   title: 'Déjanos tus datos y Yonatan te responde',
   sub: '¿Una pregunta sobre un tour, un traslado o un vuelo? Respondo personalmente, casi siempre el mismo día.',
   options: ['Un tour', 'Traslado al aeropuerto', 'Traslado entre ciudades', 'Reserva de vuelos', 'Planear todo el viaje', 'Otro'],
   name: 'Nombre completo', phone: 'Teléfono (WhatsApp)', interest: '¿En qué te puedo ayudar?', dates: '¿Cuándo estás en Colombia?',
-  datesPh: 'Fechas aproximadas, ej.: 10–20 de diciembre', message: 'Mensaje', send: 'Enviar',
+  datesPh: 'Fechas aproximadas, ej.: 10–20 de diciembre', from: 'Desde', to: 'Hasta', message: 'Mensaje', send: 'Enviar',
 };
 const t = lang === 'en' ? en : lang === 'es' ? es : he;
 // Lead emails say which site language the visitor used ("שפת האתר").
@@ -47,7 +47,14 @@ const { title = t.title, sub = t.sub, source } = Astro.props;
       <label>{t.interest}
         <select name="interest">{t.options.map((o) => <option>{o}</option>)}</select>
       </label>
-      <label>{t.dates}<input name="dates" placeholder={t.datesPh} /></label>
+      <div class="dates-pick" role="group" aria-labelledby="lead-dates-label">
+        <span id="lead-dates-label" class="dates-title">{t.dates}</span>
+        <div class="dates-row">
+          <label>{t.from}<input type="date" data-d-from /></label>
+          <label>{t.to}<input type="date" data-d-to /></label>
+        </div>
+        <input type="hidden" name="dates" data-d-out />
+      </div>
       <HeardFrom full lang={lang} />
       <label class="full">{t.message}<textarea name="message" rows="3"></textarea></label>
       <button type="submit" class="btn btn-yellow full">{t.send}</button>
@@ -60,9 +67,30 @@ const { title = t.title, sub = t.sub, source } = Astro.props;
   .lead-wrap { background: var(--cream); }
   .lead { padding-top: 56px; padding-bottom: 56px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 48px; align-items: center; }
   .lead-text h2 { font-size: clamp(28px, 4vw, 38px); font-weight: 800; margin-bottom: 12px; }
-  .lead-text p { font-size: 18px; line-height: 1.6; }
+  .lead-text p { font-size: 17px; line-height: 1.6; }
   .lead .form-card { border: 0; }
   @media (max-width: 900px) {
     .lead { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 48px; padding-bottom: 48px; }
   }
+  .dates-pick { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .dates-title { font-weight: 600; font-size: 15px; }
+  .dates-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .dates-row label { font-weight: 400; font-size: 13px; color: var(--muted); }
+  @media (max-width: 900px) { .lead-text { text-align: center; } }
 </style>
+<script>
+  // Two date fields (from / to) fill the one "dates" field the lead email already shows.
+  document.querySelectorAll<HTMLElement>('.dates-pick').forEach((box) => {
+    const a = box.querySelector<HTMLInputElement>('[data-d-from]')!;
+    const b = box.querySelector<HTMLInputElement>('[data-d-to]')!;
+    const out = box.querySelector<HTMLInputElement>('[data-d-out]')!;
+    const today = new Date().toISOString().slice(0, 10);
+    a.min = today; b.min = today;
+    const sync = () => {
+      if (a.value) b.min = a.value;
+      if (b.value && a.value && b.value < a.value) b.value = a.value;
+      out.value = [a.value, b.value].filter(Boolean).join(' – ');
+    };
+    a.addEventListener('input', sync); b.addEventListener('input', sync);
+  });
+</script>

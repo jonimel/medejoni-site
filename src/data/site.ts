@@ -35,7 +35,7 @@ export const site = {
     text: 'מצנח רחיפה, כפר הררי, דגים את ארוחת הצהריים בעצמכם ושקיעה מעל מדג׳ין.',
     image: 'paragliding-medellin-tandem-flight',
     button: 'לפרטים והזמנה',
-    delaySeconds: 15, // or once the visitor scrolled half the page, whichever comes first
+    delaySeconds: 15, // not used since 2026-12-19: the card shows only after half a page of scrolling
     hideDays: 7, // after it was shown, don't show it again to the same visitor for this many days
   },
   gscVerification: 'nDcN8UFi78rtWutRJ-orbP2TN-MdSRLeYE2bxJkod-o',

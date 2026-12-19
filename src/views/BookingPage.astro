@@ -177,7 +177,7 @@ const L = lang === 'es'
       <aside class="summary" aria-label={L.summary}>
         <img data-s-img alt="" />
         <div class="s-body">
-          <strong data-s-title style="font-size:19px"></strong>
+          <strong data-s-title style="font-size:20px"></strong>
           <span data-s-meta style="color:var(--muted)"></span>
           <ul data-s-lines></ul>
           <div class="s-total" aria-live="polite"><span data-q data-t-std={L.totalPay} data-t-q={L.quoteTotal}>{L.totalPay}</span><strong class="ltr" data-s-total></strong></div>
@@ -190,7 +190,7 @@ const L = lang === 'es'
 </Base>
 
 <style>
-  .summary.is-range [data-s-total] { font-size: 19px; white-space: nowrap; }
+  .summary.is-range [data-s-total] { font-size: 20px; white-space: nowrap; }
   .pay { display: flex; flex-direction: column; gap: 12px; border: 2px solid var(--yellow); border-radius: 16px; padding: 18px; margin: 8px auto 4px; max-width: 460px; text-align: start; }
   .pay[hidden] { display: none; }
   .b-form fieldset.pay-opt { border: 0; padding: 0; gap: 4px; animation: none; }
@@ -201,7 +201,7 @@ const L = lang === 'es'
   .pay-lines { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 0; }
   .pay-lines dd { margin: 0; text-align: end; }
   .pay-btn { justify-content: center; }
-  .pay-ils { display: block; color: var(--muted); font-size: 14px; }
+  .pay-ils { display: block; color: var(--muted); font-size: 15px; }
   .pay-ils:empty { display: none; }
   .pay small { color: var(--muted); }
   .b-wrap { padding-top: 32px; padding-bottom: 72px; }
@@ -216,7 +216,7 @@ const L = lang === 'es'
   .b-layout { display: grid; grid-template-columns: 1fr 360px; gap: 40px; align-items: start; }
   .b-form fieldset { min-width: 0; border: 1px solid var(--line); border-radius: 20px; padding: 24px; margin: 0; display: flex; flex-direction: column; gap: 16px; animation: fade 300ms ease; }
   .b-form fieldset[hidden] { display: none; }
-  .b-form legend { font-size: 22px; font-weight: 700; padding: 0 6px; }
+  .b-form legend { font-size: 24px; font-weight: 700; padding: 0 6px; }
   @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
   :global(.f) { display: flex; flex-direction: column; gap: 6px; font-weight: 600; flex: 1; min-width: 0; }
   :global(.f input), :global(.f select), :global(.f textarea) { min-height: 48px; border: 1px solid var(--line-strong); border-radius: 12px; padding: 10px 12px; font: inherit; font-weight: 400; background: #fff; }
@@ -225,17 +225,17 @@ const L = lang === 'es'
   .row { display: flex; gap: 16px; flex-wrap: wrap; }
   .row .f { flex: 1 1 200px; }
   .nav-row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-  .check { display: flex; gap: 10px; align-items: flex-start; min-height: 48px; font-size: 16px; cursor: pointer; }
+  .check { display: flex; gap: 10px; align-items: flex-start; min-height: 48px; font-size: 17px; cursor: pointer; }
   .check input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--yellow-dark); flex: 0 0 auto; }
   .note { background: var(--cream); border-inline-start: 5px solid var(--yellow); border-radius: 12px; padding: 14px 18px; display: flex; flex-direction: column; gap: 4px; line-height: 1.6; }
-  .review { display: grid; grid-template-columns: auto 1fr; gap: 8px 20px; margin: 0; font-size: 16px; }
+  .review { display: grid; grid-template-columns: auto 1fr; gap: 8px 20px; margin: 0; font-size: 17px; }
   .review :global(dt) { color: var(--muted); }
   .review :global(dd) { margin: 0; font-weight: 600; }
   .err { color: var(--red); font-weight: 600; }
   .done { border: 1px solid var(--line); border-radius: 20px; padding: 40px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; animation: fade 300ms ease; }
   .done[hidden] { display: none; }
-  .done h2 { font-size: 30px; }
-  .done p { font-size: 18px; line-height: 1.6; color: var(--text); max-width: 460px; }
+  .done h2 { font-size: 28px; }
+  .done p { font-size: 17px; line-height: 1.6; color: var(--text); max-width: 460px; }
   .done-icon { width: 72px; height: 72px; border-radius: 50%; background: var(--ok-bg); color: var(--ok); font-size: 36px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
   :global(.addon-list) { display: flex; flex-direction: column; gap: 4px; }
   :global(.addon-list label) { display: flex; align-items: center; gap: 10px; min-height: 48px; cursor: pointer; }
@@ -260,7 +260,7 @@ const L = lang === 'es'
     .s-body { padding: 12px 14px; gap: 2px; flex: 1; min-width: 0; }
     .s-body ul, .s-note { display: none; }
     .s-total { margin-top: 4px; padding-top: 6px; }
-    .s-total strong { font-size: 19px; }
+    .s-total strong { font-size: 20px; }
     .b-form fieldset { padding: 18px 16px; }
     .stepper li { font-size: 13px; padding: 8px; gap: 6px; }
     .stepper li span { width: 24px; height: 24px; }
@@ -331,7 +331,7 @@ const L = lang === 'es'
         });
         l.append(cb, ` ${a.name} `);
         const s = document.createElement('span');
-        s.style.cssText = 'margin-inline-start:auto;color:var(--muted);font-size:14px';
+        s.style.cssText = 'margin-inline-start:auto;color:var(--muted);font-size:15px';
         s.textContent = a.price ? `+${a.price.toLocaleString('en-US')} ${tr('לאדם', 'per person', 'por persona')}` : tr('מחיר בתיאום', 'Price on request', 'Precio a convenir');
         l.append(s);
         fs.append(l);

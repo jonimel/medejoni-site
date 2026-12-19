@@ -95,7 +95,7 @@ const LEs = {
   desc: 'Colombia auténtica con Yonatan Milman, un israelí que vive en Colombia: Medellín y Guatapé, Cartagena y sus islas, Tayrona y Minca, y la selva del Amazonas. Todo coordinado en persona.',
   imageAlt: 'La Piedra del Peñol y la represa de Guatapé, Colombia', slider: 'Carrusel principal', h1: 'Tours en Colombia, del Caribe al Amazonas',
   search: 'Buscar tours', searchPh: 'Guatapé, Tayrona...', searchBtn: 'Buscar', slide: (i: number, n: number) => `Diapositiva ${i} de ${n}`,
-  pause: 'Pausar el carrusel', play: 'Reanudar el carrusel', toursH: 'Tours y pasadías en Colombia', filter: 'Filtrar por tipo de tour',
+  pause: 'Pausar el carrusel', play: 'Reanudar el carrusel', toursH: 'Los tours más populares', filter: 'Filtrar por tipo de tour',
   couples: 'Tiempo para dos, sin afán y sin grupo: paisajes, atardeceres, playas de agua clara y experiencias a su medida. Yo ajusto el ritmo y me encargo de todo lo demás.',
   allTours: 'Todos los tours', destH: 'Destinos en Colombia', destLabel: 'Destinos', comingSoon: 'Próximamente', whyH: '¿Por qué viajar conmigo?',
   svcNav: 'Traslados, vuelos y planeación de viajes', meAlt: 'Yonatan Milman a caballo en las montañas de Antioquia', hi: 'Hola, soy Yonatan Milman',
@@ -108,7 +108,7 @@ const L = lang === 'es' ? LEs : lang === 'en'
       desc: 'Authentic Colombia with Yonatan Milman, who lives in Colombia: Medellín and Guatapé, Cartagena and its islands, Tayrona and Minca, and the Amazon jungle. Arranged personally.',
       imageAlt: 'El Peñol Rock and the lake in Guatapé, Colombia', slider: 'Main slider', h1: 'Tours in Colombia, from the Caribbean to the Amazon',
       search: 'Search tours', searchPh: 'Guatapé, Tayrona...', searchBtn: 'Search', slide: (i: number, n: number) => `Slide ${i} of ${n}`,
-      pause: 'Pause the slider', play: 'Play the slider', toursH: 'Tours & day trips in Colombia', filter: 'Filter by tour type',
+      pause: 'Pause the slider', play: 'Play the slider', toursH: 'Most popular tours', filter: 'Filter by tour type',
       couples: 'Time for two, with no rush and no group: views, sunsets, clear beaches and experiences built around you. I set the pace for you and take care of everything else.',
       allTours: 'All tours', destH: 'Destinations in Colombia', destLabel: 'Destinations', comingSoon: 'Coming soon', whyH: 'Why travel with me?',
       svcNav: 'Transfers, flights and trip planning', meAlt: 'Yonatan Milman on a horse in the hills of Antioquia', hi: 'Hi, I’m Yonatan Milman',
@@ -147,7 +147,7 @@ const homeGuides = guides.slice(0, 2).map((g, i) => ({ ...g, card: ['coffee-vall
       <div class="hero-text" data-hero-text style="display:flex;flex-direction:column;align-items:center;gap:18px">
         <h1>{L?.h1 ?? 'טיולים וסיורים בקולומביה, מהקריביים ועד האמזונס'}</h1>
         <p class="hero-slide-title" data-t>{slides[0].title}</p>
-        <p data-s>{slides[0].sub}</p>
+        <p class="hero-sub" data-s>{slides[0].sub}</p>
       </div>
       <form class="search" role="search" action={lp(lang, '/tours/')} method="get">
         <label>
@@ -167,7 +167,7 @@ const homeGuides = guides.slice(0, 2).map((g, i) => ({ ...g, card: ['coffee-vall
   </section>
 
   <section class="section wrap" data-filter-root>
-    <h2 class="section-title">{L?.toursH ?? 'טיולים וסיורים בקולומביה'}</h2>
+    <h2 class="section-title">{L?.toursH ?? 'הטיולים הכי מבוקשים'}</h2>
     <div class="chips" role="group" aria-label={L?.filter ?? 'סינון לפי סוג טיול'}>
       {cats.map(([k, label], i) => <button type="button" class="chip" aria-pressed={i === 0 ? 'true' : 'false'} data-cat={k}>{label}</button>)}
     </div>
@@ -338,7 +338,7 @@ const homeGuides = guides.slice(0, 2).map((g, i) => ({ ...g, card: ['coffee-vall
   .hero-slide-title { font-size: clamp(22px, 3vw, 30px) !important; font-weight: 700; }
   .section-tight { padding-top: 40px; padding-bottom: 48px; }
   .svc-row { margin: 32px auto 0; max-width: 1000px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-  .svc-row a { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 14px 8px; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 600; line-height: 1.3; }
+  .svc-row a { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 14px 8px; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 600; line-height: 1.3; }
   .svc-row a:hover { border-color: var(--blue); color: var(--blue); }
   .about-strip { display: flex; align-items: center; gap: 28px; max-width: 900px; margin: 0 auto; }
   .about-strip img { width: 160px; height: 160px; flex: 0 0 auto; object-fit: cover; object-position: 40% 55%; border-radius: 50%; border: 4px solid var(--yellow); }
@@ -347,7 +347,7 @@ const homeGuides = guides.slice(0, 2).map((g, i) => ({ ...g, card: ['coffee-vall
   .about-text p { font-size: 17px; line-height: 1.65; color: var(--text); }
   .about-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
   .post-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; max-width: 1000px; margin: 0 auto; }
-  .moments-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+  .moments-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; margin-bottom: 16px; } /* centered like every other section title */
   .moments-head h2 { font-size: clamp(22px, 3vw, 28px); }
   .moments-head span { font-weight: 600; }
   .moments { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }

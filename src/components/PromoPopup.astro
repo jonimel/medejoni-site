@@ -1,6 +1,6 @@
 ---
 // Small tour promotion card. Settings: `promo` in src/data/site.ts.
-// Shown after a few seconds or half a page of scrolling (or when the mouse leaves the page on desktop),
+// Shown after half a page of scrolling (or when the mouse leaves the page on desktop),
 // once per visitor per `hideDays`. Not shown on booking/payment/legal pages or on single tour pages
 // (the visitor already picked a tour there, and the card would cover the booking box).
 import { site, formatCOP, thumb } from '../data/site';
@@ -40,7 +40,7 @@ const price = tour ? fromPrice(tour) : 0;
   .mj-promo img { display: block; width: 100%; height: 150px; object-fit: cover; }
   .mj-promo-body { padding: 14px 18px 18px; }
   .mj-promo-label { display: inline-block; background: var(--yellow-soft); color: var(--ink); font-weight: 700; font-size: 13px; padding: 3px 10px; border-radius: 99px; }
-  .mj-promo h2 { margin: 8px 0 4px; font-size: 21px; line-height: 1.25; color: var(--ink); }
+  .mj-promo h2 { margin: 8px 0 4px; font-size: 20px; line-height: 1.25; color: var(--ink); }
   .mj-promo p { margin: 0 0 10px; font-size: 15px; line-height: 1.45; color: var(--text); }
   .mj-promo-price { font-size: 15px; color: var(--text); margin-bottom: 12px; }
   .mj-promo-price b { color: var(--ink); font-size: 17px; }
@@ -57,8 +57,8 @@ const price = tour ? fromPrice(tour) : 0;
     .mj-promo:not([hidden]) { display: flex; align-items: stretch; border-radius: 16px; }
     .mj-promo img { width: 96px; height: auto; flex: none; }
     .mj-promo-body { padding: 10px 14px 12px; padding-inline-end: 44px; flex: 1; min-width: 0; }
-    .mj-promo-label { font-size: 12px; padding: 2px 8px; }
-    .mj-promo h2 { font-size: 16px; margin: 4px 0 2px; }
+    .mj-promo-label { font-size: 13px; padding: 2px 8px; }
+    .mj-promo h2 { font-size: 17px; margin: 4px 0 2px; }
     .mj-promo p { display: none; }
     .mj-promo-price { font-size: 13px; margin-bottom: 8px; }
     .mj-promo-price b { font-size: 15px; }
@@ -106,7 +106,7 @@ const price = tour ? fromPrice(tour) : 0;
     let timer = 0;
     const cleanup = () => { clearTimeout(timer); removeEventListener('scroll', onScroll); document.removeEventListener('mouseout', onLeave); };
     if (!seenRecently) {
-      timer = window.setTimeout(show, (Number(box.dataset.delay) || 15) * 1000);
+      // Jonathan 2026-12-19: only after half a page of scrolling (no timer), so it never covers the first screens.
       addEventListener('scroll', onScroll, { passive: true });
       if (matchMedia('(hover: hover) and (pointer: fine)').matches) document.addEventListener('mouseout', onLeave);
     }
