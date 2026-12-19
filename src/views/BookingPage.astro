@@ -190,7 +190,8 @@ const L = lang === 'es'
 </Base>
 
 <style>
-  .summary.is-range [data-s-total] { font-size: 20px; white-space: nowrap; }
+  .summary.is-range [data-s-total] { font-size: 17px; white-space: nowrap; }
+  .summary.is-range .s-total { flex-direction: column; align-items: flex-start; gap: 2px; }
   .pay { display: flex; flex-direction: column; gap: 12px; border: 2px solid var(--yellow); border-radius: 16px; padding: 18px; margin: 8px auto 4px; max-width: 460px; text-align: start; }
   .pay[hidden] { display: none; }
   .b-form fieldset.pay-opt { border: 0; padding: 0; gap: 4px; animation: none; }
