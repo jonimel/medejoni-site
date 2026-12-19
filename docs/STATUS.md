@@ -1,4 +1,4 @@
-# Status (updated 2026-12-18)
+# Status (updated 2026-12-19)
 
 ## Current state
 - Site is live at https://medejoni.com, auto-deploying from `main` on Railway.
@@ -15,6 +15,7 @@
 - #56/#57 Tours FAQ pickup answer and destinations subtitle made Colombia-wide (Hebrew + Spanish).
 
 ## Open (pull requests not merged)
+- Mobile UX + design fixes (2026-12-19, branch claude/project-thread-d7dfwx; includes PR #58 Super Tayrona photos): 24h cancellation for ALL tours (site.cancelHours 24, `cancel` overrides removed); request-only/range trips say "הצעת מחיר"; recommended order (topOrder in tours.ts, IsraeLoco mid-list); badges yellow by default (red only "★ מומלץ"); compact cards on /tours/ phones; filters kept in URL; phone menu destinations + WhatsApp; WhatsApp float after first screen; promo only after half-page scroll; hero portrait photos on phones; 5-size type scale; blue only for links; 15 new photos from Jonathan. Waiting for Jonathan OK to merge.
 - Jardín moved under the Antioquia destination, renamed "עד 3 שעות ממדג'ין" (EN "Up to 3 hours from Medellín", ES "A menos de 3 horas de Medellín"); /destinations/jardin/ page removed, 301 to /destinations/antioquia/ (server.mjs). URL slug `antioquia` kept for SEO. Waiting for Jonathan OK to merge.
 - Price raise (Dec 17, Jonathan's numbers): Guatapé group 159, Nacional 229, Pablo 5+ 149, C13 139/129/119, Pablo+C13 5+ 169, Colombian 5+ 179, Paseo 5+ 169, Green West/IsraeLoco 179/159/149, Miradores 179/159/139, Minca fixed so group total never drops (jeep 389/269/209/169, cacao 239/169/129/109), all remaining prices rounded to nearest X9,000 (Cartagena, Coffee Region ranges, Amazon 2,499k–3,499k). Waiting for Jonathan OK to merge.
 - SEO fixes + new guide "Comuna 13 complete guide" (comuna-13-medellin-guide): priceValidUntil on tour offers, datePublished/dateModified + "עודכן" line on guides (new `published`/`updated` fields in guides.ts, keep `updated` current), 7 shorter tour titles with Latin names, Santa Marta description without Bahía Concha, spelling variants (מדיין). Draft PR, waiting for Jonathan.
@@ -35,6 +36,7 @@
 - Threads have no Railway access; Jonathan must click any Railway setting himself.
 
 ## Recent decisions (and why)
+- 2026-12-19: Cancellation policy is 24 hours for every tour, including multi-day/request-only (Jonathan). Request-only wording = "הצעת מחיר". Christmas-lights photos not used (seasonal).
 - 2026-12-17: Category "עד 3 שעות ממדג'ין" renamed "מסביב למדג'ין" (EN "Around Medellín", ES "Alrededor de Medellín"), slug `antioquia` kept (Jonathan).
 - 2026-12-17: Río Claro tour: price range raised by 100k from Jonathan's 1.9M–2.9M (his words "תעלה ב100 אלף"); price goes down as the group grows (shown in notes + FAQ).
 - 2026-12-17: Jardín is no longer its own destination; it sits in the "עד 3 שעות ממדג'ין" category (Jonathan). Guatapé stays separate.

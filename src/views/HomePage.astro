@@ -24,22 +24,22 @@ const homeTours = tourList.filter((x) => !homeMix.includes(x.slug)).flatMap((x, 
 const serviceList = servicesFor(lang);
 
 const slidesHe = [
-  { kicker: 'קולומביה, כמו שהמקומיים חיים אותה', title: 'קולומביה אותנטית, עם יונתן', sub: "לא עוד טיול של תיירים. המקומות, האנשים והטעמים שאני חי כאן כל יום", img: 'guatape-colombia-el-penol' },
-  { kicker: 'הקריביים', title: 'חופים בטאירונה ואיים ליד קרטחנה', sub: 'שייט לקאבו סן חואן, מפלים במינקה ויום באי בקריביים', img: 'cabo-san-juan-tayrona' },
-  { kicker: 'יער הגשם', title: "4 ימים בג'ונגל של האמזונס", sub: 'קופים, עצלנים ושיט באגמים ליד לטיסיה', img: 'amazon-canoe-sunset-javari-river' },
-  { kicker: "מדג'ין בלילה", title: 'העיר נדלקת בערב', sub: 'סיור מצפים, משחק של נסיונל ואורות העמק מלמעלה', img: 'medellin-nightlife-city-lights' },
+  { kicker: 'קולומביה, כמו שהמקומיים חיים אותה', title: 'קולומביה אותנטית, עם יונתן', sub: "לא עוד טיול של תיירים. המקומות, האנשים והטעמים שאני חי כאן כל יום", img: 'guatape-colombia-el-penol', m: 'hero-guatape-lake-portrait' },
+  { kicker: 'הקריביים', title: 'חופים בטאירונה ואיים ליד קרטחנה', sub: 'שייט לקאבו סן חואן, מפלים במינקה ויום באי בקריביים', img: 'cabo-san-juan-tayrona', m: 'hero-tayrona-beach-portrait' },
+  { kicker: 'יער הגשם', title: "4 ימים בג'ונגל של האמזונס", sub: 'קופים, עצלנים ושיט באגמים ליד לטיסיה', img: 'amazon-canoe-sunset-javari-river', m: 'hero-amazon-canoe-sunset-portrait' },
+  { kicker: "מדג'ין", title: "מדג'ין מלמעלה", sub: 'סיור מצפים, משחק של נסיונל והעמק כולו מתחת לרגליים', img: 'medellin-city-view-aburra-valley', m: 'hero-medellin-valley-view-portrait' },
 ];
 const slidesEn = [
-  { kicker: 'Colombia, the way locals live it', title: 'Authentic Colombia, with Yonatan', sub: 'Not another tourist trip. The places, people and flavors I live with here every day', img: 'guatape-colombia-el-penol' },
-  { kicker: 'The Caribbean', title: 'Tayrona beaches and islands near Cartagena', sub: 'A boat to Cabo San Juan, waterfalls in Minca and a day on a Caribbean island', img: 'cabo-san-juan-tayrona' },
-  { kicker: 'The rainforest', title: '4 days in the Amazon jungle', sub: 'Monkeys, sloths and lake boat rides near Leticia', img: 'amazon-canoe-sunset-javari-river' },
-  { kicker: 'Medellín by night', title: 'The city lights up at night', sub: 'Viewpoints tour, an Atlético Nacional match, and the valley lights from above', img: 'medellin-nightlife-city-lights' },
+  { kicker: 'Colombia, the way locals live it', title: 'Authentic Colombia, with Yonatan', sub: 'Not another tourist trip. The places, people and flavors I live with here every day', img: 'guatape-colombia-el-penol', m: 'hero-guatape-lake-portrait' },
+  { kicker: 'The Caribbean', title: 'Tayrona beaches and islands near Cartagena', sub: 'A boat to Cabo San Juan, waterfalls in Minca and a day on a Caribbean island', img: 'cabo-san-juan-tayrona', m: 'hero-tayrona-beach-portrait' },
+  { kicker: 'The rainforest', title: '4 days in the Amazon jungle', sub: 'Monkeys, sloths and lake boat rides near Leticia', img: 'amazon-canoe-sunset-javari-river', m: 'hero-amazon-canoe-sunset-portrait' },
+  { kicker: 'Medellín', title: 'Medellín from above', sub: 'Viewpoints tour, an Atlético Nacional match, and the whole valley at your feet', img: 'medellin-city-view-aburra-valley', m: 'hero-medellin-valley-view-portrait' },
 ];
 const slidesEs = [
-  { kicker: 'Colombia, como la viven los locales', title: 'Colombia auténtica, con Yonatan', sub: 'No es otro viaje de turistas. Los lugares, la gente y los sabores que vivo aquí todos los días', img: 'guatape-colombia-el-penol' },
-  { kicker: 'El Caribe', title: 'Playas del Tayrona e islas cerca de Cartagena', sub: 'Lancha al Cabo San Juan, cascadas en Minca y un día en una isla del Caribe', img: 'cabo-san-juan-tayrona' },
-  { kicker: 'La selva', title: '4 días en la selva del Amazonas', sub: 'Micos, perezosos y paseos en lancha por los lagos cerca de Leticia', img: 'amazon-canoe-sunset-javari-river' },
-  { kicker: 'Medellín de noche', title: 'La ciudad se enciende en la noche', sub: 'Tour de miradores, un partido de Atlético Nacional y las luces del valle desde arriba', img: 'medellin-nightlife-city-lights' },
+  { kicker: 'Colombia, como la viven los locales', title: 'Colombia auténtica, con Yonatan', sub: 'No es otro viaje de turistas. Los lugares, la gente y los sabores que vivo aquí todos los días', img: 'guatape-colombia-el-penol', m: 'hero-guatape-lake-portrait' },
+  { kicker: 'El Caribe', title: 'Playas del Tayrona e islas cerca de Cartagena', sub: 'Lancha al Cabo San Juan, cascadas en Minca y un día en una isla del Caribe', img: 'cabo-san-juan-tayrona', m: 'hero-tayrona-beach-portrait' },
+  { kicker: 'La selva', title: '4 días en la selva del Amazonas', sub: 'Micos, perezosos y paseos en lancha por los lagos cerca de Leticia', img: 'amazon-canoe-sunset-javari-river', m: 'hero-amazon-canoe-sunset-portrait' },
+  { kicker: 'Medellín', title: 'Medellín desde arriba', sub: 'Tour de miradores, un partido de Atlético Nacional y todo el valle a tus pies', img: 'medellin-city-view-aburra-valley', m: 'hero-medellin-valley-view-portrait' },
 ];
 const slides = pick(lang, slidesHe, slidesEn, slidesEs);
 const whyHe = [
@@ -119,7 +119,7 @@ const L = lang === 'es' ? LEs : lang === 'en'
 // "Moments" strip: 4 still photos linking to Instagram (no moving strip).
 const moments = ['guatape-wakeboard-el-penol', 'chiva-rumbera-party-bus', 'cueva-del-esplendor-waterfall', 'antioquia-farm-cow'];
 // Article cards on the home page use a photo that is not already shown in the destinations row above.
-const homeGuides = guides.slice(0, 2).map((g, i) => ({ ...g, card: ['coffee-valley-colombia-cocora', 'tayrona-park-beach-rocks'][i] ?? g.image }));
+const homeGuides = guides.slice(0, 2).map((g, i) => ({ ...g, card: ['coffee-region-poncho-green-hills', 'tayrona-park-beach-rocks'][i] ?? g.image }));
 ---
 <Base
   lang={lang}
@@ -140,7 +140,11 @@ const homeGuides = guides.slice(0, 2).map((g, i) => ({ ...g, card: ['coffee-vall
   <section class="hero" aria-label={L?.slider ?? 'סליידר ראשי'} data-hero>
     {slides.map((s, i) => (
       <div class:list={['hero-slide', { 'is-active': i === 0 }]} data-kicker={s.kicker} data-title={s.title} data-sub={s.sub}>
-        <img src={img(s.img)} alt={intl ? s.title : photoAltFor(lang, s.img)} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'low'} />
+        {/* Phones get a tall (portrait) photo, so the picture stays sharp instead of a stretched wide one. */}
+        <picture>
+          <source media="(max-width: 700px)" srcset={img(s.m)} />
+          <img src={img(s.img)} alt={intl ? s.title : photoAltFor(lang, s.img)} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'low'} />
+        </picture>
       </div>
     ))}
     <div class="hero-body">

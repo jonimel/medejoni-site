@@ -109,6 +109,7 @@ button { font: inherit; }
 /* Hero slider */
 .hero { position: relative; min-height: 580px; background: var(--navy); display: flex; align-items: center; justify-content: center; overflow: hidden; color: #fff; }
 .hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 900ms ease; }
+.hero-slide picture { display: block; width: 100%; height: 100%; }
 .hero-slide img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 6s ease; }
 .hero-slide.is-active { opacity: 1; }
 .hero-slide.is-active img { transform: scale(1); }

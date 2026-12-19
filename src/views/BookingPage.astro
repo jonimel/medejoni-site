@@ -442,7 +442,8 @@ const L = lang === 'es'
       const dt = document.createElement('dt'); dt.textContent = key;
       const dd = document.createElement('dd');
       // Phone numbers stay left-to-right, so "+972..." doesn't show as "972...+" in Hebrew.
-      if (key === k[6]) { const b = document.createElement('bdi'); b.dir = 'ltr'; b.textContent = v; dd.append(b); } else dd.textContent = v;
+      // Phone numbers and prices too (a price range would otherwise show reversed).
+      if (key === k[6] || /\d.*COP/.test(v)) { const b = document.createElement('bdi'); b.dir = 'ltr'; b.textContent = v; dd.append(b); } else dd.textContent = v;
       dl.append(dt, dd);
     });
   }
