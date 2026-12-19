@@ -28,7 +28,7 @@ const L = lang === 'es'
       hotel: 'Nombre del hotel o dirección de recogida', notes: 'Notas', confirm: 'Confirmar y enviar',
       howT: '¿Cómo funciona?', howX: 'Después de enviar, pagas con tarjeta de crédito en la página de pago segura de Bold: un anticipo del 40% (el resto en Colombia, en efectivo o al guía) o el valor total. A lo que pagas con tarjeta se le suma una comisión del 5%. Yonatan te escribe para confirmar disponibilidad, casi siempre el mismo día.',
       payOpt: '¿Cómo quieres pagar?', optDep: 'Anticipo del 40% ahora y el resto en efectivo en Colombia', optFull: 'Valor total ahora',
-      agree1: 'Leí y acepto los ', terms: 'términos de reserva y cancelación', and: ' y la ', privacy: 'política de privacidad', agree2: '. Cancelación hasta 12 horas antes del tour.',
+      agree1: 'Leí y acepto los ', terms: 'términos de reserva y cancelación', and: ' y la ', privacy: 'política de privacidad', agree2: '. Cancelación hasta 24 horas antes del tour.',
       send: 'Enviar reserva', doneT: '¡Reserva recibida!', thanks: 'Gracias', doneX: '. Yonatan te escribe muy pronto para confirmar la reserva.',
       payT: 'Para reservar tu fecha, paga el anticipo:', payTFull: 'Para reservar tu fecha, paga ahora:', payDep: 'Anticipo (40%)', payFull: 'Precio del tour', payFee: 'Comisión de tarjeta (5%)', payNow: 'A pagar ahora', payRest: 'Saldo en Colombia (efectivo o al guía)',
       payBtn: 'Pagar el anticipo con tarjeta', payBtnFull: 'Pagar con tarjeta', payNote: 'El pago se hace en la página segura de Bold. El cobro es en pesos colombianos y tu banco hace la conversión.',
@@ -38,6 +38,7 @@ const L = lang === 'es'
       rangeNote: 'Estimado en pesos colombianos (COP). Yonatan confirma el precio final después de reservar.',
       reqHow: 'Este viaje se reserva por solicitud. Después de enviar, Yonatan te escribe para confirmar la fecha y coordinar el pago. No se cobra nada ahora.',
       reqNote: 'Precios en pesos colombianos (COP). El pago se coordina con Yonatan después de reservar.',
+      quoteTotal: 'Cotización', sendQuote: 'Pedir cotización', doneQ: '¡Solicitud recibida!', doneXQ: '. Yonatan te escribe muy pronto con la cotización.',
     }
   : lang === 'en'
   ? {
@@ -48,7 +49,7 @@ const L = lang === 'es'
       hotel: 'Hotel name or pickup address', notes: 'Notes', confirm: 'Confirm and send',
       howT: 'How does it work?', howX: 'After sending, you pay by credit card on Bold’s secure payment page: a 40% deposit (the rest in Colombia, in cash or to the guide) or the full amount. A 5% card fee is added to what you pay by card. Yonatan gets back to you to confirm availability, usually the same day.',
       payOpt: 'How would you like to pay?', optDep: 'Deposit of 40% now, the rest in cash in Colombia', optFull: 'Full amount now',
-      agree1: 'I have read and agree to the ', terms: 'booking and cancellation terms', and: ' and the ', privacy: 'privacy policy', agree2: '. Cancellation up to 12 hours before the tour.',
+      agree1: 'I have read and agree to the ', terms: 'booking and cancellation terms', and: ' and the ', privacy: 'privacy policy', agree2: '. Cancellation up to 24 hours before the tour.',
       send: 'Send booking', doneT: 'Booking received!', thanks: 'Thank you', doneX: '. Yonatan will get back to you soon to confirm the booking.',
       payT: 'To hold your date, pay the deposit:', payTFull: 'To hold your date, pay now:', payDep: 'Deposit (40%)', payFull: 'Trip price', payFee: 'Card fee (5%)', payNow: 'To pay now', payRest: 'Balance in Colombia (cash or to the guide)',
       payBtn: 'Pay the deposit by card', payBtnFull: 'Pay by card', payNote: 'Payment is made on Bold’s secure page. You are charged in Colombian pesos and your bank converts the amount.',
@@ -58,6 +59,7 @@ const L = lang === 'es'
       rangeNote: 'Estimate in Colombian pesos (COP). Yonatan confirms the final price after you book.',
       reqHow: 'This trip is booked by request. After you send, Yonatan gets back to you to confirm the date and arrange payment. Nothing is charged now.',
       reqNote: 'Prices in Colombian pesos (COP). Payment is arranged with Yonatan after you book.',
+      quoteTotal: 'Price quote', sendQuote: 'Request a price quote', doneQ: 'Request received!', doneXQ: '. Yonatan will get back to you soon with a price quote.',
     }
   : {
       title: 'הזמנת טיול', desc: 'השלמת הזמנה לטיול בקולומביה עם Medejoni.', h1: 'השלמת הזמנה', steps: 'שלבי ההזמנה',
@@ -67,7 +69,7 @@ const L = lang === 'es'
       hotel: 'שם המלון או כתובת לאיסוף', notes: 'הערות', confirm: 'אישור ושליחה',
       howT: 'איך זה עובד?', howX: 'אחרי השליחה משלמים בכרטיס אשראי, בדף התשלום המאובטח של Bold: מקדמה של 40% (את היתרה משלמים בקולומביה, במזומן או למדריך) או את כל הסכום. על מה שמשולם באשראי נוספת עמלה של 5%. יונתן חוזר אליכם לאישור זמינות, בדרך כלל באותו יום.',
       payOpt: 'איך תרצו לשלם?', optDep: 'מקדמה של 40% עכשיו, והיתרה במזומן בקולומביה', optFull: 'תשלום מלא עכשיו',
-      agree1: 'קראתי ואני מסכים/ה ל', terms: 'תנאי ההזמנה והביטול', and: ' ול', privacy: 'מדיניות הפרטיות', agree2: '. ביטול עד 12 שעות לפני הטיול.',
+      agree1: 'קראתי ואני מסכים/ה ל', terms: 'תנאי ההזמנה והביטול', and: ' ול', privacy: 'מדיניות הפרטיות', agree2: '. ביטול עד 24 שעות לפני הטיול.',
       send: 'שליחת ההזמנה', doneT: 'ההזמנה התקבלה!', thanks: 'תודה', doneX: '. יונתן יחזור אליכם בהקדם לאישור ההזמנה.',
       payT: 'כדי לשריין את התאריך, משלמים מקדמה:', payTFull: 'כדי לשריין את התאריך, משלמים עכשיו:', payDep: 'מקדמה (40%)', payFull: 'מחיר הטיול', payFee: 'עמלת אשראי (5%)', payNow: 'לתשלום עכשיו', payRest: 'יתרה בקולומביה (מזומן או למדריך)',
       payBtn: 'לתשלום המקדמה באשראי', payBtnFull: 'לתשלום באשראי', payNote: 'התשלום מתבצע בדף המאובטח של Bold. החיוב בפסו קולומביאני, והבנק שלכם ימיר לשקלים.',
@@ -77,6 +79,7 @@ const L = lang === 'es'
       rangeNote: 'הערכה בפסו (COP). יונתן מאשר את המחיר הסופי אחרי ההזמנה.',
       reqHow: 'את הטיול הזה מזמינים בבקשה. אחרי השליחה יונתן חוזר אליכם לאישור התאריך ולתיאום התשלום. שום דבר לא מחויב עכשיו.',
       reqNote: 'המחירים בפסו (COP). התשלום מתואם מול יונתן אחרי ההזמנה.',
+      quoteTotal: 'הצעת מחיר', sendQuote: 'שליחת בקשה להצעת מחיר', doneQ: 'הבקשה התקבלה!', doneXQ: '. יונתן יחזור אליכם בהקדם עם הצעת מחיר.',
     };
 ---
 <Base lang={lang} title={L.title} description={L.desc} noindex bodyClass="no-wa-float">
@@ -144,15 +147,15 @@ const L = lang === 'es'
           <label class="check"><input type="checkbox" required data-terms /><span>{L.agree1}<a href={lp(lang, '/terms/')} target="_blank" rel="noopener">{L.terms}</a>{L.and}<a href={lp(lang, '/privacy/')} target="_blank" rel="noopener">{L.privacy}</a>{L.agree2}</span></label>
           <div class="nav-row">
             <button type="button" class="btn btn-outline" data-back>{L.back}</button>
-            <button type="submit" class="btn btn-yellow" data-submit>{L.send}</button>
+            <button type="submit" class="btn btn-yellow" data-submit data-q data-t-std={L.send} data-t-q={L.sendQuote}>{L.send}</button>
           </div>
           <p class="err" data-err role="alert" hidden></p>
         </fieldset>
 
         <div class="done" data-done hidden tabindex="-1">
           <span class="done-icon" aria-hidden="true">✓</span>
-          <h2>{L.doneT}</h2>
-          <p>{L.thanks} <span data-done-name></span>{L.doneX}</p>
+          <h2 data-q data-t-std={L.doneT} data-t-q={L.doneQ}>{L.doneT}</h2>
+          <p>{L.thanks} <span data-done-name></span><span data-q data-t-std={L.doneX} data-t-q={L.doneXQ}>{L.doneX}</span></p>
           <div class="pay" data-pay hidden>
             <strong data-pay-title data-t-dep={L.payT} data-t-full={L.payTFull}>{L.payT}</strong>
             <dl class="pay-lines">
@@ -177,7 +180,7 @@ const L = lang === 'es'
           <strong data-s-title style="font-size:19px"></strong>
           <span data-s-meta style="color:var(--muted)"></span>
           <ul data-s-lines></ul>
-          <div class="s-total" aria-live="polite"><span>{L.totalPay}</span><strong class="ltr" data-s-total></strong></div>
+          <div class="s-total" aria-live="polite"><span data-q data-t-std={L.totalPay} data-t-q={L.quoteTotal}>{L.totalPay}</span><strong class="ltr" data-s-total></strong></div>
           <small class="s-note" style="color:var(--muted)" data-s-note data-t-std={L.copNote} data-t-range={L.rangeNote} data-t-req={L.reqNote}>{L.copNote}</small>
           <button type="button" class="s-edit" data-s-edit hidden>{L.edit}</button>
         </div>
@@ -359,6 +362,8 @@ const L = lang === 'es'
     const po = form.querySelector<HTMLFieldSetElement>('.pay-opt')!;
     po.hidden = on || req;
     root.querySelector('.summary')!.classList.toggle('is-range', on);
+    // Range-priced and request-only trips are a price quote, not a payment.
+    root.querySelectorAll<HTMLElement>('[data-q]').forEach((el) => (el.textContent = ((on || req) ? el.dataset.tQ : el.dataset.tStd) ?? ''));
     // Disabled radios are not sent, so the lead email shows no payment choice.
     po.querySelectorAll<HTMLInputElement>('input').forEach((i) => (i.disabled = on || req));
   }
@@ -410,9 +415,9 @@ const L = lang === 'es'
     const { t, n, extras, total, totalTo } = totals();
     const fd = new FormData(form);
     const k = tr(
-      ['טיול', 'תאריך', 'משתתפים', 'תוספות', 'ללא', 'שם', 'טלפון', 'סה״כ', 'מקדמה עכשיו (40% + 5% עמלה)', 'יתרה בקולומביה', 'לתשלום עכשיו (כולל 5% עמלה)'],
-      ['Tour', 'Date', 'People', 'Add-ons', 'None', 'Name', 'Phone', 'Total', 'Deposit now (40% + 5% fee)', 'Balance in Colombia', 'To pay now (incl. 5% fee)'],
-      ['Tour', 'Fecha', 'Personas', 'Adicionales', 'Ninguno', 'Nombre', 'Teléfono', 'Total', 'Anticipo ahora (40% + 5% de comisión)', 'Saldo en Colombia', 'A pagar ahora (incl. 5% de comisión)'],
+      ['טיול', 'תאריך', 'משתתפים', 'תוספות', 'ללא', 'שם', 'טלפון', t.to || t.req ? 'הצעת מחיר' : 'סה״כ', 'מקדמה עכשיו (40% + 5% עמלה)', 'יתרה בקולומביה', 'לתשלום עכשיו (כולל 5% עמלה)'],
+      ['Tour', 'Date', 'People', 'Add-ons', 'None', 'Name', 'Phone', t.to || t.req ? 'Price quote' : 'Total', 'Deposit now (40% + 5% fee)', 'Balance in Colombia', 'To pay now (incl. 5% fee)'],
+      ['Tour', 'Fecha', 'Personas', 'Adicionales', 'Ninguno', 'Nombre', 'Teléfono', t.to || t.req ? 'Cotización' : 'Total', 'Anticipo ahora (40% + 5% de comisión)', 'Saldo en Colombia', 'A pagar ahora (incl. 5% de comisión)'],
     );
     const rows: [string, string][] = [
       [k[0], t.title], [k[1], dateWords()], [k[2], String(n)],
@@ -539,7 +544,7 @@ const L = lang === 'es'
       err.hidden = false;
     } finally {
       btn.disabled = false;
-      btn.textContent = tr('שליחת ההזמנה', 'Send booking', 'Enviar reserva');
+      btn.textContent = (t.to || t.req ? btn.dataset.tQ : btn.dataset.tStd) ?? '';
     }
   });
 

@@ -23,7 +23,7 @@ const destName = intl ? destNameFor(lang, { slug: dest.slug, name: dest.latin })
 const LEs = {
   photo: 'foto', gallery: 'Galería de fotos', prevPhoto: 'Foto anterior', nextPhoto: 'Foto siguiente', showPhoto: (i: number, n: number) => `Ver foto ${i} de ${n}`,
   inShort: 'En resumen', pickup: 'Punto de salida', hours: 'Horario', leave: 'Salida', back: 'Regreso', guiding: 'Guía', suits: 'Ideal para', ahead: 'Reservar con',
-  aheadVal: (h: number) => `Al menos ${h} horas`, people: 'Personas', minP: (n: number) => `Mínimo ${n}`, fromOne: 'Desde 1 persona', cancel: 'Cancelación', cancelVal: 'Hasta 12 horas antes',
+  aheadVal: (h: number) => `Al menos ${h} horas`, people: 'Personas', minP: (n: number) => `Mínimo ${n}`, fromOne: 'Desde 1 persona', cancel: 'Cancelación', cancelVal: 'Hasta 24 horas antes',
   about: 'Sobre el tour', inc: 'Qué incluye', exc: 'No incluye', day: 'El día', bring: 'Qué llevar', good: 'Bueno saber', how: '¿Cómo funciona?',
   howGuide: 'Yo planeo y me encargo de cada detalle, y en el terreno te acompaña un guía local de mi confianza. Estoy disponible para ti por WhatsApp todo el día.',
   howNoGuide: 'Yo me encargo de la reserva y de cada detalle, y estoy disponible para ti por WhatsApp todo el día.',
@@ -31,8 +31,8 @@ const LEs = {
   faqOf: (x: string) => `Preguntas frecuentes: ${x}`, more: 'Más tours:', moreLabel: 'Más sobre el destino:',
   book: 'Reserva', date: 'Fecha', ppl: 'Personas', fewer: 'Menos personas', more1: 'Más personas', minPpl: (n: number) => `Mínimo ${n} personas`,
   big: (n: number) => `¿Más de ${n} personas?`, bigWa: (x: string, n: number) => `Hola Yonatan, somos un grupo de más de ${n} para "${x}"`, talk: 'Escríbeme por WhatsApp',
-  extras: 'Adicionales', agreed: 'A convenir', total: 'Total', bookBtn: 'Reservar', ask: 'Pregúntale a Yonatan', askWa: (x: string) => `Hola Yonatan, tengo una pregunta sobre "${x}"`,
-  freeCancel: 'Cancelación gratis hasta 12 horas antes', similar: 'Otros tours que te pueden gustar', similarLabel: 'Tours similares', home: 'Inicio', tours: 'Tours',
+  extras: 'Adicionales', agreed: 'A convenir', total: 'Total', bookBtn: 'Reservar', quoteBtn: 'Pedir cotización', quoteBar: 'Cotización', quoteTotal: 'Cotización', readMore: 'Leer →', moreTitle: 'Para leer antes del viaje', ask: 'Pregúntale a Yonatan', askWa: (x: string) => `Hola Yonatan, tengo una pregunta sobre "${x}"`,
+  freeCancel: 'Cancelación gratis hasta 24 horas antes', similar: 'Otros tours que te pueden gustar', similarLabel: 'Tours similares', home: 'Inicio', tours: 'Tours',
   waText: (x: string) => `Hola Yonatan, quiero información sobre "${x}"`,
   rangeNote: 'Precio estimado. El precio final depende de la temporada y del tamaño del grupo, y te lo confirmo después de reservar.',
 };
@@ -40,7 +40,7 @@ const L = lang === 'es' ? LEs : lang === 'en'
   ? {
       photo: 'photo', gallery: 'Photo gallery', prevPhoto: 'Previous photo', nextPhoto: 'Next photo', showPhoto: (i: number, n: number) => `Show photo ${i} of ${n}`,
       inShort: 'In short', pickup: 'Starting point', hours: 'Hours', leave: 'Leaves', back: 'Back', guiding: 'Guide', suits: 'Good for', ahead: 'Book ahead',
-      aheadVal: (h: number) => `At least ${h} hours`, people: 'Group size', minP: (n: number) => `Minimum ${n}`, fromOne: 'From 1 person', cancel: 'Cancellation', cancelVal: 'Up to 12 hours before',
+      aheadVal: (h: number) => `At least ${h} hours`, people: 'Group size', minP: (n: number) => `Minimum ${n}`, fromOne: 'From 1 person', cancel: 'Cancellation', cancelVal: 'Up to 24 hours before',
       about: 'About the tour', inc: 'What’s included', exc: 'Not included', day: 'The day', bring: 'What to bring', good: 'Good to know', how: 'How does it work?',
       howGuide: 'I plan and take care of every detail, and in the field a local guide I trust is with you. I’m available to you on WhatsApp all day.',
       howNoGuide: 'I take care of the booking and every detail, and I’m available to you on WhatsApp all day.',
@@ -48,15 +48,15 @@ const L = lang === 'es' ? LEs : lang === 'en'
       faqOf: (x: string) => `FAQ: ${x}`, more: 'More tours:', moreLabel: 'More about the destination:',
       book: 'Booking', date: 'Date', ppl: 'People', fewer: 'Fewer people', more1: 'More people', minPpl: (n: number) => `Minimum ${n} people`,
       big: (n: number) => `More than ${n} people?`, bigWa: (x: string, n: number) => `Hi Yonatan, we are a group of more than ${n} for "${x}"`, talk: 'Message me on WhatsApp',
-      extras: 'Add-ons', agreed: 'On request', total: 'Total', bookBtn: 'Book now', ask: 'Ask Yonatan', askWa: (x: string) => `Hi Yonatan, I have a question about "${x}"`,
-      freeCancel: 'Free cancellation up to 12 hours before', similar: 'More tours you might love', similarLabel: 'Similar tours', home: 'Home', tours: 'Tours',
+      extras: 'Add-ons', agreed: 'On request', total: 'Total', bookBtn: 'Book now', quoteBtn: 'Get a price quote', quoteBar: 'Price quote', quoteTotal: 'Price quote', readMore: 'Read →', moreTitle: 'Read before you go', ask: 'Ask Yonatan', askWa: (x: string) => `Hi Yonatan, I have a question about "${x}"`,
+      freeCancel: 'Free cancellation up to 24 hours before', similar: 'More tours you might love', similarLabel: 'Similar tours', home: 'Home', tours: 'Tours',
       waText: (x: string) => `Hi Yonatan, I’d like details about "${x}"`,
       rangeNote: 'Estimate. The final price depends on the season and the group size, and I confirm it after you book.',
     }
   : {
       photo: 'תמונה', gallery: 'גלריית תמונות', prevPhoto: 'התמונה הקודמת', nextPhoto: 'התמונה הבאה', showPhoto: (i: number, n: number) => `הצגת תמונה ${i} מתוך ${n}`,
       inShort: 'בקצרה', pickup: 'נקודת יציאה', hours: 'שעות', leave: 'יציאה', back: 'חזרה', guiding: 'הדרכה', suits: 'למי מתאים', ahead: 'להזמין מראש',
-      aheadVal: (h: number) => `לפחות ${h} שעות`, people: 'משתתפים', minP: (n: number) => `מינימום ${n}`, fromOne: 'מאדם אחד', cancel: 'ביטול', cancelVal: 'עד 12 שעות לפני',
+      aheadVal: (h: number) => `לפחות ${h} שעות`, people: 'משתתפים', minP: (n: number) => `מינימום ${n}`, fromOne: 'מאדם אחד', cancel: 'ביטול', cancelVal: 'עד 24 שעות לפני',
       about: 'על הטיול', inc: 'מה כלול', exc: 'לא כלול', day: 'מהלך היום', bring: 'מה להביא', good: 'טוב לדעת', how: 'איך זה עובד?',
       howGuide: 'אני מתכנן ודואג לכל הפרטים, ובשטח מלווה אתכם מדריך מקומי שאני סומך עליו. לאורך כל היום אני זמין לכם בוואטסאפ.',
       howNoGuide: 'אני דואג להזמנה ולכל הפרטים, ולאורך כל היום אני זמין לכם בוואטסאפ.',
@@ -64,12 +64,14 @@ const L = lang === 'es' ? LEs : lang === 'en'
       faqOf: (x: string) => `שאלות נפוצות על ${x}`, more: 'טיולים ב', moreLabel: 'עוד על היעד:',
       book: 'הזמנה', date: 'תאריך', ppl: 'משתתפים', fewer: 'פחות משתתפים', more1: 'יותר משתתפים', minPpl: (n: number) => `מינימום ${n} משתתפים`,
       big: (n: number) => `קבוצה של יותר מ־${n}?`, bigWa: (x: string, n: number) => `היי יונתן, אנחנו קבוצה של יותר מ־${n} ל"${x}"`, talk: 'דברו איתי בוואטסאפ',
-      extras: 'תוספות', agreed: 'בתיאום', total: 'סה״כ', bookBtn: 'להזמנה', ask: 'שאלה ליונתן', askWa: (x: string) => `היי יונתן, יש לי שאלה על "${x}"`,
-      freeCancel: 'ביטול חינם עד 12 שעות לפני', similar: 'טיולים נוספים שאולי תאהבו', similarLabel: 'טיולים דומים', home: 'דף הבית', tours: 'טיולים',
+      extras: 'תוספות', agreed: 'בתיאום', total: 'סה״כ', bookBtn: 'להזמנה', quoteBtn: 'לקבלת הצעת מחיר', quoteBar: 'הצעת מחיר', quoteTotal: 'הצעת מחיר', readMore: 'לקריאה ←', moreTitle: 'כדאי לקרוא לפני הטיול', ask: 'שאלה ליונתן', askWa: (x: string) => `היי יונתן, יש לי שאלה על "${x}"`,
+      freeCancel: 'ביטול חינם עד 24 שעות לפני', similar: 'טיולים נוספים שאולי תאהבו', similarLabel: 'טיולים דומים', home: 'דף הבית', tours: 'טיולים',
       waText: (x: string) => `היי יונתן, אשמח לפרטים על "${x}"`,
       rangeNote: 'הערכה. המחיר הסופי תלוי בעונה ובמספר המשתתפים, ואני מאשר אותו אחרי ההזמנה.',
     };
 const price = fromPrice(tour);
+// Range-priced and request-only trips: Yonatan sends a price quote, nothing is paid online.
+const quote = !!(tour.priceTo || tour.requestOnly);
 // Price as text: a range ("2,500,000–3,500,000 COP") or "from X" / "X".
 const priceTxt = tour.priceTo ? formatCOPRange(price, tour.priceTo) : `${hasTiers(tour) ? t.from : ''}${formatCOP(price)}`;
 const similar = list.filter((t) => t.slug !== tour.slug).sort((a, b) => Number(b.destination === tour.destination) - Number(a.destination === tour.destination));
@@ -83,7 +85,7 @@ const prices = tour.tiers.map((t) => t.price);
 const startN = Math.max(2, tour.minPeople);
 const startPrice = [...tour.tiers].sort((a, b) => b.min - a.min).find((x) => startN >= x.min)?.price ?? price;
 const startTxt = hasTiers(tour) && !tour.priceTo && startPrice !== price
-  ? ({ he: `ל־${startN} משתתפים: ${formatCOP(startPrice)} לאדם`, en: `For ${startN} people: ${formatCOP(startPrice)} per person`, es: `Para ${startN} personas: ${formatCOP(startPrice)} por persona` }[lang])
+  ? ({ he: `ל־${startN} משתתפים: \u2066${formatCOP(startPrice)}\u2069 לאדם`, en: `For ${startN} people: ${formatCOP(startPrice)} per person`, es: `Para ${startN} personas: ${formatCOP(startPrice)} por persona` }[lang])
   : '';
 // priceValidUntil: Google asks for it in Product snippets. One year from the build date (every deploy refreshes it).
 const priceValidUntil = new Date(Date.now() + 365 * 864e5).toISOString().slice(0, 10);
@@ -178,7 +180,7 @@ const booking = JSON.stringify({
       <article>
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
           {tour.recommended && <span class="pill pill-reco">{t.recommended}</span>}
-          {tour.badge && <span class:list={['pill', tour.badgeTone === 'yellow' ? 'pill-new' : 'pill-reco']}>{tour.badge}</span>}
+          {tour.badge && <span class:list={['pill', tour.badgeTone === 'red' ? 'pill-reco' : 'pill-new']}>{tour.badge}</span>}
           <span class="pill">{kinds[tour.kind]}</span>
           <span class="pill pill-soft">{tour.duration}</span>
         </div>
@@ -282,10 +284,16 @@ const booking = JSON.stringify({
           {tour.faq.map((f, i) => <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}
         </div>
 
-        <p class="more-links">
-          {L.moreLabel} <a href={intl ? lp(lang, `/tours/?dest=${dest.slug}`) : `/destinations/${dest.slug}/`}>{intl ? `${L.more} ${destName}` : (dest.toursTitle ?? `${L.more}${destName}`)}</a>
-          {relatedGuides.map((g) => <> · <a href={`/guides/${g.slug}/`}>{g.seoTitle ?? g.title}</a></>)}
-        </p>
+        <div class="more-links">
+          <h2>{relatedGuides.length ? L.moreTitle : L.moreLabel.replace(':', '')}</h2>
+          {relatedGuides.slice(0, 3).map((g) => (
+            <a href={`/guides/${g.slug}/`} class="ml-card">
+              <img src={thumb(g.image)} alt="" loading="lazy" width="96" height="72" />
+              <span><strong>{g.title}</strong><span class="ml-go">{L.readMore}</span></span>
+            </a>
+          ))}
+          <a class="btn btn-outline ml-dest" href={intl ? lp(lang, `/tours/?dest=${dest.slug}`) : `/destinations/${dest.slug}/`}>{intl ? `${L.more} ${destName}` : (dest.toursTitle ?? `${L.more}${destName}`)}</a>
+        </div>
       </article>
 
       <aside class="book" id="book" aria-label={L.book} data-booking={booking} data-lang={lang} data-booking-url={lp(lang, '/booking/')}>
@@ -315,11 +323,11 @@ const booking = JSON.stringify({
               {tour.addOnsNote && <small style="color:var(--muted)">{tour.addOnsNote}</small>}
             </fieldset>
           )}
-          <div class="total"><span>{L.total}</span><strong class="ltr" data-total style={tour.priceTo ? 'font-size:17px;white-space:nowrap' : undefined}></strong></div>
+          <div class="total"><span>{quote ? L.quoteTotal : L.total}</span><strong class="ltr" data-total style={tour.priceTo ? 'font-size:17px;white-space:nowrap' : undefined}></strong></div>
           {tour.priceTo && <small style="color:var(--muted)">{L.rangeNote}</small>}
-          <button type="button" class="btn btn-yellow btn-block" data-book>{L.bookBtn}</button>
+          <button type="button" class="btn btn-yellow btn-block" data-book>{quote ? L.quoteBtn : L.bookBtn}</button>
           <a href={waLink(L.askWa(tour.title))} class="btn btn-outline btn-block" target="_blank" rel="noopener"><Icon name="whatsapp" size={18} />{L.ask}</a>
-          {!tour.cancel && <small style="display:block;text-align:center;color:var(--muted)">{L.freeCancel}</small>}
+          <small style="display:block;text-align:center;color:var(--muted)">{L.freeCancel}</small>
         </div>
       </aside>
     </div>
@@ -334,8 +342,8 @@ const booking = JSON.stringify({
     </div>
   </section>
   <div class="book-bar" data-book-bar>
-    <span class="price-line">{tour.priceTo ? <span class="ltr">{formatCOPRange(price, tour.priceTo)}</span> : <>{hasTiers(tour) ? t.from : ''}<span class="ltr">{formatCOP(price)}</span></>}<small>/ {t.perPerson}</small>{startTxt && <span class="start-price">{startTxt}</span>}</span>
-    <a href="#book" class="btn btn-yellow" data-book-bar-btn>{L.bookBtn}</a>
+    <span class="price-line">{(tour.priceTo || hasTiers(tour)) ? t.from : ''}<span class="ltr">{formatCOP(price)}</span><small>/ {t.perPerson}</small>{startTxt && <span class="start-price">{startTxt}</span>}</span>
+    <a href="#book" class="btn btn-yellow" data-book-bar-btn>{quote ? L.quoteBar : L.bookBtn}</a>
   </div>
 </Base>
 
@@ -423,8 +431,14 @@ const booking = JSON.stringify({
     :global(.has-book-bar .site-footer) { padding-bottom: 76px; }
     .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 14px; gap: 12px; }
   }
-  .more-links { margin-top: 20px; color: var(--muted); line-height: 1.8; }
-  .more-links a { color: var(--link); font-weight: 600; }
+  .more-links { margin-top: 32px; display: flex; flex-direction: column; gap: 12px; }
+  .more-links h2 { margin: 0 0 4px; }
+  .ml-card { display: flex; gap: 14px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 10px; text-decoration: none; color: inherit; min-height: 44px; }
+  .ml-card img { flex: none; width: 96px; height: 72px; object-fit: cover; border-radius: 10px; }
+  .ml-card > span { display: flex; flex-direction: column; gap: 4px; }
+  .ml-card strong { font-size: 16px; line-height: 1.35; }
+  .ml-go { color: var(--link); font-weight: 600; font-size: 14px; }
+  .ml-dest { align-self: flex-start; margin-top: 4px; }
 </style>
 
 <script>

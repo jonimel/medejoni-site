@@ -66,13 +66,14 @@ export interface Tour {
   /** Extra badge on the card and page, e.g. "למשוגעים בלבד". Tours with a badge are listed first. */
   badge?: string;
   /** Badge color: red (default, e.g. "למשוגעים בלבד") or yellow for a plain "חדש!" label. Red is kept for warnings and "מומלץ". */
+  /** Badge color: yellow (default). Red is only for the flag stripe and "מומלץ" (design rule). */
   badgeTone?: 'red' | 'yellow';
   /** Top of a price range (per person). When set, the price shows as "from–to" (e.g. it depends on the season),
    *  the final price is confirmed by Jonathan, and there is no online Bold payment for this tour. */
   priceTo?: number;
   /** Fixed prices, but booked by request only (no online Bold payment). Jonathan confirms and arranges payment. */
   requestOnly?: boolean;
-  /** Cancellation terms, when they differ from the usual "up to 12 hours before". */
+  /** Cancellation terms, when they differ from the usual "up to 24 hours before". */
   cancel?: string;
   /** Dark "before you book" box with strict rules (for edgier tours). */
   warning?: { title: string; text: string; rules: string[]; note: string };
@@ -86,7 +87,7 @@ export const kindLabel: Record<TourKind, string> = {
 
 const pickupHotel = 'איסוף מהמלון';
 const commonFaq = [
-  { q: 'עד מתי אפשר לבטל?', a: 'אפשר לבטל עד 12 שעות לפני תחילת הטיול.' },
+  { q: 'עד מתי אפשר לבטל?', a: 'אפשר לבטל עד 24 שעות לפני תחילת הטיול.' },
   { q: 'המחיר הוא לאדם?', a: 'כן. כל המחירים באתר הם לאדם, בפסו קולומביאני (COP).' },
 ];
 
@@ -712,7 +713,6 @@ const allTours: Tour[] = [
     ],
     tiers: [{ min: 1, price: 1499000, label: 'לאדם' }],
     priceTo: 2499000,
-    cancel: 'בתיאום מראש',
     minPeople: 2,
     addOns: [
       { id: 'rafting', name: 'רפטינג' },
@@ -833,7 +833,6 @@ const allTours: Tour[] = [
     ],
     tiers: [{ min: 1, price: 2499000, label: 'לאדם' }],
     priceTo: 3499000,
-    cancel: 'בתיאום מראש',
     minPeople: 1,
     addOns: [],
     pickup: 'שדה התעופה בלטיסיה',
@@ -1289,7 +1288,6 @@ const allTours: Tour[] = [
     ages: 'מתאים לזוגות ולחברים',
     bring: ['18,000 פסו במזומן למס הנמל', 'דרכון או צילום שלו', 'שכבה קלה לערב'],
     goodToKnow: ['יוצא כל יום.', 'אסור לעשן על הסירה.', 'מס הנמל לא כלול ומשולם ברציף.'],
-    cancel: 'עד 24 שעות לפני',
     couples: true,
     images: ['cartagena-sunset-cruise-catamaran', 'cartagena-catamaran-bocagrande-skyline', 'cartagena-night-boat-cruise-bay', 'cartagena-catamaran-boat-tour', 'cartagena-catamaran-deck-party'],
     faq: [
@@ -1352,10 +1350,22 @@ const allTours: Tour[] = [
   },
 ];
 
-// Recommended tours first, then the rest in catalog order.
-// Order: tours with a badge (e.g. "למשוגעים בלבד") first, then "מומלץ", then the rest.
-const rank = (t: Tour) => (t.badge ? 2 : t.recommended ? 1 : 0);
-export const tours: Tour[] = [...allTours].sort((a, b) => rank(b) - rank(a));
+// "Recommended" order (home page, /tours/, destination pages, all languages): these tours first, in this order,
+// then the rest in catalog order. Jonathan 2026-12-19: open with the popular tours, not the niche IsraeLoco.
+// IsraeLoco sits in the middle of the list (after `midAfter`).
+const topOrder = [
+  'colombian-for-a-day',
+  'guatape-group',
+  'pablo-escobar-comuna-13',
+  'cartagena-sunset-cruise',
+  'medellin-viewpoints-tour',
+  'tayrona-cabo-san-juan',
+];
+const pinned = topOrder.map((slug) => allTours.find((t) => t.slug === slug)!).filter(Boolean);
+const rest = allTours.filter((t) => !topOrder.includes(t.slug) && t.slug !== 'israeloco-medellin-barrio-tour');
+const israeloco = allTours.filter((t) => t.slug === 'israeloco-medellin-barrio-tour');
+const mid = Math.floor(rest.length / 2);
+export const tours: Tour[] = [...pinned, ...rest.slice(0, mid), ...israeloco, ...rest.slice(mid)];
 
 export const fromPrice = (t: Tour) => Math.min(...t.tiers.map((x) => x.price));
 export const hasTiers = (t: Tour) => t.tiers.length > 1;

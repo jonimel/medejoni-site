@@ -13,7 +13,7 @@ export const site = {
   googleReview: 'https://g.page/r/Cb8UUo1JtLKTEBM/review',
   email: 'yonimelmel@gmail.com',
   currency: 'COP',
-  cancelHours: 12,
+  cancelHours: 24,
   // COP per 1 ILS, for the "≈ ₪..." hint on the Hebrew booking page. Only a fallback: the page uses the live
   // market rate from /api/rate (server.mjs). Market rate on 2026-11-09 was about 1,036.
   ilsRate: 1036,
