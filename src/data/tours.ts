@@ -1037,7 +1037,7 @@ const allTours: Tour[] = [
     bookAheadHours: 24,
     duration: 'יום מלא',
     tags: ['2 חופים ביום אחד', 'כולל שנורקל', 'הכי משתלם'],
-    images: ['bahia-cinto-beach-aerial-mountains', 'playa-cristal-aerial-reef-boats', 'bahia-cinto-bay-panorama', 'playa-cristal-clear-water', 'playa-cristal-boat'],
+    images: ['playa-cristal-tayrona-turquoise-water', 'super-tayrona-bay-panorama', 'tayrona-bay-crystal-water-swim', 'playa-cristal-tayrona-boats-aerial', 'tayrona-white-sand-beach'],
     faq: [tayronaMeetFaq, tayronaPrivateBoat, ...commonFaq],
     featured: true,
   },
