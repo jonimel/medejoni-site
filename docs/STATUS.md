@@ -43,6 +43,7 @@
 - 2026-12-17: Jardín is no longer its own destination; it sits in the "עד 3 שעות ממדג'ין" category (Jonathan). Guatapé stays separate.
 - 2026-12-17: Price raise; 5+ people now one price on most Medellín private tours. Every price rounded to the NEAREST X9,000 (Jonathan), paragliding 230k stays.
 - 2026-12-17: SEO audit (report in project): tech base strong (PageSpeed 99/SEO 100); main lever = longer guides + new guides (plan: Comuna 13, Tayrona, after-army, Salento, Santa Marta...). One new guide per week.
+- 2026-12-24: guides tayrona-park-guide (#66) and colombia-after-army (#67) published after Jonathan's OK. Remaining guide PRs #68–78 wait for his weekly OK.
 - 2026-12-14: Camping tour: prices rounded down to end in 9,000; request-only; includes tent, mattress, day-1 lunch, English guide; goes on in rain; bus ~1h with guide, meeting point by customer location; horses on request; no link to Paseo al Rio (Jonathan).
 - 2026-12-13: Coffee Region tours: private SUV max 4 (new `maxPeople` field), pickup Salento only, flexible times; Cocora includes guided walk + meal, horses extra; coffee farm no lunch, 30 min walk to waterfall; Termales entrance included.
 - 2026-12-11: Added CLAUDE.md + this file to cut token use in future sessions.
