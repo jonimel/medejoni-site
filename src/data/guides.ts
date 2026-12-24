@@ -138,8 +138,8 @@ export const guides: Guide[] = [
   },
   {
     slug: 'tayrona-park-guide',
-    published: '2026-12-17',
-    updated: '2026-12-17',
+    published: '2026-12-24',
+    updated: '2026-12-24',
     title: 'פארק טאירונה: המדריך המלא לפני שנוסעים',
     seoTitle: 'פארק טאירונה (Tayrona): סגירות, חופים והגעה',
     sub: 'מתי סגור, ביבשה או בים, איזה חוף, ומה לקחת',
