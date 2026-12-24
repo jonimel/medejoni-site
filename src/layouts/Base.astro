@@ -7,7 +7,8 @@ import Icon from '../components/Icon.astro';
 import PromoPopup from '../components/PromoPopup.astro';
 import { site, waLink } from '../data/site';
 import { guides } from '../data/guides';
-import { toursFor, servicesFor } from '../data/lang';
+import { toursFor, servicesFor, destNameFor, pick } from '../data/lang';
+import { destinations } from '../data/destinations';
 import { ui, lp, translated, hePathOf, langs, langSwitch, type Lang } from '../i18n';
 import { imageSize } from '../lib/image-size.mjs';
 import { join } from 'node:path';
@@ -48,6 +49,9 @@ const twinUrl = (l: Lang) => new URL(lp(l, hePath), Astro.site);
 const twinForSwitch = translated(path) || hePath === '/booking/';
 const switches = langs.filter((l) => l !== lang).map((l) => ({ lang: l, href: lp(l, twinForSwitch ? hePath : '/'), ...langSwitch[l] }));
 // The English and Spanish sites have no destination or article pages (yet).
+// Destination shortcuts in the phone menu (Hebrew: destination pages; English/Spanish: the tours list filtered by destination).
+const menuDests = destinations.map((d) => ({ name: destNameFor(lang, d), href: intl ? lp(lang, `/tours/?dest=${d.slug}`) : `/destinations/${d.slug}/` }));
+const menuDestsTitle = pick(lang, 'יעדים', 'Destinations', 'Destinos');
 const navItems = [
   { key: 'home', href: '/' },
   { key: 'destinations', href: '/destinations/' },
@@ -152,6 +156,11 @@ const footerServices = servicesFor(lang);
     </div>
     <nav id="mobile-nav" class="mobile-nav" aria-label={t.mobileNav}>
       {[...navItems.filter((n) => n.key === 'home' || n.key === 'about'), ...navItems.filter((n) => n.key !== 'home' && n.key !== 'about')].map((n) => <a href={n.href}>{n.label}</a>)}
+      <div class="m-dests" role="group" aria-label={menuDestsTitle}>
+        <span class="m-dests-title">{menuDestsTitle}</span>
+        <div class="m-dests-list">{menuDests.map((d) => <a href={d.href} class="chip">{d.name}</a>)}</div>
+      </div>
+      <a href={wa} class="btn btn-yellow m-wa" target="_blank" rel="noopener"><Icon name="whatsapp" size={20} />{t.whatsapp}</a>
     </nav>
     <div class="flag flag-thin" aria-hidden="true"><span></span><span></span><span></span></div>
   </header>
@@ -210,7 +219,7 @@ const footerServices = servicesFor(lang);
         </span>
       </div>
     </div>
-    <a href={waLink(t.waQuestion)} class="wa-float" target="_blank" rel="noopener" aria-label={t.waFloat}><Icon name="whatsapp" size={28} /></a>
+    <a href={waLink(t.waQuestion)} class="wa-float is-away" data-wa-float target="_blank" rel="noopener" aria-label={t.waFloat}><Icon name="whatsapp" size={28} /></a>
   </footer>
   {!intl && <PromoPopup />}
 
@@ -227,6 +236,13 @@ const footerServices = servicesFor(lang);
     document.querySelectorAll<HTMLAnchorElement>('.lang-switch').forEach((sw) => {
       if (location.search && /\/(booking|reservar)\/$/.test(sw.pathname)) sw.search = location.search;
     });
+    // Floating WhatsApp: hidden on the first screen (it covered the hero and the first heading), shown after scrolling.
+    const waF = document.querySelector<HTMLElement>('[data-wa-float]');
+    if (waF) {
+      const waShow = () => waF.classList.toggle('is-away', scrollY < innerHeight * 0.6);
+      waShow();
+      addEventListener('scroll', waShow, { passive: true });
+    }
     // Mobile menu
     const btn = document.querySelector<HTMLButtonElement>('[data-menu-btn]');
     const menu = document.getElementById('mobile-nav');

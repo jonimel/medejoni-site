@@ -17,6 +17,7 @@ export const esSlugs: Record<string, string> = {
   'chiva-rumbera': 'chiva-rumbera-medellin',
   'caldas-river-farm-day-trip': 'paseo-de-rio-caldas-antioquia',
   'caldas-river-overnight-camping': 'camping-de-una-noche-en-el-rio-caldas',
+  'rio-claro-2-nights-antioquia': 'rio-claro-antioquia-2-noches',
   'green-west-medellin-day-trip': 'tour-montanas-occidente-medellin',
   'amazon-jungle-leticia-4-days': 'tour-amazonas-leticia-4-dias',
   'termales-santa-rosa-de-cabal': 'termales-santa-rosa-de-cabal-desde-salento',
@@ -30,6 +31,8 @@ export const esSlugs: Record<string, string> = {
   'minca-cacao-waterfall-tour': 'tour-cacao-minca-cascadas-marinka',
   'cartagena-cooking-class': 'clase-de-cocina-cartagena',
   'cartagena-isla-mangata-day-trip': 'pasadia-isla-mangata-cartagena',
+  'cartagena-sunset-cruise': 'paseo-atardecer-cartagena',
+  'islas-del-rosario-eco-hotel-day-trip': 'pasadia-islas-del-rosario-ecohotel',
 };
 
 /** Hebrew section path → Spanish section path. */

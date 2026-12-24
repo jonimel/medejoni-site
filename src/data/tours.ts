@@ -66,13 +66,14 @@ export interface Tour {
   /** Extra badge on the card and page, e.g. "למשוגעים בלבד". Tours with a badge are listed first. */
   badge?: string;
   /** Badge color: red (default, e.g. "למשוגעים בלבד") or yellow for a plain "חדש!" label. Red is kept for warnings and "מומלץ". */
+  /** Badge color: yellow (default). Red is only for the flag stripe and "מומלץ" (design rule). */
   badgeTone?: 'red' | 'yellow';
   /** Top of a price range (per person). When set, the price shows as "from–to" (e.g. it depends on the season),
    *  the final price is confirmed by Jonathan, and there is no online Bold payment for this tour. */
   priceTo?: number;
   /** Fixed prices, but booked by request only (no online Bold payment). Jonathan confirms and arranges payment. */
   requestOnly?: boolean;
-  /** Cancellation terms, when they differ from the usual "up to 12 hours before". */
+  /** Cancellation terms, when they differ from the usual "up to 24 hours before". */
   cancel?: string;
   /** Dark "before you book" box with strict rules (for edgier tours). */
   warning?: { title: string; text: string; rules: string[]; note: string };
@@ -86,7 +87,7 @@ export const kindLabel: Record<TourKind, string> = {
 
 const pickupHotel = 'איסוף מהמלון';
 const commonFaq = [
-  { q: 'עד מתי אפשר לבטל?', a: 'אפשר לבטל עד 12 שעות לפני תחילת הטיול.' },
+  { q: 'עד מתי אפשר לבטל?', a: 'אפשר לבטל עד 24 שעות לפני תחילת הטיול.' },
   { q: 'המחיר הוא לאדם?', a: 'כן. כל המחירים באתר הם לאדם, בפסו קולומביאני (COP).' },
 ];
 
@@ -126,7 +127,7 @@ const allTours: Tour[] = [
       { title: 'סיור בכפר הצבעוני', text: 'רחוב המטריות (Calle de las Sombrillas), רחוב הזיכרון (Calle del Recuerdo) וכיכר הזוקאלוס (Plaza de los Zócalos).' },
       { title: 'חזרה למדג׳ין בסביבות 18:00' },
     ],
-    tiers: [{ min: 1, price: 149000, label: 'לאדם' }],
+    tiers: [{ min: 1, price: 159000, label: 'לאדם' }],
     minPeople: 1,
     addOns: [],
     pickup: 'יציאה מפארק אל פובלדו',
@@ -196,7 +197,7 @@ const allTours: Tour[] = [
     bookAheadHours: 48,
     duration: 'יום מלא',
     tags: [pickupHotel, 'מדריך צמוד', 'ארוחת בוקר'],
-    images: ['guatape-lake-view-penol-reservoir', 'guatape-wakeboard-el-penol', 'guatape-jet-ski', 'guatape-helicopter-view-el-penol', 'guatape-helicopter-tour', 'guatape-horse-riding', 'day-trips-from-medellin-guatape-lake'],
+    images: ['guatape-lake-view-penol-reservoir', 'guatape-lake-reservoir-islands-view', 'guatape-wakeboard-el-penol', 'guatape-jet-ski', 'guatape-helicopter-view-el-penol', 'guatape-helicopter-tour', 'guatape-horse-riding', 'day-trips-from-medellin-guatape-lake'],
     faq: [
       { q: 'אפשר להוסיף אטרקציות?', a: 'כן. אופנועי ים, ווייקבורד, סקי מים ועוד, בתיאום מראש ובתוספת תשלום.' },
       { q: 'כמה זמן מראש צריך להזמין?', a: 'מומלץ לפחות 48 שעות מראש.' },
@@ -228,7 +229,7 @@ const allTours: Tour[] = [
     tiers: [
       { min: 3, price: 179000, label: '3 משתתפים' },
       { min: 4, price: 169000, label: '4 משתתפים' },
-      { min: 5, price: 139000, label: '5 עד 8 משתתפים' },
+      { min: 5, price: 149000, label: '5 עד 8 משתתפים' },
     ],
     minPeople: 3,
     addOns: [],
@@ -260,10 +261,9 @@ const allTours: Tour[] = [
     ages: 'מתאים לכל הגילאים',
     bring: ['נעליים נוחות (יש עליות ומדרגות)', 'קרם הגנה וכובע', 'מזומן לטיפים ולמזכרות'],
     tiers: [
-      { min: 3, price: 119000, label: '3 משתתפים' },
-      { min: 4, price: 99000, label: '4 עד 6 משתתפים' },
-      { min: 7, price: 89000, label: '7 משתתפים' },
-      { min: 8, price: 79000, label: '8 משתתפים' },
+      { min: 3, price: 139000, label: '3 משתתפים' },
+      { min: 4, price: 129000, label: '4 משתתפים' },
+      { min: 5, price: 119000, label: '5 עד 8 משתתפים' },
     ],
     minPeople: 3,
     addOns: [],
@@ -303,7 +303,7 @@ const allTours: Tour[] = [
     tiers: [
       { min: 3, price: 199000, label: '3 משתתפים' },
       { min: 4, price: 189000, label: '4 משתתפים' },
-      { min: 5, price: 159000, label: '5 עד 8 משתתפים' },
+      { min: 5, price: 169000, label: '5 עד 8 משתתפים' },
     ],
     minPeople: 3,
     addOns: [],
@@ -346,9 +346,7 @@ const allTours: Tour[] = [
     tiers: [
       { min: 3, price: 249000, label: '3 משתתפים' },
       { min: 4, price: 199000, label: '4 משתתפים' },
-      { min: 5, price: 179000, label: '5 משתתפים' },
-      { min: 6, price: 159000, label: '6 משתתפים' },
-      { min: 7, price: 149000, label: '7 עד 8 משתתפים' },
+      { min: 5, price: 179000, label: '5 עד 8 משתתפים' },
     ],
     minPeople: 3,
     addOns: [
@@ -361,7 +359,7 @@ const allTours: Tour[] = [
     bookAheadHours: 48,
     duration: 'יום מלא',
     tags: ['מצנח או פיינטבול', 'דייג וארוחה', 'שקיעה'],
-    images: ['paragliding-medellin', 'paragliding-medellin-tandem-flight', 'san-pedro-trout-fishing-lunch', 'aguila-beer-trout-lake-san-pedro', 'paintball-antioquia', 'san-pedro-de-los-milagros-cows', 'antioquia-countryside-colombia', 'private-tour-medellin-fishing'],
+    images: ['paragliding-medellin', 'paragliding-medellin-tandem-flight', 'san-pedro-trout-fishing-lunch', 'aguila-beer-trout-lake-san-pedro', 'paintball-antioquia', 'san-pedro-de-los-milagros-cows', 'antioquia-countryside-colombia', 'private-tour-medellin-fishing', 'san-pedro-de-los-milagros-green-valley', 'horseback-rider-antioquia-mountain-trail', 'antioquia-mountain-road-motorbike'],
     video: { name: 'paragliding-medellin-video', poster: 'paragliding-medellin-tandem-flight', title: 'מצנח רחיפה מעל מדג׳ין – וידאו מהטיול קולומביאני ליום אחד' },
     faq: [
       { q: 'אפשר לעשות גם מצנח וגם פיינטבול?', a: 'לא. בוחרים אטרקציה אחת.' },
@@ -384,7 +382,7 @@ const allTours: Tour[] = [
     guide: english,
     bring: ['תעודה מזהה או דרכון', 'חולצה ירוקה או לבנה', 'מזומן בפזו לאוכל ולחולצות'],
     goodToKnow: ['השעה המדויקת של המפגש נשלחת יום לפני המשחק.', 'לא מגיעים עם חולצה של הקבוצה היריבה.'],
-    tiers: [{ min: 1, price: 199000, label: 'לאדם' }],
+    tiers: [{ min: 1, price: 229000, label: 'לאדם' }],
     minPeople: 1,
     addOns: [],
     pickup: 'מפגש בפארק אל פובלאדו',
@@ -426,10 +424,9 @@ const allTours: Tour[] = [
     ages: 'מתאים לכל הגילאים',
     bring: ['ז׳קט קל (בערב קריר למעלה)', 'מצלמה או טלפון טעון'],
     tiers: [
-      { min: 3, price: 149000, label: '3 משתתפים' },
-      { min: 4, price: 119000, label: '4 עד 5 משתתפים' },
-      { min: 6, price: 109000, label: '6 משתתפים' },
-      { min: 7, price: 99000, label: '7 עד 8 משתתפים' },
+      { min: 3, price: 179000, label: '3 משתתפים' },
+      { min: 4, price: 159000, label: '4 משתתפים' },
+      { min: 5, price: 139000, label: '5 עד 8 משתתפים' },
     ],
     minPeople: 3,
     addOns: [],
@@ -437,7 +434,7 @@ const allTours: Tour[] = [
     bookAheadHours: 48,
     duration: 'ערב',
     tags: ['17:00 עד 22:00', 'כולל כניסה', 'שקיעה'],
-    images: ['yonatan-medellin-viewpoint-night', 'finca-mirador-el-sol-heart-medellin-night', 'medellin-city-view-from-viewpoint-day', 'medellin-attractions-viewpoint-night', 'medellin-nightlife-city-lights'],
+    images: ['yonatan-medellin-viewpoint-night', 'finca-mirador-el-sol-heart-medellin-night', 'medellin-city-view-from-viewpoint-day', 'medellin-attractions-viewpoint-night', 'medellin-nightlife-city-lights', 'medellin-viewpoint-street-corn-grill', 'medellin-city-view-from-mountain-viewpoint', 'heart-frame-viewpoint-antioquia-mountains'],
     faq: [{ q: 'יש מינימום משתתפים?', a: 'כן, מינימום שלושה משתתפים.' }, ...commonFaq],
   },
   {
@@ -478,10 +475,9 @@ const allTours: Tour[] = [
       note: 'בטיול יש סיכון מסוים, וחשוב לקחת את זה בחשבון לפני ההזמנה. מי שמוכן לשמור על הכללים יראה צד של קולומביה שרוב המטיילים לא יראו לעולם.',
     },
     tiers: [
-      { min: 3, price: 149000, label: '3 משתתפים' },
-      { min: 4, price: 139000, label: '4 משתתפים' },
-      { min: 5, price: 129000, label: '5 עד 6 משתתפים' },
-      { min: 7, price: 119000, label: '7 עד 8 משתתפים' },
+      { min: 3, price: 179000, label: '3 משתתפים' },
+      { min: 4, price: 159000, label: '4 משתתפים' },
+      { min: 5, price: 149000, label: '5 עד 8 משתתפים' },
     ],
     minPeople: 3,
     addOns: [],
@@ -512,7 +508,7 @@ const allTours: Tour[] = [
     couples: true,
     title: 'יום קסום בחרדין',
     kind: 'private',
-    destination: 'jardin',
+    destination: 'antioquia',
     place: 'חרדין, אנטיוקיה',
     short: 'ג׳יפים, מערה ומפל, ורכיבה על סוסים בשקיעה, באחת העיירות היפות באנטיוקיה.',
     intro:
@@ -550,7 +546,7 @@ const allTours: Tour[] = [
     end: 'בסביבות 21:00',
     guide: 'נהג דובר אנגלית',
     bring: ['בגד ים ומגבת (נכנסים למים במערה)', 'נעליים שמותר להן להירטב', 'ז׳קט קל', 'מזומן לארוחת הצהריים'],
-    images: ['jardin-town-mountain-view', 'jardin-waterfall-horses', 'cueva-del-esplendor-waterfall', 'jardin-mountains', 'jardin-horse-ride-road', 'jardin-jungle-stream'],
+    images: ['jardin-town-mountain-view', 'jardin-waterfall-horses', 'cueva-del-esplendor-waterfall', 'jardin-mountains', 'jardin-horse-ride-road', 'jardin-jungle-stream', 'jardin-cave-waterfall-yonatan'],
     faq: [
       { q: 'מתי יוצאים ומתי חוזרים?', a: 'איסוף ב־7:00 בבוקר, וחוזרים למדג׳ין בסביבות 21:00.' },
       { q: 'האטרקציות כלולות במחיר?', a: 'כן. טיול הג׳יפים, המערה והרכיבה על סוסים כלולים. ארוחת הצהריים משולמת בנפרד.' },
@@ -613,8 +609,7 @@ const allTours: Tour[] = [
     tiers: [
       { min: 3, price: 229000, label: '3 משתתפים' },
       { min: 4, price: 189000, label: '4 משתתפים' },
-      { min: 5, price: 179000, label: '5 עד 6 משתתפים' },
-      { min: 7, price: 159000, label: '7 עד 8 משתתפים' },
+      { min: 5, price: 169000, label: '5 עד 8 משתתפים' },
     ],
     minPeople: 3,
     addOns: [{ id: 'horses', name: 'רכיבה על סוסים' }],
@@ -623,7 +618,7 @@ const allTours: Tour[] = [
     bookAheadHours: 48,
     duration: 'יום מלא',
     tags: ['חווה עם חיות', 'רכיבה על סוסים', 'רחצה בנהר'],
-    images: ['caldas-river-day-trip-medellin', 'farm-day-trip-medellin-caldas', 'horse-riding-caldas-antioquia', 'farm-animals-medellin-family-trip', 'caldas-antioquia-river-swim', 'caldas-river-waterfall-nature', 'caldas-river-small-waterfall', 'caldas-mountain-stream-rocks', 'caldas-river-families-swimming', 'river-near-medellin-nature-trip'],
+    images: ['caldas-river-day-trip-medellin', 'farm-day-trip-medellin-caldas', 'horse-riding-caldas-antioquia', 'farm-animals-medellin-family-trip', 'caldas-antioquia-river-swim', 'caldas-river-waterfall-nature', 'caldas-river-small-waterfall', 'caldas-mountain-stream-rocks', 'caldas-river-families-swimming', 'river-near-medellin-nature-trip', 'caldas-antioquia-mountain-view-nature'],
     faq: [
       { q: 'מתאים לילדים?', a: 'כן. החווה, הסוסים והנהר מתאימים לכל הגילאים.' },
       { q: 'הרכיבה על סוסים כלולה?', a: 'לא. המחיר נקבע לפי משך הרכיבה, ואפשר לסגור אותו מראש.' },
@@ -689,6 +684,58 @@ const allTours: Tour[] = [
     ],
   },
   {
+    slug: 'rio-claro-2-nights-antioquia',
+    couples: true,
+    title: 'ריו קלארו – הנהר השקוף',
+    badge: 'מומלץ לזוגות',
+    kind: 'private',
+    destination: 'antioquia',
+    place: 'ריו קלארו, אנטיוקיה',
+    short: '3 ימים ו־2 לילות ליד נהר צלול בין סלעי שיש וג׳ונגל ירוק: שחייה, טיובינג, מערה והליכות בטבע.',
+    intro:
+      'ריו קלארו הוא נהר צלול שזורם בקניון של סלעי שיש לבנים, בלב ג׳ונגל ירוק, כ־3 שעות נסיעה ממדג׳ין. אני דואג להכל: הסעה הלוך וחזור, מלון ליד הנהר ל־2 לילות ומדריך במקום. אתם רק נכנסים למים. שוחים בנהר השקוף, יורדים בטיובינג, נכנסים למערה והולכים בג׳ונגל, ומי שרוצה אדרנלין מוסיף רפטינג או אומגה. מתאים במיוחד לזוגות, ואפשר גם לקבוצות.',
+    includes: ['הסעה הלוך וחזור ממדג׳ין', 'מלון ל־2 לילות', english],
+    excludes: ['רפטינג ואומגה', 'פנסיון מלא (אפשר להוסיף)', 'טיפים'],
+    schedule: [
+      { title: 'יום 1: נוסעים לריו קלארו', text: 'כ־3 שעות נסיעה ממדג׳ין, צ׳ק אין במלון ליד הנהר ושחייה ראשונה במים הצלולים.' },
+      { title: 'יום 2: יום בנהר ובג׳ונגל', text: 'טיובינג בנהר, מערה והליכה בג׳ונגל. מי שרוצה מוסיף רפטינג או אומגה.' },
+      { title: 'יום 3: בוקר בנהר וחזרה', text: 'עוד זמן במים, וחזרה למדג׳ין.' },
+    ],
+    highlights: ['נהר צלול בקניון שיש', '2 לילות במלון ליד הנהר', 'שחייה, טיובינג ומערה', 'רפטינג ואומגה בתוספת'],
+    start: 'שעות גמישות',
+    guide: english,
+    ages: 'מתאים לזוגות ולקבוצות',
+    bring: ['בגד ים ומגבת', 'נעלי מים', 'דוחה יתושים', 'קרם הגנה', 'מזומן'],
+    goodToKnow: [
+      'המחיר לאדם תלוי בעונה, ויורד ככל שהקבוצה גדלה. אחרי ההזמנה אני חוזר אליכם עם המחיר הסופי.',
+      'רפטינג, אומגה ופנסיון מלא בתוספת תשלום. אפשר לסגור אותם מראש.',
+      'השעות גמישות ונקבעות איתכם.',
+    ],
+    tiers: [{ min: 1, price: 1499000, label: 'לאדם' }],
+    priceTo: 2499000,
+    minPeople: 2,
+    addOns: [
+      { id: 'rafting', name: 'רפטינג' },
+      { id: 'zipline', name: 'אומגה' },
+      { id: 'fullboard', name: 'פנסיון מלא' },
+    ],
+    addOnsNote: 'המחיר של התוספות בתיאום מראש.',
+    pickup: 'איסוף ממדג׳ין',
+    bookAheadHours: 72,
+    duration: '3 ימים, 2 לילות',
+    tags: ['3 ימים / 2 לילות', 'נהר צלול', 'זוגות'],
+    images: ['rio-claro-crystal-clear-river-rapids', 'rio-claro-marble-rocks-river', 'rio-claro-river-swimming-jungle', 'rio-claro-green-river-jungle-antioquia', 'rio-claro-nature-reserve-river-trees', 'rio-claro-river-day-trip-medellin'],
+    video: { name: 'rio-claro-river-video', poster: 'rio-claro-river-video', title: 'הנהר השקוף בריו קלארו – וידאו' },
+    faq: [
+      { q: 'מה כלול במחיר?', a: 'הסעה הלוך וחזור ממדג׳ין, מלון ל־2 לילות ומדריך מקומי דובר אנגלית. רפטינג, אומגה ופנסיון מלא בתוספת תשלום.' },
+      { q: 'למה המחיר הוא טווח?', a: 'המחיר לאדם תלוי בעונה, ויורד ככל שהקבוצה גדלה. אחרי ההזמנה אשלח לכם את המחיר הסופי.' },
+      { q: 'כמה זמן הנסיעה ממדג׳ין?', a: 'כ־3 שעות לכל כיוון.' },
+      { q: 'זה מתאים רק לזוגות?', a: 'הטיול מושלם לזוגות, אבל אפשר להזמין גם לקבוצות. מינימום 2 משתתפים.' },
+      { q: 'איך משלמים?', a: 'שולחים בקשה דרך האתר, ואני חוזר אליכם עם המחיר הסופי ולתיאום התשלום. לא מחויב כלום באתר.' },
+      { q: 'המחיר הוא לאדם?', a: 'כן. המחירים לאדם, בפסו קולומביאני (COP).' },
+    ],
+  },
+  {
     slug: 'green-west-medellin-day-trip',
     title: "ירוק בעיניים: מערב מדג'ין",
     badge: 'חדש!',
@@ -716,9 +763,9 @@ const allTours: Tour[] = [
     bring: ['ז׳קט קל (בהרים קריר יותר)', 'מזומן לארוחה', 'מצלמה או טלפון טעון'],
     goodToKnow: ['מצפה ההרים פתוח רק בשבת, ראשון וחגים, לכן מומלץ להזמין לסוף השבוע. אפשר להזמין גם באמצע השבוע, אבל בלי המצפה.'],
     tiers: [
-      { min: 3, price: 159000, label: '3 משתתפים' },
-      { min: 4, price: 139000, label: '4 עד 6 משתתפים' },
-      { min: 7, price: 129000, label: '7 עד 8 משתתפים' },
+      { min: 3, price: 179000, label: '3 משתתפים' },
+      { min: 4, price: 159000, label: '4 משתתפים' },
+      { min: 5, price: 149000, label: '5 עד 8 משתתפים' },
     ],
     minPeople: 3,
     addOns: [],
@@ -778,9 +825,8 @@ const allTours: Tour[] = [
       'עונת המים הגבוהים (דצמבר עד יוני): יותר שיט ביער המוצף. עונת המים הנמוכים (יולי עד נובמבר): חופי נהר ויותר הליכות. הטיול מתאים לכל השנה.',
       'סדר הפעילויות משתנה לפי מזג האוויר וגובה המים.',
     ],
-    tiers: [{ min: 1, price: 2500000, label: 'לאדם' }],
-    priceTo: 3500000,
-    cancel: 'בתיאום מראש',
+    tiers: [{ min: 1, price: 2499000, label: 'לאדם' }],
+    priceTo: 3499000,
     minPeople: 1,
     addOns: [],
     pickup: 'שדה התעופה בלטיסיה',
@@ -823,8 +869,8 @@ const allTours: Tour[] = [
     ages: 'מתאים לכל הגילאים',
     bring: ['בגד ים ומגבת', 'כפכפים', 'בגדים להחלפה', 'מזומן'],
     goodToKnow: ['השעות גמישות: אתם בוחרים מתי יוצאים מסלנטו.', 'קבוצה של יותר מ־4? כתבו לי בוואטסאפ ונתאם רכב גדול יותר.'],
-    tiers: [{ min: 1, price: 390000, label: 'לאדם' }],
-    priceTo: 490000,
+    tiers: [{ min: 1, price: 389000, label: 'לאדם' }],
+    priceTo: 489000,
     minPeople: 2,
     maxPeople: 4,
     addOns: [],
@@ -864,8 +910,8 @@ const allTours: Tour[] = [
     ages: 'מתאים לכל הגילאים',
     bring: ['נעלי הליכה', 'מעיל גשם קל', 'קרם הגנה ומים', 'מזומן'],
     goodToKnow: ['ההליכה למפל כחצי שעה לכל כיוון, בשביל שיכול להיות בוצי אחרי גשם.', 'קבוצה של יותר מ־4? כתבו לי בוואטסאפ ונתאם רכב גדול יותר.'],
-    tiers: [{ min: 1, price: 290000, label: 'לאדם' }],
-    priceTo: 390000,
+    tiers: [{ min: 1, price: 289000, label: 'לאדם' }],
+    priceTo: 389000,
     minPeople: 2,
     maxPeople: 4,
     addOns: [],
@@ -873,7 +919,7 @@ const allTours: Tour[] = [
     bookAheadHours: 24,
     duration: 'חצי יום',
     tags: ['חוות קפה', 'מפל', 'איסוף מסלנטו'],
-    images: ['coffee-tasting-cups-salento-valley-view', 'coffee-cherries-plant-coffee-region', 'coffee-farm-tour-salento-jonathan', 'washed-coffee-beans-drying-farm', 'coffee-depulping-machine-farm'],
+    images: ['coffee-tasting-cups-salento-valley-view', 'coffee-plant-green-beans-salento', 'coffee-region-jungle-waterfall-stream', 'coffee-region-river-canyon-jungle', 'coffee-cherries-plant-coffee-region', 'coffee-farm-tour-salento-jonathan', 'washed-coffee-beans-drying-farm', 'coffee-depulping-machine-farm'],
     faq: [
       { q: 'ארוחת צהריים כלולה?', a: 'לא. אפשר לאכול בסלנטו לפני או אחרי, ואשמח להמליץ על מקום.' },
       { q: 'ההליכה קשה?', a: 'לא. כחצי שעה בשביל בטבע, מתאים לרוב האנשים.' },
@@ -905,8 +951,8 @@ const allTours: Tour[] = [
     ages: 'מתאים לכל הגילאים',
     bring: ['נעלי הליכה', 'מעיל גשם קל ושכבה חמה', 'קרם הגנה ומים', 'מזומן'],
     goodToKnow: ['רכיבה על סוסים בעמק אפשרית בתוספת תשלום, משלמים במקום.', 'קבוצה של יותר מ־4? כתבו לי בוואטסאפ ונתאם רכב גדול יותר.'],
-    tiers: [{ min: 1, price: 350000, label: 'לאדם' }],
-    priceTo: 490000,
+    tiers: [{ min: 1, price: 349000, label: 'לאדם' }],
+    priceTo: 489000,
     minPeople: 2,
     maxPeople: 4,
     addOns: [],
@@ -914,7 +960,7 @@ const allTours: Tour[] = [
     bookAheadHours: 24,
     duration: 'יום מלא',
     tags: ['עמק קוקורה', 'ארוחה כלולה', 'איסוף מסלנטו'],
-    images: ['cocora-valley-wax-palms-trail', 'cocora-valley-horse-riding', 'cocora-valley-wings-viewpoint', 'cocora-valley-wax-palm-hillside', 'cocora-valley-green-mountains-flower'],
+    images: ['cocora-valley-wax-palms-trail', 'cocora-valley-horseback-ride-wax-palms', 'coffee-region-poncho-green-hills', 'cocora-valley-horse-riding', 'cocora-valley-wings-viewpoint', 'cocora-valley-wax-palm-hillside', 'cocora-valley-green-mountains-flower'],
     faq: [
       { q: 'הרכיבה על סוסים כלולה?', a: 'לא, היא בתוספת תשלום. ההליכה המודרכת בעמק כלולה.' },
       { q: 'הארוחה כלולה?', a: 'כן.' },
@@ -985,7 +1031,7 @@ const allTours: Tour[] = [
     bookAheadHours: 24,
     duration: 'יום מלא',
     tags: ['2 חופים ביום אחד', 'כולל שנורקל', 'הכי משתלם'],
-    images: ['bahia-cinto-beach-aerial-mountains', 'playa-cristal-aerial-reef-boats', 'bahia-cinto-bay-panorama', 'playa-cristal-clear-water', 'playa-cristal-boat'],
+    images: ['playa-cristal-tayrona-turquoise-water', 'super-tayrona-bay-panorama', 'tayrona-bay-crystal-water-swim', 'playa-cristal-tayrona-boats-aerial', 'tayrona-white-sand-beach'],
     faq: [tayronaMeetFaq, tayronaPrivateBoat, ...commonFaq],
     featured: true,
   },
@@ -1055,10 +1101,10 @@ const allTours: Tour[] = [
     includes: ['ג׳יפ 4x4 פרטי לקבוצה שלכם (2 עד 5 משתתפים)', 'נהג מקומי לאורך כל היום', 'איסוף מהמלון במינקה'],
     excludes: ['כניסות לאתרים (משלמים במקום)'],
     tiers: [
-      { min: 2, price: 380000, label: '2 משתתפים' },
-      { min: 3, price: 250000, label: '3 משתתפים' },
-      { min: 4, price: 190000, label: '4 משתתפים' },
-      { min: 5, price: 150000, label: '5 משתתפים' },
+      { min: 2, price: 389000, label: '2 משתתפים' },
+      { min: 3, price: 269000, label: '3 משתתפים' },
+      { min: 4, price: 209000, label: '4 משתתפים' },
+      { min: 5, price: 169000, label: '5 משתתפים' },
     ],
     minPeople: 2,
     addOns: [],
@@ -1103,10 +1149,10 @@ const allTours: Tour[] = [
     includes: ['ג׳יפ 4x4 פרטי לקבוצה שלכם (2 עד 5 משתתפים)', 'נהג מקומי לאורך כל הטיול', 'איסוף מהמלון במינקה'],
     excludes: ['סיור הקקאו בחווה (משלמים במקום)', 'כניסה למפלי מרינקה (משלמים במקום)'],
     tiers: [
-      { min: 2, price: 235000, label: '2 משתתפים' },
-      { min: 3, price: 155000, label: '3 משתתפים' },
-      { min: 4, price: 115000, label: '4 משתתפים' },
-      { min: 5, price: 95000, label: '5 משתתפים' },
+      { min: 2, price: 239000, label: '2 משתתפים' },
+      { min: 3, price: 169000, label: '3 משתתפים' },
+      { min: 4, price: 129000, label: '4 משתתפים' },
+      { min: 5, price: 109000, label: '5 משתתפים' },
     ],
     minPeople: 2,
     addOns: [],
@@ -1144,7 +1190,7 @@ const allTours: Tour[] = [
       'הדרך הכי טעימה להכיר את המטבח של החוף הקריבי. בשיעור של שעה וחצי מבשלים עם שף מקומי שלוש מנות קולומביאניות טיפוסיות, לומדים להכין קוקטייל, ובסוף מתיישבים לאכול את מה שהכנתם. יש ארבעה מועדים ביום, כך שקל לשלב את השיעור עם סיור בעיר העתיקה או עם יום באיים.',
     includes: ['שיעור בישול של כ־90 דקות עם שף מקומי', 'שלוש מנות קולומביאניות טיפוסיות', 'שיעור קוקטיילים', 'משקה אחד על חשבון הבית'],
     excludes: ['הסעה לשיעור ובחזרה'],
-    tiers: [{ min: 1, price: 290000, label: 'לאדם' }],
+    tiers: [{ min: 1, price: 289000, label: 'לאדם' }],
     minPeople: 1,
     addOns: [],
     pickup: 'נקודת מפגש בקרטחנה (הכתובת נשלחת עם ההזמנה)',
@@ -1176,7 +1222,7 @@ const allTours: Tour[] = [
       'יום כיף על אי בים הקריבי, דקות שייט מקרטחנה. יוצאים בבוקר בסירה מהירה, עם נוף לקו הרקיע של בוקגרנדה, ומגיעים לאיסלה מנגטה, בייץ׳ קלאב עם מיטות שיזוף, ים טורקיז שקוף ומוזיקה של די־ג׳יי. ביום עצמו נחים בשמש, יוצאים לקיאק ולשנורקל מעל שוניות האלמוגים, ואוכלים ארוחת צהריים במקום. חוזרים לקרטחנה אחר הצהריים.',
     includes: ['שייט בסירה מהירה הלוך וחזור', 'ארוחת צהריים', 'מיטות שיזוף בבייץ׳ קלאב', 'קיאק ושנורקל', 'די־ג׳יי ומוזיקה'],
     excludes: ['שתייה (יש אופציה לאופן בר בתוספת)'],
-    tiers: [{ min: 1, price: 410000, label: 'לאדם' }],
+    tiers: [{ min: 1, price: 409000, label: 'לאדם' }],
     minPeople: 1,
     addOns: [],
     schedule: [
@@ -1204,12 +1250,116 @@ const allTours: Tour[] = [
       ...commonFaq,
     ],
   },
+  {
+    slug: 'cartagena-sunset-cruise',
+    title: 'שייט שקיעה בקרטחנה',
+    badge: 'מומלץ לזוגות',
+    kind: 'evening',
+    destination: 'cartagena',
+    place: 'מפרץ קרטחנה',
+    short: 'שעתיים על קטמרן במפרץ של קרטחנה, עם שקיעה מול קו הרקיע, בר פתוח ונשנוש קטן.',
+    intro:
+      'הדרך הכי יפה לסיים יום בקרטחנה. עולים לקטמרן ברציף לה בודגיטה, ליד העיר העתיקה, ושטים שעתיים במפרץ בזמן שהשמש שוקעת מאחורי הים. בזמן השייט יש בר פתוח עם קוקטיילים ומשקאות קלים ונשנוש קטן, והנוף משתנה מהשקיעה לאורות של בוקגרנדה בלילה. חוויה רומנטית שמתאימה במיוחד לזוגות.',
+    includes: ['שעתיים של שייט במפרץ קרטחנה', 'בר פתוח: קאיפיגוארו, וודקה טוניק, וויסקי', 'משקאות קלים: שתייה מוגזת, מים וסודה', 'נשנוש קטן לכל אדם'],
+    excludes: ['מס נמל 18,000 פסו לאדם (משלמים במקום)', 'הגעה לרציף'],
+    tiers: [{ min: 1, price: 219000, label: 'לאדם' }],
+    minPeople: 1,
+    maxPeople: 20,
+    addOns: [],
+    schedule: [
+      { title: 'מגיעים לרציף לה בודגיטה ב־16:10', text: 'שער מספר 4, ליד העיר העתיקה.' },
+      { title: 'עולים לקטמרן ב־17:10' },
+      { title: 'שעתיים של שייט במפרץ', text: 'שקיעה מול הים, בר פתוח ונשנוש קטן.' },
+      { title: 'חוזרים לרציף ב־19:00', text: 'עם האורות של העיר בלילה.' },
+    ],
+    pickup: 'נקודת מפגש: רציף לה בודגיטה, שער 4 (מגיעים לבד)',
+    start: '16:10',
+    end: '19:00',
+    bookAheadHours: 24,
+    duration: 'כ־3 שעות (שעתיים שייט)',
+    tags: ['שקיעה', 'בר פתוח', 'קטמרן'],
+    highlights: ['שקיעה על המים', 'בר פתוח עם קוקטיילים', 'נוף לקו הרקיע של בוקגרנדה', 'יוצא כל יום'],
+    ages: 'מתאים לזוגות ולחברים',
+    bring: ['18,000 פסו במזומן למס הנמל', 'דרכון או צילום שלו', 'שכבה קלה לערב'],
+    goodToKnow: ['יוצא כל יום.', 'אסור לעשן על הסירה.', 'מס הנמל לא כלול ומשולם ברציף.'],
+    couples: true,
+    images: ['cartagena-sunset-cruise-catamaran', 'cartagena-catamaran-bocagrande-skyline', 'cartagena-night-boat-cruise-bay', 'cartagena-catamaran-boat-tour', 'cartagena-catamaran-deck-party'],
+    faq: [
+      { q: 'מאיפה יוצאים?', a: 'מרציף לה בודגיטה, שער מספר 4, ליד העיר העתיקה. מגיעים לרציף ב־16:10.' },
+      { q: 'מה כלול?', a: 'שעתיים של שייט, בר פתוח עם קוקטיילים ומשקאות קלים, ונשנוש קטן לכל אדם.' },
+      { q: 'מה לא כלול?', a: 'מס נמל של 18,000 פסו לאדם, שמשלמים במקום, וההגעה לרציף.' },
+      { q: 'באילו ימים זה יוצא?', a: 'כל יום.' },
+      { q: 'עד מתי אפשר לבטל?', a: 'אפשר לבטל עד 24 שעות לפני השייט.' },
+      commonFaq[1],
+    ],
+  },
+  {
+    slug: 'islas-del-rosario-eco-hotel-day-trip',
+    title: 'המלון האקולוגי איסלה רוסריו – יום באיי רוסריו מקרטחנה',
+    badge: 'לאוהבי החופים',
+    kind: 'group',
+    destination: 'cartagena',
+    place: 'איי רוסריו, קרטחנה',
+    short: 'סירה מהירה מקרטחנה למלון אקולוגי באיי רוסריו: סיור בין האיים, ארוחת צהריים, חוף פרטי ומיטות שיזוף.',
+    intro:
+      'יום שלם במלון אקולוגי על אי בארכיפלג רוסריו, כ־45 דקות שייט מקרטחנה. יוצאים בבוקר בסירה מהירה, עוברים בסיור נופי בין האיים ומגיעים למלון: חוף לבן, מים טורקיז שקטים, מיטות שיזוף בצל העצים ומשקה קבלת פנים. בצהריים בוחרים מנה מתוך 4 (דג מטוגן מקומי, עוף, צמחוני או פיצה), ואחר כך נחים, שוחים, משחקים כדורעף חופים או קופצים לאוקיינריום. חוזרים לקרטחנה אחר הצהריים.',
+    includes: ['שייט בסירה מהירה הלוך וחזור', 'משקה קבלת פנים', 'סיור נופי בין איי הארכיפלג', 'ארוחת צהריים (4 מנות לבחירה) + משקה קל', 'מיטות שיזוף, מגבות, מקלחות ושירותים', 'הסעה לאוקיינריום', 'מגרש כדורעף חופים ואזור משחקים'],
+    excludes: ['מס נמל 37,000 פסו לאדם (משלמים במקום)', 'כניסה לאוקיינריום'],
+    tiers: [{ min: 1, price: 449000, label: 'לאדם' }],
+    minPeople: 1,
+    requestOnly: true,
+    addOns: [],
+    schedule: [
+      { title: 'נפגשים ברציף בקרטחנה ב־7:30', text: 'רישום ותשלום מס הנמל.' },
+      { title: 'יוצאים בסירה מהירה בסביבות 8:10', text: 'כ־45 דקות שייט, עם סיור נופי בין האיים.' },
+      { title: 'יום במלון האקולוגי', text: 'משקה קבלת פנים, חוף, מיטות שיזוף, מקלחות ומגבות.' },
+      { title: 'ארוחת צהריים', text: 'בוחרים אחת מ־4 מנות: דג מוחרה מטוגן, חזה עוף, צמחוני או פיצה.' },
+      { title: 'זמן חופשי', text: 'שחייה, כדורעף חופים, אזור משחקים או אוקיינריום (הכניסה בתשלום).' },
+      { title: 'חוזרים לקרטחנה בסביבות 15:00' },
+    ],
+    pickup: 'נקודת מפגש: רציף בקרטחנה (נשלחת עם ההזמנה)',
+    start: '7:30',
+    end: 'בסביבות 15:00',
+    bookAheadHours: 48,
+    duration: 'יום מלא',
+    tags: ['סירה מהירה', 'כולל צהריים', 'חוף במלון אקולוגי'],
+    highlights: ['מלון אקולוגי על אי', 'סיור נופי בארכיפלג', 'ארוחת צהריים לבחירה', 'חוף ומיטות שיזוף'],
+    ages: 'מתאים לכל הגילאים',
+    bring: ['בגד ים', 'קרם הגנה וכובע', 'דרכון או צילום שלו', 'מזומן למס הנמל (37,000 פסו לאדם)'],
+    goodToKnow: [
+      'השעות תלויות במזג האוויר ובמצב הים.',
+      'מס הנמל (37,000 פסו לאדם) משלמים ברציף, לא כלול במחיר.',
+    ],
+    couples: true,
+    images: ['islas-del-rosario-aerial-archipelago-cartagena', 'islas-del-rosario-eco-hotel-beach-aerial', 'islas-del-rosario-turquoise-beach-cartagena', 'islas-del-rosario-eco-hotel-beach-lounge', 'fried-fish-lunch-islas-del-rosario', 'islas-del-rosario-heart-bench-pineapple-drink', 'islas-del-rosario-heart-bench-beach'],
+    faq: [
+      { q: 'מה כלול?', a: 'שייט הלוך וחזור, משקה קבלת פנים, סיור בין האיים, ארוחת צהריים עם משקה קל, מיטות שיזוף, מגבות, מקלחות והסעה לאוקיינריום.' },
+      { q: 'מה לא כלול?', a: 'מס נמל של 37,000 פסו לאדם שמשלמים ברציף, והכניסה לאוקיינריום.' },
+      { q: 'מאיפה יוצאים?', a: 'מרציף בקרטחנה. מגיעים ב־7:30 לרישום, והסירה יוצאת בסביבות 8:10. את המיקום המדויק אשלח עם ההזמנה.' },
+      { q: 'מתי חוזרים?', a: 'בסביבות 15:00, תלוי במזג האוויר ובמצב הים.' },
+      { q: 'מה אוכלים?', a: 'בוחרים אחת מ־4 מנות: מגש מקומי עם דג מוחרה מטוגן, חזה עוף על הפלנצ׳ה, מנה צמחונית (אורז עם ירקות או פסטה פרימוורה) או פיצה. עם משקה קל.' },
+      { q: 'איך משלמים?', a: 'שולחים בקשה דרך האתר, ואני חוזר אליכם לאישור התאריך ולתיאום התשלום. לא מחויב כלום באתר.' },
+      ...commonFaq,
+    ],
+  },
 ];
 
-// Recommended tours first, then the rest in catalog order.
-// Order: tours with a badge (e.g. "למשוגעים בלבד") first, then "מומלץ", then the rest.
-const rank = (t: Tour) => (t.badge ? 2 : t.recommended ? 1 : 0);
-export const tours: Tour[] = [...allTours].sort((a, b) => rank(b) - rank(a));
+// "Recommended" order (home page, /tours/, destination pages, all languages): these tours first, in this order,
+// then the rest in catalog order. Jonathan 2026-12-19: open with the popular tours, not the niche IsraeLoco.
+// IsraeLoco sits in the middle of the list (after `midAfter`).
+const topOrder = [
+  'colombian-for-a-day',
+  'guatape-group',
+  'pablo-escobar-comuna-13',
+  'cartagena-sunset-cruise',
+  'medellin-viewpoints-tour',
+  'tayrona-cabo-san-juan',
+];
+const pinned = topOrder.map((slug) => allTours.find((t) => t.slug === slug)!).filter(Boolean);
+const rest = allTours.filter((t) => !topOrder.includes(t.slug) && t.slug !== 'israeloco-medellin-barrio-tour');
+const israeloco = allTours.filter((t) => t.slug === 'israeloco-medellin-barrio-tour');
+const mid = Math.floor(rest.length / 2);
+export const tours: Tour[] = [...pinned, ...rest.slice(0, mid), ...israeloco, ...rest.slice(mid)];
 
 export const fromPrice = (t: Tour) => Math.min(...t.tiers.map((x) => x.price));
 export const hasTiers = (t: Tour) => t.tiers.length > 1;
